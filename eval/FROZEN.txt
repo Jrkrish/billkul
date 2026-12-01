@@ -1,0 +1,44 @@
+# Frozen before any eval case existed (2026-12-01T12:27:05+05:30). Re-frozen once after adding the matcher= hook for the baseline (still before any eval case). If a hash changes after this, the eval must be re-run and the change reported.
+096602ba7acf8ab6affcfb63d16e0d1173530e5a89817201d432883251e9c462 *billkul/extract.py
+ea70a37db2c1f0fbd348789cf26570c653671e534ca9135dac295299cd157408 *billkul/match.py
+be0bf9150b5f68f3d4f2af51e519e1fa9187f5b4b3328b646fffb3450bf120c6 *billkul/decide.py
+20d5af4583553aab6341b71cae6baf955a3af369a4a316882bdeb3a2896f2d3d *billkul/reply.py
+50e3db136c748ab03ab5e626625dbad51070f90e051a8e9c2d34f9384da212fc *data/seed/rules.yaml
+cdabe014853b8398c4c5d5778c3290cee5f405a08caeb33752385514b1ec8f91 *data/seed/catalog.csv
+93e1f1cd9b07ad0a72083e90cd88c0470ae2c9f224938829582e6f05817dcec8 *eval/baselines.py  (keyword baseline: LLM fallback switched off; still before reading any eval case)
+68fb60517bc3ce9aea1fbad7869002ae9c6771393e5737644f945010c371e15b *eval/cases_truth.json
+
+# Post-hoc fixes after eval set A (results saved in eval/setA_frozen/ BEFORE these changes) on 2026-12-01T12:57:37+05:30:
+# 1 extract.py table parse keeps no-number charge rows (e11); 2 extract.py challan qty must be a number on its line (e25: model subtracted a note);
+# 3 decide.py rate tolerance applied to the claim too (e19); 4 match.py space-insensitive name compare + confidence tempered by margin (e20).
+b028da3a3b4485b322dbd9471a5b4057e32776bedd195c2e6a2c763ff07dd653 *billkul/extract.py
+1d29c61c27555901a5bc566e1cf463fe2c26baf2e9113e6a2a166f13b6d5b4a0 *billkul/match.py
+4fb9bcc691430c52457433b15386bff1194f54849cd36f786bc5c8c1f267dad1 *billkul/decide.py
+
+# Before eval set B existed (2026-12-01T12:58:49+05:30): llm_context baseline added; scorer parameterised.
+b028da3a3b4485b322dbd9471a5b4057e32776bedd195c2e6a2c763ff07dd653 *billkul/extract.py
+1d29c61c27555901a5bc566e1cf463fe2c26baf2e9113e6a2a166f13b6d5b4a0 *billkul/match.py
+4fb9bcc691430c52457433b15386bff1194f54849cd36f786bc5c8c1f267dad1 *billkul/decide.py
+20d5af4583553aab6341b71cae6baf955a3af369a4a316882bdeb3a2896f2d3d *billkul/reply.py
+50e3db136c748ab03ab5e626625dbad51070f90e051a8e9c2d34f9384da212fc *data/seed/rules.yaml
+cdabe014853b8398c4c5d5778c3290cee5f405a08caeb33752385514b1ec8f91 *data/seed/catalog.csv
+2dd77fae1196b5f1dcefba749795aa6f5f2810babc2023b3fcc0291c12813f13 *eval/baselines.py
+# 5 extract.py challan qty guard: find the slip line naming the item (e25 again: model merged two lines so the quote check failed) 2026-12-01T13:02:17+05:30
+88d8d97228e499c19038ce5f6a3492dcfd019cd08425f57f861153abe35fa566 *billkul/extract.py
+# Set B received 2026-12-01T13:07:16+05:30; code hashes at the moment set B is run:
+88d8d97228e499c19038ce5f6a3492dcfd019cd08425f57f861153abe35fa566 *billkul/extract.py
+1d29c61c27555901a5bc566e1cf463fe2c26baf2e9113e6a2a166f13b6d5b4a0 *billkul/match.py
+4fb9bcc691430c52457433b15386bff1194f54849cd36f786bc5c8c1f267dad1 *billkul/decide.py
+20d5af4583553aab6341b71cae6baf955a3af369a4a316882bdeb3a2896f2d3d *billkul/reply.py
+50e3db136c748ab03ab5e626625dbad51070f90e051a8e9c2d34f9384da212fc *data/seed/rules.yaml
+cdabe014853b8398c4c5d5778c3290cee5f405a08caeb33752385514b1ec8f91 *data/seed/catalog.csv
+2dd77fae1196b5f1dcefba749795aa6f5f2810babc2023b3fcc0291c12813f13 *eval/baselines.py
+c41ddfed0fc6e4ca0b3617365086c90327893e23261fc45343bfdb472dabe0f6 *eval/setB/cases_truth.json
+# Harness fixes during set B 2026-12-01T13:15:37+05:30: per-system error isolation; LLM baselines retry once with 2500 tokens on cut-off JSON (Billkul code unchanged).
+0ac5573fdcf164b1db22a0924648269c6eb35d1c17387970007bd3551b5c0da3 *eval/baselines.py
+1b5a303e1a7f2044a1bd9d84a4b05948bacf8d1a9c680f538d4b840f2edc62f3 *eval/run_eval.py
+# Scorer fix 2026-12-01T13:17:20+05:30: item-match metric compares descriptions without spaces (no system code changed).
+07769846deb77252c25fce350669085f2b5fb4bd67e0a6cb1d087579cad82e9b *eval/run_eval.py
+# Metering only 2026-12-01T13:20:14+05:30: catalogue embedding tagged as one-time setup cost (match.py behaviour unchanged).
+342152b37748acdec37bd46311fe9acd01a25c10af543d3537e03318042164d9 *billkul/match.py
+2283d90089a58e97e491ab799fe1d7e8fa4579fd0727a804ad1453f526b8f7e2 *eval/run_eval.py

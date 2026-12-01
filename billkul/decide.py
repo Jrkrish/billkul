@@ -1,0 +1,274 @@
+"""Make the call in plain Python: agreement vs challan (what arrived) vs bill (what was charged).
+
+Models only read and match; every rupee here is computed by code from the extracted records and
+rules.yaml, and every check carries the quotes it is based on. Nothing is sent or paid: the output
+waits for a person to approve.
+
+GST note (research 30 Nov): a buyer's "debit note" is a commercial claim; under Section 34 only the
+supplier issues the GST credit note. So an overcharge = payment held for the disputed amount + a debit
+note asking the supplier for a credit note.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+from pathlib import Path
+
+from .match import catalog, match, rules, unit_norm
+
+ROOT = Path(__file__).resolve().parents[1]
+SEED = ROOT / "data" / "seed"
+
+
+def _date(s: str | None) -> dt.date | None:
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%m-%y", "%d/%m/%y"):
+        try:
+            return dt.datetime.strptime((s or "").strip(), fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def suppliers() -> dict[str, dict]:
+    return {r["supplier_id"]: r for r in csv.DictReader(open(SEED / "suppliers.csv", encoding="utf-8"))}
+
+
+def history() -> list[dict]:
+    return list(csv.DictReader(open(SEED / "purchase_history.csv", encoding="utf-8")))
+
+
+def last_rates(supplier_id: str, sku: str, before: dt.date, window_days: int) -> list[dict]:
+    rows = [r for r in history() if r["supplier_id"] == supplier_id and r["sku"] == sku]
+    rows = [r for r in rows if 0 <= (before - dt.date.fromisoformat(r["date"])).days <= window_days]
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
+def _sku_name(sku: str) -> str:
+    return next(r["name"] for r in catalog() if r["sku"] == sku)
+
+
+def decide(extracted: dict, supplier_id: str, answers: dict | None = None, matcher=None) -> dict:
+    """answers: {question_id: value} given by the shop owner (or relayed from the supplier) in the approval screen."""
+    agr, ch, inv = extracted["agreement"], extracted["challan"], extracted["invoice"]
+    R = rules()
+    sup = suppliers()[supplier_id]
+    inv_date = _date(inv.get("date")) or dt.date.today()
+    checks, questions, notes = [], [], []
+    answers = answers or {}
+    used: dict = {}
+    extra_claims: list[dict] = []
+
+    def ask(qid: str, text: str, kind: str, options: list | None = None, audience: str = "owner"):
+        """Return the answer if given; otherwise record an open question and return None."""
+        if qid in answers and answers[qid] not in (None, ""):
+            used[qid] = answers[qid]
+            return answers[qid]
+        questions.append({"id": qid, "text": text, "kind": kind, "options": options or [], "audience": audience})
+        return None
+
+    def check(name: str, ok: bool, detail: str, evidence: dict | None = None, amount: float = 0.0):
+        checks.append({"check": name, "ok": ok, "detail": detail, "evidence": evidence or {}, "amount": round(amount, 2)})
+
+    # ---- supplier identity (GSTIN on the bill vs supplier master; contact comes from the chat)
+    gst_ok = (inv.get("supplier_gstin") or "") == sup["gstin"]
+    check("supplier_gstin", gst_ok, f"Bill GSTIN {inv.get('supplier_gstin')} vs {sup['name']} on file {sup['gstin']}",
+          {"bill": inv.get("supplier_gstin"), "master": sup["gstin"]})
+    if not gst_ok:
+        ask("gstin", f"The bill's GSTIN ({inv.get('supplier_gstin')}) is not {sup['name']}'s GSTIN on file. Is this the right supplier?", "yes_no", ["yes", "no"])
+
+    # ---- match every mention to a SKU
+    lines: dict[str, dict] = {}
+    unmatched = []
+
+    def put(kind: str, text: str, alt: str | None, payload: dict):
+        m = (matcher or match)(text, alt)
+        payload["match"] = {k: m[k] for k in ("verdict", "sku", "name", "confidence", "why")}
+        if m["verdict"] == "no_match":
+            unmatched.append((kind, text, payload))
+            return
+        if m["verdict"] == "ask":
+            a = ask(f"match:{kind}:{text}", f"Is '{text}' ({kind}) the same as {m['name']}? (confidence {m['confidence']})", "yes_no", ["yes", "no"])
+            if a == "no":
+                unmatched.append((kind, text, payload))
+                return
+        lines.setdefault(m["sku"], {"sku": m["sku"], "name": m["name"], "gst_rate_catalog": m["gst_rate"]})[kind] = payload
+
+    for ln in agr.get("lines", []):
+        put("agreed", ln["item_text"], ln.get("item_text_roman"), dict(ln))
+    for ln in ch.get("lines", []):
+        put("received", ln["item_text"], None, dict(ln))
+    charges = []
+    for ln in inv.get("lines", []):
+        if ln.get("qty") in (None, 0):
+            charges.append(ln)
+        else:
+            put("billed", ln["desc"], None, dict(ln))
+
+    # unmatched items: if all three documents mention an unknown item, it is one new product, not three
+    for kind, text, payload in unmatched:
+        if kind == "billed":
+            later = [p for k, t, p in unmatched if k == "agreed" and p.get("rate_basis") == "to_be_told_later"]
+            hint = " The chat said its rate would be told later." if later else ""
+            a = ask(f"new_item:{text}", f"'{text}' on the bill ({payload.get('qty') or 0:g} x Rs {payload.get('rate') or 0:g}) is not in our catalogue (no match).{hint} Accept this line or reject it?",
+                    "accept_reject", ["accept", "reject"])
+            check("item_in_catalogue", a == "accept", f"'{text}' not in catalogue" + (f" -> owner: {a}" if a else ""), {"bill": text})
+            if a == "reject":
+                amt = float(payload.get("amount") or 0)
+                gst = float(payload.get("gst_rate") or 0) / 100
+                extra_claims.append({"item": f"{text} (rejected: not in catalogue)", "claim_taxable": amt, "gst_rate": gst * 100,
+                                     "claim_gst": round(amt * gst, 2), "claim_total": round(amt * (1 + gst), 2)})
+    # ---- per-SKU money checks
+    tol = R["tolerances"]
+    claim_lines, payable_taxable = [], 0.0
+    for sku, L in lines.items():
+        a, r_, b = L.get("agreed"), L.get("received"), L.get("billed")
+        ev = {"agreed": (a or {}).get("evidence"), "received": (r_ or {}).get("evidence"), "billed": (b or {}).get("desc")}
+        if not b:
+            check("billed", True, f"{L['name']}: agreed/received but not on this bill", ev)
+            continue
+        not_ordered = False
+        if not a:
+            ans = ask(f"ordered:{sku}", f"{L['name']} is on the bill but not in the agreement. Was it ordered?", "yes_no", ["yes", "no"])
+            check("ordered", ans == "yes", f"{L['name']} billed but no agreement found" + (f" -> owner says {ans}" if ans else ""), ev)
+            not_ordered = ans == "no"
+        # agreed rate
+        agreed_rate, basis = (a or {}).get("rate"), (a or {}).get("rate_basis", "not_mentioned")
+        if a and basis == "same_as_last_time":
+            past = last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"])
+            distinct = sorted({float(p["rate"]) for p in past})
+            if len(distinct) == 1:
+                agreed_rate = distinct[0]
+                check("same_as_last_time", True, f"'Same as last time' = ₹{agreed_rate:g} (invoice {past[0]['invoice_no']}, {past[0]['date']})", ev)
+            elif len(distinct) > 1:
+                opts = "; ".join(f"₹{float(p['rate']):g} on {p['date']} ({p['invoice_no']}{', ' + p['note'] if p['note'] else ''})" for p in past)
+                ans = ask(f"rate:{sku}", f"'Rate same as last time' for {L['name']}: there were {len(distinct)} different recent rates: {opts}. Which one was meant?",
+                          "pick_rate", [f"{r:g}" for r in distinct], audience="supplier")
+                if ans is not None:
+                    agreed_rate = float(ans)
+                check("same_as_last_time", ans is not None, f"ambiguous: {opts}" + (f" -> confirmed Rs {float(ans):g}" if ans is not None else ""), ev)
+            else:
+                ans = ask(f"rate:{sku}", f"'Rate same as last time' for {L['name']}, but no purchase from {sup['name']} in the last {R['history']['same_rate_window_days']} days. What was the rate?",
+                          "number", [], audience="supplier")
+                if ans is not None:
+                    agreed_rate = float(ans)
+        elif a and basis == "to_be_told_later":
+            ans = ask(f"rate_later:{sku}", f"Rate for {L['name']} was 'to be told later'. Bill says Rs {b['rate']:g}. Accept this rate?", "accept_reject", ["accept", "reject"])
+            if ans == "accept":
+                agreed_rate = float(b["rate"])
+            check("rate_agreed", ans == "accept", f"rate not agreed in advance; billed Rs {b['rate']:g}" + (f" -> owner: {ans}" if ans else ""), ev)
+            not_ordered = not_ordered or ans == "reject"
+        if a and len(a.get("offers") or []) > 1:
+            notes.append(f"{L['name']}: rates discussed {a['offers']} -> final ₹{a['rate']:g}")
+        billed_qty, billed_rate = float(b["qty"]), float(b["rate"])
+        recv_qty = float(r_["qty"]) if r_ and r_.get("qty") is not None else None
+        agreed_qty = float(a["qty"]) if a and a.get("qty") is not None else None
+        # unit sanity (spoken unit may be misheard; catalogue unit decides)
+        units = {k: unit_norm(v.get("unit")) for k, v in (("agreed", a), ("received", r_), ("billed", b)) if v}
+        # quantity: bill vs what arrived
+        if recv_qty is None:
+            ans = ask(f"received:{sku}", f"No delivery slip line for {L['name']}. How many arrived?", "number")
+            recv_qty = float(ans) if ans is not None else None
+        if recv_qty is None:
+            qty_ok_for_pay = billed_qty
+        else:
+            short = billed_qty - recv_qty
+            check("qty_billed_vs_received", short <= tol["qty_units"],
+                  f"{L['name']}: billed {billed_qty:g}, received {recv_qty:g}" + (f" -> {short:g} short" if short > 0 else ""), ev,
+                  amount=max(0.0, short) * billed_rate)
+            qty_ok_for_pay = min(billed_qty, recv_qty)
+        if agreed_qty is not None and recv_qty is not None and recv_qty < agreed_qty:
+            notes.append(f"{L['name']}: ordered {agreed_qty:g}, received {recv_qty:g}; {agreed_qty - recv_qty:g} still pending")
+        # rate: bill vs agreement
+        if agreed_rate is not None:
+            over = billed_rate - float(agreed_rate)
+            check("rate_billed_vs_agreed", over <= tol["rate_rupees"],
+                  f"{L['name']}: billed ₹{billed_rate:g} vs agreed ₹{float(agreed_rate):g}" + (f" (+₹{over:g}/unit)" if over > 0 else ""),
+                  ev, amount=max(0.0, over) * qty_ok_for_pay if over > tol["rate_rupees"] else 0.0)
+            # fix (after eval set A, e19): within the tolerance the billed rate counts as the agreed rate in the claim too
+            pay_rate = billed_rate if over <= tol["rate_rupees"] else float(agreed_rate)
+        else:
+            pay_rate = billed_rate
+        # GST rate sanity vs catalogue HSN rate
+        if b.get("gst_rate") is not None and abs(float(b["gst_rate"]) - L["gst_rate_catalog"]) > 0.01:
+            check("gst_rate", False, f"{L['name']}: billed GST {b['gst_rate']:g}% vs catalogue {L['gst_rate_catalog']:g}%", ev)
+        allowed = 0.0 if not_ordered else qty_ok_for_pay * pay_rate
+        claim = billed_qty * billed_rate - allowed
+        gst = float(b.get("gst_rate") or 0) / 100
+        payable_taxable += allowed
+        if claim > 0.005:
+            claim_lines.append({"sku": sku, "item": L["name"], "billed_qty": billed_qty, "billed_rate": billed_rate,
+                                "allowed_qty": qty_ok_for_pay, "allowed_rate": pay_rate, "claim_taxable": round(claim, 2),
+                                "gst_rate": gst * 100, "claim_gst": round(claim * gst, 2), "claim_total": round(claim * (1 + gst), 2)})
+        L["units"] = units
+        L["result"] = {"billed": billed_qty * billed_rate, "allowed": allowed, "claim": round(claim, 2)}
+
+    # ---- terms: credit days and freight
+    agreed_days = agr.get("credit_days")
+    if agreed_days is None:
+        agreed_days = int(sup["default_credit_days"])
+        notes.append(f"Credit days not stated in the deal; using {sup['name']}'s usual {agreed_days} days")
+    bill_days = inv.get("credit_days")
+    if bill_days is not None:
+        check("credit_days", bill_days >= agreed_days - R["tolerances"]["credit_days_shorter"],
+              f"Bill says {bill_days} days, agreed {agreed_days} days", {"agreed": agr.get("evidence"), "billed": f"{bill_days} days"})
+    # Freight from ONE source: the parsed freight field if set, else freight-like charge lines (never both).
+    FREIGHT_WORDS = ("FREIGHT", "TRANSPORT", "BHADA", "CARTAGE", "DELIVERY CHARGE")
+    is_freight = [c for c in charges if any(w in str(c.get("desc", "")).upper() for w in FREIGHT_WORDS)]
+    freight_billed = float(inv.get("freight") or 0) or sum(float(c.get("amount") or 0) for c in is_freight)
+    # Any other charge (hammali, loading, packing...) that the deal never mentioned becomes a question, not a silent payment.
+    for c in charges:
+        if c in is_freight:
+            continue
+        amt = float(c.get("amount") or 0)
+        ans = ask(f"charge:{c.get('desc')}", f"The bill adds '{c.get('desc')}' Rs {amt:g}, which the deal never mentioned. Accept it?", "accept_reject", ["accept", "reject"])
+        check("extra_charge", ans == "accept", f"'{c.get('desc')}' Rs {amt:g} not in the agreement" + (f" -> owner: {ans}" if ans else ""),
+              {"billed": c.get("desc")}, amount=0 if ans == "accept" else amt)
+        if ans == "reject":
+            extra_claims.append({"item": f"{c.get('desc')} (charge not agreed)", "claim_total": amt})
+    freight_claim = 0.0
+    if freight_billed > 0:
+        if agr.get("freight_by") == "supplier":
+            freight_claim = freight_billed
+            check("freight", False, f"₹{freight_billed:g} freight billed, but the supplier agreed to pay transport",
+                  {"agreed": agr.get("evidence"), "billed": f"freight ₹{freight_billed:g}"}, amount=freight_billed)
+        elif agr.get("freight_by") == "not_mentioned":
+            ans = ask("freight", f"Rs {freight_billed:g} freight is on the bill; the deal didn't say who pays transport. Accept it?", "accept_reject", ["accept", "reject"])
+            if ans == "reject":
+                freight_claim = freight_billed
+    # ---- totals and the proposed action
+    claim_lines += extra_claims
+    claim_total = round(sum(c["claim_total"] for c in claim_lines) + freight_claim, 2)
+    invoice_total = float(inv.get("total") or 0)
+    due = inv_date + dt.timedelta(days=agreed_days)
+    if questions:
+        status = "needs_answer"
+    elif claim_total > 0:
+        status = "hold_and_claim"
+    else:
+        status = "pay"
+    out = {
+        "status": status,
+        "supplier": {"id": supplier_id, "name": sup["name"], "language": sup["language"]},
+        "invoice": {"no": inv.get("invoice_no"), "date": inv.get("date"), "total": invoice_total},
+        "lines": list(lines.values()),
+        "checks": checks,
+        "questions": questions,
+        "answers_used": used,
+        "notes": notes,
+        "requires_approval": True,
+    }
+    if claim_total > 0:
+        out["debit_note"] = {
+            "type": "debit_note_commercial_claim",
+            "against_invoice": inv.get("invoice_no"),
+            "lines": claim_lines + ([{"item": "Freight billed contrary to agreement", "claim_total": freight_claim}] if freight_claim else []),
+            "total": claim_total,
+            "request": "Please issue a GST credit note for this amount (Section 34: the supplier issues the credit note).",
+        }
+    out["payment_voucher"] = {
+        "pay_to": sup["name"], "invoice": inv.get("invoice_no"),
+        "amount": round(invoice_total - claim_total, 2), "withheld": claim_total,
+        "due_date": due.isoformat(), "credit_days_used": agreed_days,
+        "status": "draft_waiting_for_answers" if questions else "draft_waiting_for_approval",
+    }
+    return out

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billkul: supplier bills to check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Design reasons are written down in web/DESIGN.md (ledger / bahi-khata identity). */
+:root{
+  --paper:#f7f2e4; --paper-2:#eee6d0; --ink:#1d2433; --ink-2:#4a5060; --rule:#c9d3e2; --rule-strong:#9fb0c9;
+  --margin:#c8473b; --red:#9e2a1d; --blue:#1f4e8c; --blue-ink:#ffffff; --amber:#7a4f00; --amber-bg:#f5e6bf;
+  --font:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --hi:"IBM Plex Sans Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif;
+}
+:root[data-theme="night"]{
+  --paper:#1c1e23; --paper-2:#24272e; --ink:#ece6d6; --ink-2:#b9b3a3; --rule:#343c4a; --rule-strong:#4b5a72;
+  --margin:#b5483c; --red:#ff9e92; --blue:#93b8ff; --blue-ink:#0f1726; --amber:#f2c66d; --amber-bg:#3a2f14;
+}
+*{box-sizing:border-box}
+html{background:var(--paper-2)}
+body{margin:0;background:var(--paper-2);color:var(--ink);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums}
+:lang(hi), .hi{font-family:var(--hi)}
+a{color:var(--blue)} button,a,summary,label[for],select{cursor:pointer} button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:8px;background:var(--paper);padding:6px 10px;z-index:5}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--rule-strong);background:var(--paper)}
+.brand{font-weight:600;font-size:21px;letter-spacing:-.01em}
+.tag{color:var(--ink-2)} .grow{flex:1} .counts{color:var(--ink-2);font-size:14px}
+.btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:3px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink)}
+.btn:hover{border-color:var(--ink)} .btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--blue-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)} .btn:disabled{opacity:.5}
+.btn.quiet{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0;min-height:calc(100vh - 58px)}
+/* register */
+.register{border-right:1px solid var(--rule-strong);padding:14px 0;background:var(--paper-2)}
+.register h2{font-size:15px;font-weight:600;margin:0 18px 8px}
+.register ol{list-style:none;margin:0;padding:0}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;padding:11px 18px;border-top:1px solid var(--rule);cursor:pointer;min-height:44px}
+.row:hover{background:var(--paper)} .row[aria-current="true"]{background:var(--paper);box-shadow:inset 4px 0 0 var(--margin)}
+.row:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.row .sup{font-weight:600} .row .amt{text-align:right}
+.row .sub{color:var(--ink-2);font-size:13px} .row .st{font-size:13px;text-align:right;white-space:nowrap}
+.mk{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px;background:currentColor}
+.s-pay{color:var(--blue)} .s-hold{color:var(--red)} .s-ask{color:var(--amber)} .s-done{color:var(--ink-2)}
+.state{padding:14px 18px;color:var(--ink-2)}
+/* bill sheet */
+main{padding:22px 26px 30px;min-width:0}
+.sheet{background:var(--paper);border:1px solid var(--rule-strong);border-left:4px double var(--margin);box-shadow:0 1px 0 var(--rule-strong),0 10px 24px -18px rgba(0,0,0,.45);padding:22px 26px 26px 30px;max-width:1180px}
+.sheet h1{font-size:24px;margin:0;font-weight:600} .meta{color:var(--ink-2);margin:2px 0 0}
+.sheet h2{font-size:16px;font-weight:600;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule-strong)}
+.verdict{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:18px 0 4px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stamp{display:inline-block;border:2.5px solid currentColor;padding:6px 14px 4px;font-weight:600;font-size:22px;letter-spacing:.12em;transform:rotate(-3deg);border-radius:4px;line-height:1.1}
+.stamp small{display:block;font-size:11px;letter-spacing:.04em;font-weight:500}
+.verdict p{margin:0;font-size:18px;max-width:640px} .verdict .total{color:var(--ink-2);font-size:14px}
+.red{color:var(--red)} .bluet{color:var(--blue)}
+/* questions */
+.q{background:var(--amber-bg);border:1px solid var(--amber);padding:12px 14px;margin:10px 0;border-radius:3px}
+.q .who{font-size:13px;font-weight:600;color:var(--amber);margin:0 0 4px} .q p{margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opts input{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);border-radius:3px;width:140px}
+/* reconciliation table */
+table.rec{width:100%;border-collapse:collapse}
+.rec th{font-size:13px;font-weight:600;color:var(--ink-2);text-align:left;padding:6px 8px;border-bottom:2px solid var(--rule-strong)}
+.rec td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.rec .num{text-align:right;white-space:nowrap}
+.rec tfoot td{border-bottom:0;font-weight:600}
+.said{color:var(--ink-2);font-size:13px;margin-top:2px}
+.unsure{color:var(--amber);font-size:13px}
+/* checks */
+ul.checks{list-style:none;padding:0;margin:0}
+.checks li{display:grid;grid-template-columns:26px 1fr auto;gap:6px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.tick{font-weight:600} .tick.ok{color:var(--blue)} .tick.no{color:var(--red)}
+.quote{color:var(--ink-2);font-size:13px}
+/* sources */
+.papers{display:grid;grid-template-columns:1.1fr 0.9fr 1.2fr;gap:18px;align-items:start}
+.paper h3{font-size:14px;margin:0 0 6px;font-weight:600} .paper .how{color:var(--ink-2);font-size:13px;margin:0 0 8px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:2px solid var(--rule-strong);background:var(--paper-2)}
+.chat{list-style:none;margin:0;padding:0} .chat li{padding:4px 0;border-bottom:1px dashed var(--rule)} .chat b{font-weight:600}
+.slip{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--rule-strong)}
+.pdf{width:100%;height:340px;border:1px solid var(--rule-strong);background:#fff}
+audio{width:100%}
+/* message slip */
+.msg{background:var(--paper-2);border:1px solid var(--rule-strong);padding:14px 16px;font-size:17px;line-height:1.75}
+.msgchecks{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink-2)}
+details summary{color:var(--blue);margin-top:8px} details .quote{margin-top:6px}
+/* approval */
+.approve{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px}
+.field label{font-size:13px;color:var(--ink-2)}
+.field input{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);border-radius:3px}
+.hint{font-size:13px;color:var(--amber);margin:8px 0 0} .done{margin-top:10px}
+footer{padding:14px 26px 30px;color:var(--ink-2);font-size:13px;max-width:1180px}
+dialog{border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);padding:20px;max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+@media (max-width:1100px){.papers{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr} .register{border-right:0;border-bottom:1px solid var(--rule-strong)}
+  main{padding:12px} .sheet{padding:16px 14px 18px 16px}
+  .rec thead{display:none} .rec tr{display:block;border-bottom:1px solid var(--rule-strong);padding:6px 0}
+  .rec td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:right}
+  .rec td::before{content:attr(data-label);color:var(--ink-2);text-align:left;font-size:13px}
+  .rec td:first-child{display:block;text-align:left} .rec td:first-child::before{content:none}
+  .checks li{grid-template-columns:22px 1fr}
+  .checks li .num{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sheet">Skip to the open bill</a>
+<header class="top">
+  <span class="brand">Billkul</span>
+  <span class="tag">Billkul theek? Check before you pay.</span>
+  <span class="grow"></span>
+  <span class="counts" id="counts" aria-live="polite"></span>
+  <button class="btn" id="theme" type="button" aria-pressed="false">Night</button>
+</header>
+<div class="layout">
+  <nav class="register" aria-label="Supplier bills to check">
+    <h2>Bills to check</h2>
+    <ol id="list" aria-busy="true"><li class="state">Loading bills…</li></ol>
+  </nav>
+  <main id="sheet" tabindex="-1"><p class="state">Choose a bill from the list.</p></main>
+</div>
+<footer>
+  How the papers are read: speech by whisper-large-v3-turbo, photos by LightOnOCR-3-4B, PDFs by docling, Hinglish terms by Qwen3.8-27B with a strict schema,
+  item matching by bge-m3 and Qwen3-Reranker-4B, the message by Hy-MT2-1.8B and Qwen3Guard-Gen-4B, all on Superlinked SIE. Every rupee is computed in plain Python.
+  Nothing is paid or sent from this screen.
+</footer>
+<dialog id="rejectDlg" aria-labelledby="rejectTitle">
+  <h2 id="rejectTitle" style="margin-top:0;font-size:17px">Reject this bill?</h2>
+  <p id="rejectText"></p>
+  <div class="opts"><button class="btn" id="rejectYes" type="button">Reject bill</button><button class="btn primary" id="rejectNo" type="button">Keep it open</button></div>
+</dialog>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rs = n => { const x = Number(n||0); return "₹" + x.toLocaleString("en-IN", Number.isInteger(x) ? {maximumFractionDigits:0} : {minimumFractionDigits:2, maximumFractionDigits:2}); };
+const day = iso => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); };
+const hasHi = s => /[ऀ-ॿ]/.test(s||"");
+const KIND = {voice:"voice note", chat:"WhatsApp chat", photo:"challan photo", pdf:"invoice PDF"};
+let current = null;
+
+/* theme toggle (day paper is the default identity; night is fully supported) */
+function setTheme(t){ document.documentElement.dataset.theme = t; const b = $("#theme"); b.textContent = t==="night" ? "Day" : "Night"; b.setAttribute("aria-pressed", t==="night"); try{ localStorage.setItem("billkul-theme", t); }catch(e){} }
+try{ setTheme(localStorage.getItem("billkul-theme") || "day"); }catch(e){ setTheme("day"); }
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme==="night" ? "day" : "night");
+
+async function api(path, opts){
+  const r = await fetch(path, opts); let j = null;
+  try{ j = await r.json(); }catch(e){ throw new Error("The server sent something unreadable."); }
+  if(!r.ok) throw new Error(j && j.error ? j.error : "Server error " + r.status);
+  return j;
+}
+
+function statusOf(c, approval){
+  if(approval) return approval==="approve" ? ["Approved","s-done"] : ["Rejected","s-done"];
+  if(c.status==="pay") return ["Pay","s-pay"];
+  if(c.status==="hold_and_claim") return [`Hold ${rs(c.withheld)}`,"s-hold"];
+  return ["Needs your answer","s-ask"];
+}
+
+async function loadList(){
+  const list = $("#list");
+  try{
+    const cases = await api("/api/cases");
+    list.setAttribute("aria-busy","false");
+    if(!cases.length){ list.innerHTML = `<li class="state">No checked bills yet. Run <code>uv run python -m billkul.pipeline cases/case01</code> and reload.</li>`; $("#counts").textContent = ""; return; }
+    const open = cases.filter(c=>!c.approval).length;
+    $("#counts").textContent = `${open} of ${cases.length} waiting for you`;
+    list.innerHTML = cases.map(c => {
+      const [label, cls] = statusOf(c, c.approval);
+      const kinds = c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
+      return `<li><button type="button" class="row" data-c="${c.case}" aria-current="${current===c.case}">
+        <span class="sup">${esc(c.supplier)}</span><span class="amt">${rs(c.total)}</span>
+        <span class="sub">${esc(c.invoice)}</span><span class="st ${cls}"><span class="mk" aria-hidden="true"></span>${label}</span>
+        <span class="sub" style="grid-column:1/3">${esc(kinds)}</span></button></li>`;
+    }).join("");
+    list.querySelectorAll(".row").forEach(b => b.onclick = () => openCase(b.dataset.c, true));
+    return cases;
+  }catch(e){
+    list.setAttribute("aria-busy","false");
+    list.innerHTML = `<li class="state">Could not load the bills: ${esc(e.message)} <button class="btn" type="button" id="retryList">Try again</button></li>`;
+    $("#retryList").onclick = loadList;
+  }
+}
+
+/* ---------- sheet sections ---------- */
+function verdictHtml(r){
+  const d = r.decision, pv = d.payment_voucher, ap = r.approval;
+  let stamp, line;
+  if(ap){
+    stamp = ap.action==="approve" ? `<span class="stamp bluet">Passed<small>${esc(day(ap.at))}</small></span>` : `<span class="stamp red">Rejected<small>${esc(day(ap.at))}</small></span>`;
+  } else if(d.status==="pay") stamp = `<span class="stamp bluet">Pay</span>`;
+  else if(d.status==="hold_and_claim") stamp = `<span class="stamp red">Hold</span>`;
+  else stamp = `<span class="stamp" style="color:var(--amber)">Ask</span>`;
+  if(d.status==="pay") line = `Pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the agreed ${pv.credit_days_used} days.`;
+  else if(d.status==="hold_and_claim") line = `Hold <b class="red">${rs(pv.withheld)}</b> and pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the agreed ${pv.credit_days_used} days.`;
+  else line = `Nothing is paid until ${d.questions.length===1?"this question is":"these questions are"} answered.`;
+  return `<div class="verdict">${stamp}<div><p>${line}</p><p class="total">Bill total ${rs(d.invoice.total)}</p></div></div>`;
+}
+
+function questionsHtml(r){
+  const d = r.decision;
+  if(!d.questions.length || r.approval) return "";
+  return `<section aria-labelledby="qh"><h2 id="qh">Before anything is paid</h2>` + d.questions.map((q,i)=>{
+    const who = q.audience==="supplier" ? `Ask ${esc(d.supplier.name)} (the message below asks them), then record the answer` : "Your decision";
+    const opts = q.options.length
+      ? q.options.map(o=>`<button type="button" class="btn" data-q="${esc(q.id)}" data-v="${esc(o)}">${q.kind==="pick_rate" ? rs(o) : esc(o[0].toUpperCase()+o.slice(1))}</button>`).join("")
+      : `<label class="hi" for="n${i}" style="font-family:var(--font)">Value</label><input id="n${i}" type="number" step="any" inputmode="decimal"><button type="button" class="btn" data-q="${esc(q.id)}" data-num="n${i}">Save</button>`;
+    return `<div class="q"><p class="who">${who}</p><p>${esc(q.text)}</p><div class="opts">${opts}</div></div>`;
+  }).join("") + `</section>`;
+}
+
+function said(L){
+  const bits = [];
+  for(const k of ["agreed","received","billed"]){ const m = L[k]; if(!m) continue; const t = m.item_text || m.desc; if(t) bits.push(`<span class="${hasHi(t)?"hi":""}">${esc(t)}</span>`); }
+  const conf = Math.min(...["agreed","received","billed"].filter(k=>L[k]&&L[k].match).map(k=>L[k].match.confidence));
+  const sure = isFinite(conf) && conf < 0.9 ? ` <span class="unsure">(matched, ${Math.round(conf*100)}% sure: please glance)</span>` : "";
+  return `<div class="said">as written: ${bits.join(" · ")}${sure}</div>`;
+}
+
+function recHtml(r){
+  const d = r.decision; const dn = d.debit_note;
+  const rows = d.lines.map(L=>{
+    const a = L.agreed, rc = L.received, b = L.billed, res = L.result;
+    const agreed = !a ? `<span class="red">not in the deal</span>` : (a.rate!=null ? `${a.qty??"?"} ${esc(a.unit||"")} @ ${rs(a.rate)}${(a.offers||[]).length>1?`<div class="said">talked ${a.offers.map(rs).join(", then ")}</div>`:""}` : `${a.qty??"?"} ${esc(a.unit||"")}, rate ${esc(String(a.rate_basis).replaceAll("_"," "))}`);
+    const recv = rc ? `${rc.qty}` : `<span class="red">not on the slip</span>`;
+    const billed = b ? `${b.qty} @ ${rs(b.rate)}` : `not on this bill`;
+    const allowed = res ? rs(res.allowed) : "";
+    const diff = res ? (res.claim>0 ? `<span class="red">${rs(res.claim)}</span>` : rs(0)) : "";
+    return `<tr><td><b>${esc(L.name)}</b>${said(L)}</td><td data-label="Agreed">${agreed}</td><td class="num" data-label="Received">${recv}</td>
+      <td class="num" data-label="Billed">${billed}</td><td class="num" data-label="Allowed">${allowed}</td><td class="num" data-label="Difference">${diff}</td></tr>`;
+  }).join("");
+  const foot = dn ? `<tfoot><tr><td colspan="5" data-label="">Claim on the debit note, with GST and other charges</td><td class="num red" data-label="Claim">${rs(dn.total)}</td></tr></tfoot>` : "";
+  return `<section aria-labelledby="rh"><h2 id="rh">Agreed, received, billed</h2>
+    <table class="rec"><thead><tr><th scope="col">Item</th><th scope="col">Agreed</th><th scope="col" class="num">Received</th><th scope="col" class="num">Billed</th><th scope="col" class="num">Allowed</th><th scope="col" class="num">Difference</th></tr></thead>
+    <tbody>${rows}</tbody>${foot}</table></section>`;
+}
+
+function checksHtml(r){
+  const d = r.decision;
+  const skip = new Set(["qty_billed_vs_received","rate_billed_vs_agreed"]);
+  const items = d.checks.filter(c=>!skip.has(c.check)).map(c=>{
+    const ev = Object.entries(c.evidence||{}).filter(([k,v])=>v).map(([k,v])=>`${k}: “<span class="${hasHi(v)?"hi":""}">${esc(v)}</span>”`).join("; ");
+    return `<li><span class="tick ${c.ok?"ok":"no"}" aria-label="${c.ok?"passed":"failed"}">${c.ok?"✓":"✗"}</span>
+      <span>${esc(c.detail)}${ev?`<div class="quote">${ev}</div>`:""}</span><span class="num red">${!c.ok && c.amount ? rs(c.amount) : ""}</span></li>`;
+  }).join("");
+  const notes = (d.notes||[]).filter(n=>typeof n==="string").map(n=>`<li><span class="tick" aria-hidden="true">·</span><span>${esc(n)}</span><span></span></li>`).join("");
+  return `<section aria-labelledby="th"><h2 id="th">Terms and other checks</h2><ul class="checks">${items}${notes}</ul></section>`;
+}
+
+function papersHtml(r){
+  const ra = r.reads.agreement, media = r.media;
+  const agrFile = media.find(m=>m.startsWith("agreement.")), slip = media.find(m=>m.startsWith("challan."));
+  const deal = ra.kind==="voice"
+    ? `<audio controls preload="none" src="/media/${r.case}/${agrFile}"></audio><blockquote lang="hi">${esc(ra.text)}</blockquote><p class="how">Heard in Roman: ${esc(ra.text_roman)}</p>`
+    : `<ul class="chat">${(ra.messages||[]).map(m=>`<li><b>${esc(m.sender)}:</b> ${esc(m.text)}</li>`).join("")}</ul>`;
+  const note = r.extracted.challan.notes ? `<p class="how">Note on the slip: <b>${esc(r.extracted.challan.notes)}</b></p>` : "";
+  return `<section aria-labelledby="ph"><h2 id="ph">What the papers say</h2><div class="papers">
+    <div class="paper"><h3>The deal</h3><p class="how">${ra.kind==="voice"?"Voice note from the supplier's chat":"WhatsApp chat with the supplier"}</p>${deal}</div>
+    <div class="paper"><h3>What arrived</h3><p class="how">Delivery challan, photographed</p>
+      <a href="/media/${r.case}/${slip}" target="_blank" rel="noopener"><img class="slip" src="/media/${r.case}/${slip}" alt="Photo of the delivery challan for bill ${esc(r.decision.invoice.no)}" width="800" height="600"></a>${note}</div>
+    <div class="paper"><h3>What was billed</h3><p class="how">Supplier's tax invoice, ${esc(String(r.extracted.invoice.method).replace("_"," "))}. <a href="/media/${r.case}/invoice.pdf" target="_blank" rel="noopener">Open the PDF</a></p>
+      <iframe class="pdf" title="Supplier invoice PDF" src="/media/${r.case}/invoice.pdf#toolbar=0&view=FitH" width="600" height="340"></iframe></div>
+  </div></section>`;
+}
+
+function messageHtml(r){
+  const m = r.reply, sup = r.decision.supplier.name;
+  if(!m) return `<section aria-labelledby="mh"><h2 id="mh">Message to ${esc(sup)}</h2><p class="state" style="padding:0">No message is needed: the open question is for you.</p></section>`;
+  if(m.status==="translating") return `<section aria-labelledby="mh"><h2 id="mh">Message to ${esc(sup)}</h2><p class="state" style="padding:0" aria-live="polite">Writing the Hindi message and checking it. A model that has been idle can take a minute or two; this updates by itself.</p></section>`;
+  const ok = (v, yes, no) => `<li><span class="tick ${v?"ok":"no"}" aria-hidden="true">${v?"✓":"✗"}</span> ${v?yes:no}</li>`;
+  const blocked = m.status!=="waiting_for_approval";
+  return `<section aria-labelledby="mh"><h2 id="mh">Message to ${esc(sup)}, in Hindi</h2>
+    ${blocked?`<p class="hint">Held back for you to read: a check below did not pass, so it will not be sent as is.</p>`:""}
+    <div class="msg" lang="hi">${esc(m.text_hi || "(The translation changed a number, so only the English draft is shown below.)")}</div>
+    <ul class="msgchecks">${ok(m.guard_en==="Safe","English draft passed the guard","English draft failed the guard")}${ok(m.guard_hi==="Safe","Hindi text passed the guard","Hindi text failed the guard")}${ok(m.numbers_ok,"every number kept","a number changed")}${ok(m.meaning_ok,"translated back, every amount kept its meaning","translated back, an amount changed meaning")}</ul>
+    <details><summary>English draft and the back-translation</summary><p class="quote">${esc(m.text_en)}</p><p class="quote">${esc(m.back_translation)}</p></details></section>`;
+}
+
+function approvalHtml(r){
+  const d = r.decision, ap = r.approval, pv = d.payment_voucher;
+  if(ap){
+    const files = (ap.files||[]).map(f=>`<a href="/download/${r.case}/${f}" download>${esc(f)}</a>`).join(", ");
+    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.</p>
+      <button type="button" class="btn quiet" id="reset">Undo answers and decision</button></section>`;
+  }
+  const translating = (r.reply||{}).status==="translating";
+  const blocked = d.questions.length>0 || translating;
+  const label = d.status==="pay" ? `Approve payment of ${rs(pv.amount)}` : d.status==="hold_and_claim" ? `Approve: hold ${rs(pv.withheld)}, pay ${rs(pv.amount)}` : "Approve";
+  return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2>
+    <div class="approve"><div class="field"><label for="note">Note for the ledger (optional)</label><input id="note" type="text" autocomplete="off"></div>
+      <button type="button" class="btn primary" id="approve" ${blocked?"disabled":""}>${label}</button>
+      <button type="button" class="btn" id="reject">Reject this bill</button></div>
+    ${d.questions.length?`<p class="hint">Answer the question${d.questions.length>1?"s":""} above first.</p>`:""}
+    ${translating?`<p class="hint">Waiting for the checked message before approval.</p>`:""}
+    <p class="quote" style="margin-top:8px">Approving writes the payment voucher${d.debit_note?", the debit note and a Tally import file":""}. Nothing is paid or sent from here.</p>
+    ${Object.keys(d.answers_used||{}).length?`<p class="quote">Your answers so far: ${Object.entries(d.answers_used).map(([k,v])=>`${esc(k.split(":").slice(1).join(":")||k)} = ${esc(v)}`).join("; ")}. <button type="button" class="btn quiet" id="reset">Undo</button></p>`:""}
+  </section>`;
+}
+
+function render(r){
+  const d = r.decision;
+  const kinds = Object.values(r.reads).map(x=>KIND[x.kind]||x.kind).join(", ");
+  $("#sheet").innerHTML = `<article class="sheet" aria-labelledby="sup">
+    <h1 id="sup">${esc(d.supplier.name)}</h1>
+    <p class="meta">Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
+    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${papersHtml(r)}${messageHtml(r)}${approvalHtml(r)}</article>`;
+  wire(r);
+}
+
+function sheetError(msg, retry){
+  $("#sheet").innerHTML = `<div class="sheet"><p>Something went wrong: ${esc(msg)}</p><button type="button" class="btn" id="retrySheet">Try again</button></div>`;
+  $("#retrySheet").onclick = retry;
+}
+
+function wire(r){
+  document.querySelectorAll("button[data-q]").forEach(b => b.onclick = async () => {
+    let v = b.dataset.v;
+    if(b.dataset.num){ v = $("#"+b.dataset.num).value; if(!v){ $("#"+b.dataset.num).focus(); return; } }
+    b.disabled = true; b.textContent = "Saving…";
+    try{ render(await api(`/api/case/${r.case}/answer`, {method:"POST", body: JSON.stringify({id:b.dataset.q, value:v})})); loadList(); }
+    catch(e){ sheetError(e.message, () => openCase(r.case)); }
+  });
+  const act = async (action) => {
+    try{ render(await api(`/api/case/${r.case}/approve`, {method:"POST", body: JSON.stringify({action, note: ($("#note")||{}).value||""})})); loadList(); $("#ah") && $("#ah").scrollIntoView({block:"center"}); }
+    catch(e){ sheetError(e.message, () => openCase(r.case)); }
+  };
+  $("#approve") && ($("#approve").onclick = () => act("approve"));
+  if($("#reject")){
+    $("#reject").onclick = () => { $("#rejectText").textContent = `Bill ${r.decision.invoice.no} from ${r.decision.supplier.name} will be marked rejected in the ledger. Nothing is sent.`; $("#rejectDlg").showModal(); $("#rejectNo").focus(); };
+    $("#rejectYes").onclick = () => { $("#rejectDlg").close(); act("reject"); };
+    $("#rejectNo").onclick = () => $("#rejectDlg").close();
+  }
+  document.querySelectorAll("#reset").forEach(b => b.onclick = async () => {
+    try{ render(await api(`/api/case/${r.case}/reset`, {method:"POST", body:"{}"})); loadList(); }
+    catch(e){ sheetError(e.message, () => openCase(r.case)); }
+  });
+  clearTimeout(window._poll);
+  if((r.reply||{}).status==="translating") window._poll = setTimeout(async () => { if(current===r.case){ try{ render(await api(`/api/case/${r.case}`)); }catch(e){} } }, 3000);
+}
+
+async function openCase(c, focus){
+  current = c;
+  document.querySelectorAll(".row").forEach(b => b.setAttribute("aria-current", b.dataset.c===c));
+  $("#sheet").innerHTML = `<p class="state" aria-live="polite">Opening the bill…</p>`;
+  try{ render(await api(`/api/case/${c}`)); if(focus) $("#sheet").focus({preventScroll:false}); }
+  catch(e){ sheetError(e.message, () => openCase(c, focus)); }
+}
+
+loadList().then(cases => { if(cases && cases.length) openCase(cases[0].case, false); });
+</script>
+</body>
+</html>

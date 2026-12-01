@@ -1,0 +1,6 @@
+supplier_id,name,name_hi,aliases,city,gstin,phone,language,default_credit_days
+SUP-GUPTA,Gupta Traders,गुप्ता ट्रेडर्स,gupta ji|gupta traders|gupta trading|gupta bhai,Indore,23AAAPG1234M1Z5,+91-90000-00001,hi,30
+SUP-AGRAWAL,Agrawal Distributors,अग्रवाल डिस्ट्रीब्यूटर्स,agrawal ji|agarwal|agrawal distributor,Indore,23AABFA5678K1Z2,+91-90000-00002,hi,15
+SUP-MEHTA,Mehta Oil Depot,मेहता ऑयल डिपो,mehta ji|mehta oil|mehta depot,Ujjain,23AAFPM9012L1Z8,+91-90000-00003,hi,21
+SUP-JAIN,Jain Biscuit Agency,जैन बिस्किट एजेंसी,jain ji|jain agency|jain biscuit,Dewas,23AAGPJ3456N1Z1,+91-90000-00004,hi,15
+SUP-KHAN,Khan Brothers Wholesale,ख़ान ब्रदर्स होलसेल,khan bhai|khan brothers|khan wholesale,Indore,23AAKPK7890P1Z6,+91-90000-00005,hi,30

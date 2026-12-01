@@ -1,0 +1,25 @@
+# Business rules for the buyer (Sharma Kirana Stores, Indore). Plain code applies these; models never decide money.
+buyer:
+  name: Sharma Kirana Stores
+  name_hi: शर्मा किराना स्टोर्स
+  city: Indore
+  gstin: 23AAKPS4321Q1Z9
+
+tolerances:
+  rate_rupees: 0.5          # billed rate may exceed agreed rate by at most this many rupees per unit
+  qty_units: 0              # billed qty must not exceed received qty
+  credit_days_shorter: 0    # billed credit days must not be shorter than agreed
+
+history:
+  same_rate_window_days: 30 # "same as last time" looks back this far; >1 distinct rate in window -> ask
+
+matching:
+  accept_score: 0.80        # reranker probability at or above -> matched
+  ask_score: 0.45           # between ask and accept -> ask the person to confirm
+                            # below ask -> "no match"
+
+approval:
+  auto_send: false          # every message and every payment waits for a person
+
+guard:
+  mode: strict              # Controversial counts as unsafe

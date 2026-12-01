@@ -1,0 +1,9 @@
+# Frozen before any eval case existed (2026-12-01T12:27:05+05:30). Re-frozen once after adding the matcher= hook for the baseline (still before any eval case). If a hash changes after this, the eval must be re-run and the change reported.
+096602ba7acf8ab6affcfb63d16e0d1173530e5a89817201d432883251e9c462 *billkul/extract.py
+ea70a37db2c1f0fbd348789cf26570c653671e534ca9135dac295299cd157408 *billkul/match.py
+be0bf9150b5f68f3d4f2af51e519e1fa9187f5b4b3328b646fffb3450bf120c6 *billkul/decide.py
+20d5af4583553aab6341b71cae6baf955a3af369a4a316882bdeb3a2896f2d3d *billkul/reply.py
+50e3db136c748ab03ab5e626625dbad51070f90e051a8e9c2d34f9384da212fc *data/seed/rules.yaml
+cdabe014853b8398c4c5d5778c3290cee5f405a08caeb33752385514b1ec8f91 *data/seed/catalog.csv
+93e1f1cd9b07ad0a72083e90cd88c0470ae2c9f224938829582e6f05817dcec8 *eval/baselines.py  (keyword baseline: LLM fallback switched off; still before reading any eval case)
+68fb60517bc3ce9aea1fbad7869002ae9c6771393e5737644f945010c371e15b *eval/cases_truth.json

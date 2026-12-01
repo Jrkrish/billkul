@@ -1,0 +1,41 @@
+sku,name,brand,pack,unit,name_hi,invoice_abbrev,aliases,hsn,gst_rate
+SKU-MAG-12,Maggi 2-Minute Masala Noodles 70g (pack of 12),Maggi,12 x 70 g,peti,मैगी नूडल्स 12 वाला,MAGGI NDL 12X70G,maggi 12 wala box|maggi barah wala|maggi box|maggi noodles 12 pack|maggi peti,1902,12
+SKU-MAG-04,Maggi 2-Minute Masala Noodles 70g (pack of 4),Maggi,4 x 70 g,peti,मैगी नूडल्स 4 वाला,MAGGI NDL 4X70G,maggi 4 wala|maggi chhota pack|maggi family pack,1902,12
+SKU-YIP-12,Sunfeast YiPPee Noodles 60g (pack of 12),Sunfeast,12 x 60 g,peti,यिप्पी नूडल्स 12 वाला,YIPPEE NDL 12X60G,yippee 12 wala|yippee noodles box,1902,12
+SKU-PGB-800,Parle-G Biscuits 800g,Parle,800 g,carton,पारले जी बड़ा,PARLE G 800G,parle g bada|parle g bada wala|parle-g 800|parle g family pack|parle bada,1905,18
+SKU-PGS-100,Parle-G Biscuits 100g,Parle,100 g,carton,पारले जी छोटा,PARLE G 100G,parle g chhota|parle g 5 rupay wala|parle g small,1905,18
+SKU-MON-75,Parle Monaco Biscuits 75g,Parle,75 g,carton,मोनाको बिस्किट,PARLE MONACO 75G,monaco|monaco biscuit,1905,18
+SKU-BRT-GD,Britannia Good Day Cashew 200g,Britannia,200 g,carton,गुड डे काजू,BRIT GOODDAY CSHW 200G,good day|good day kaju|gooday,1905,18
+SKU-BRT-MRI,Britannia Marie Gold 250g,Britannia,250 g,carton,मारी गोल्ड,BRIT MARIE GOLD 250G,marie gold|marie biscuit,1905,18
+SKU-TSL-1K,Tata Salt Iodised 1kg,Tata,1 kg,bori,टाटा नमक 1 किलो,TATA SALT 1KG,tata namak|tata salt|namak 1 kilo|tata ka namak,2501,0
+SKU-TSL-LS,Tata Salt Lite 1kg,Tata,1 kg,bori,टाटा नमक लाइट,TATA SALT LITE 1KG,tata salt lite|kam sodium namak,2501,0
+SKU-AAS-5K,Aashirvaad Shudh Chakki Atta 5kg,Aashirvaad,5 kg,katta,आशीर्वाद आटा 5 किलो,AASHIRVAAD ATTA 5KG,aashirvaad atta|ashirwad atta 5 kilo|atta 5kg,1101,0
+SKU-AAS-10K,Aashirvaad Shudh Chakki Atta 10kg,Aashirvaad,10 kg,katta,आशीर्वाद आटा 10 किलो,AASHIRVAAD ATTA 10KG,aashirvaad 10 kilo|ashirwad atta 10,1101,0
+SKU-FOR-15L,Fortune Soyabean Refined Oil 15L tin,Fortune,15 L,tin,फॉर्च्यून सोयाबीन तेल 15 लीटर,FORTUNE SOYA REF 15LTR TIN,fortune tel|fortune 15 litre|fortune soya tin|fortune dabba,1507,5
+SKU-FOR-1L,Fortune Soyabean Refined Oil 1L pouch,Fortune,1 L,peti,फॉर्च्यून सोयाबीन तेल 1 लीटर,FORTUNE SOYA REF 1LTR PCH,fortune 1 litre|fortune pouch,1507,5
+SKU-SAF-1L,Saffola Gold Oil 1L pouch,Saffola,1 L,peti,सफोला गोल्ड 1 लीटर,SAFFOLA GOLD 1LTR,saffola|saffola gold,1507,5
+SKU-DHR-1L,Dhara Kachi Ghani Mustard Oil 1L,Dhara,1 L,peti,धारा सरसों तेल 1 लीटर,DHARA KG MUSTARD 1LTR,dhara sarson|sarson tel|dhara mustard,1514,5
+SKU-AML-1L,Amul Pure Ghee 1L,Amul,1 L,peti,अमूल घी 1 लीटर,AMUL GHEE 1LTR TIN,amul ghee|amul ka ghee,0405,12
+SKU-TTG-1K,Tata Tea Gold 1kg,Tata,1 kg,peti,टाटा टी गोल्ड 1 किलो,TATA TEA GOLD 1KG,tata chai|tata tea gold|chai patti tata,0902,5
+SKU-RLB-1K,Red Label Tea 1kg,Brooke Bond,1 kg,peti,रेड लेबल चाय 1 किलो,BB RED LABEL 1KG,red label|red label chai,0902,5
+SKU-WAG-1K,Wagh Bakri Tea 1kg,Wagh Bakri,1 kg,peti,वाघ बकरी चाय 1 किलो,WAGH BAKRI 1KG,wagh bakri|bakri chai,0902,5
+SKU-SRF-1K,Surf Excel Easy Wash 1kg,Surf Excel,1 kg,peti,सर्फ एक्सेल 1 किलो,SURF EXCEL EW 1KG,surf|surf excel|surf 1 kilo,3402,18
+SKU-RIN-1K,Rin Detergent Powder 1kg,Rin,1 kg,peti,रिन पाउडर 1 किलो,RIN DET PWD 1KG,rin|rin powder,3402,18
+SKU-WHL-1K,Wheel Active Detergent 1kg,Wheel,1 kg,peti,व्हील पाउडर 1 किलो,WHEEL ACTIVE 1KG,wheel|wheel powder,3402,18
+SKU-VIM-BAR,Vim Dishwash Bar 155g,Vim,155 g,peti,विम बार,VIM BAR 155G,vim|vim bar|bartan wala sabun,3401,18
+SKU-LFB-125,Lifebuoy Soap 125g,Lifebuoy,125 g,peti,लाइफबॉय साबुन,LIFEBUOY TOTAL 125G,lifebuoy|lifebuoy sabun,3401,18
+SKU-LUX-150,Lux Soap 150g,Lux,150 g,peti,लक्स साबुन,LUX SOAP 150G,lux|lux sabun,3401,18
+SKU-DET-125,Dettol Original Soap 125g,Dettol,125 g,peti,डेटॉल साबुन,DETTOL ORIG SOAP 125G,dettol|dettol sabun,3401,18
+SKU-CLG-200,Colgate Strong Teeth 200g,Colgate,200 g,peti,कोलगेट 200 ग्राम,COLGATE ST 200G,colgate|colgate paste|manjan colgate,3306,18
+SKU-PSD-150,Pepsodent Germicheck 150g,Pepsodent,150 g,peti,पेप्सोडेंट 150 ग्राम,PEPSODENT GC 150G,pepsodent,3306,18
+SKU-PAR-200,Parachute Coconut Oil 200ml,Parachute,200 ml,peti,पैराशूट नारियल तेल,PARACHUTE CNO 200ML,parachute|nariyal tel,1513,5
+SKU-CLN-RD,Clinic Plus Shampoo Sachet (strip of 16),Clinic Plus,16 x 6 ml,ladi,क्लिनिक प्लस पाउच,CLINIC PLUS SCH 16S,clinic plus|clinic plus ladi|shampoo pouch,3305,18
+SKU-HLD-500,Haldiram Bhujia Sev 400g,Haldiram,400 g,carton,हल्दीराम भुजिया,HLDRM BHUJIA 400G,haldiram bhujia|bhujia|haldiram namkeen,2106,12
+SKU-LAY-50,Lay's Classic Salted 50g,Lay's,50 g,carton,लेज़ चिप्स,LAYS CLSC SLTD 50G,lays|lays chips|lays namkeen,2005,12
+SKU-KUR-90,Kurkure Masala Munch 90g,Kurkure,90 g,carton,कुरकुरे,KURKURE MM 90G,kurkure,2106,12
+SKU-CDM-55,Cadbury Dairy Milk 55g,Cadbury,55 g,carton,डेयरी मिल्क,CDBRY DM 55G,dairy milk|cadbury|cadbury chocolate,1806,18
+SKU-BRV-500,Bournvita 500g,Cadbury,500 g,peti,बोर्नविटा 500 ग्राम,CDBRY BOURNVITA 500G,bournvita,1806,18
+SKU-HOR-500,Horlicks Classic 500g,Horlicks,500 g,peti,हॉर्लिक्स 500 ग्राम,HORLICKS CLSC 500G,horlicks,1901,18
+SKU-NES-50,Nescafe Classic 50g,Nescafe,50 g,peti,नेसकैफे 50 ग्राम,NESCAFE CLSC 50G,nescafe|coffee nescafe,2101,18
+SKU-SGR-50K,Sugar (M-30) 50kg bag,Loose,50 kg,bori,चीनी 50 किलो,SUGAR M30 50KG,cheeni|shakkar|sugar bori|chini ki bori,1701,5
+SKU-TDL-1K,Toor Dal 1kg (Tata Sampann),Tata Sampann,1 kg,peti,तुअर दाल 1 किलो,TATA SMPN TOOR 1KG,toor dal|arhar dal|tuvar dal,0713,0

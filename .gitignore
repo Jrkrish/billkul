@@ -1,0 +1,10 @@
+.env
+.cache/
+runs/
+__pycache__/
+*.pyc
+.venv/
+cases/*/out/*
+!cases/*/out/result.json
+
+PROGRESS.md

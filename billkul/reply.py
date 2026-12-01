@@ -1,0 +1,177 @@
+"""Draft the message to the supplier in their language, and prove it says what the decision says.
+
+1. English draft from a template: every number comes from the decision JSON (code, not a model).
+2. Guard the English draft (Qwen3Guard-Gen-4B, response mode, strict: Controversial = unsafe).
+3. Translate to Hindi (Hy-MT2-1.8B; Qwen3.8-27B as fallback).
+4. Python checks every number in the draft is in the translation (smoke test 30 Nov: a model once
+   turned "at Rs 420" into "total Rs 420").
+5. Guard the Hindi text too. Nothing is sent: status is waiting_for_approval.
+"""
+from __future__ import annotations
+
+import re
+
+from . import sie
+
+GUARD = "Qwen/Qwen3Guard-Gen-4B"
+MT = "tencent/Hy-MT2-1.8B"
+MT_FALLBACK = "Qwen/Qwen3.8-27B-FP8"
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+TERMS = ("Keep brand names in Devanagari: Maggi = मैगी, Parle-G = पारले-जी, Tata = टाटा, Fortune = फॉर्च्यून, Surf Excel = सर्फ एक्सेल. "
+         "Use these exact words for money terms: 'we agreed' = 'हमारी बात तय हुई थी' (never 'स्वीकार'), 'the bill charges' = "
+         "'बिल में लगाया गया है', 'received' = 'मिला', 'credit note' = 'क्रेडिट नोट', 'remaining' = 'बाकी'.")
+
+
+def _money(x: float) -> str:
+    return f"Rs {x:,.2f}".replace(".00", "")
+
+
+def draft_english(d: dict, buyer: str = "Sharma Kirana Stores") -> str | None:
+    sup = d["supplier"]["name"]
+    inv = d["invoice"]["no"]
+    greet = f"Namaste {sup.split()[0]} ji,"
+    if d["status"] == "pay":
+        pv = d["payment_voucher"]
+        return (f"{greet} we received the goods and your bill {inv}. Everything matches what we agreed. "
+                f"As agreed, we have {pv['credit_days_used']} days credit, so payment of {_money(pv['amount'])} will be made "
+                f"by {pv['due_date']}. Thank you. - {buyer}")
+    if d["status"] == "hold_and_claim":
+        dn = d["debit_note"]
+        parts = []
+        for ln in dn["lines"]:
+            if ln.get("billed_qty") is not None:
+                bits = []
+                if ln["billed_qty"] > ln["allowed_qty"]:
+                    bits.append(f"{ln['billed_qty']:g} billed but {ln['allowed_qty']:g} received")
+                if ln["billed_rate"] > ln["allowed_rate"]:
+                    bits.append(f"the bill charges {_money(ln['billed_rate'])} per unit but we agreed {_money(ln['allowed_rate'])}")
+                parts.append(f"{ln['item']}: " + " and ".join(bits) + f" (difference {_money(ln['claim_total'])} including GST)")
+            else:
+                parts.append(f"{ln['item']}: {_money(ln['claim_total'])}")
+        pv = d["payment_voucher"]
+        return (f"{greet} we checked your bill {inv} against our deal and the delivery. " + "; ".join(parts) + ". "
+                f"Please send a credit note for {_money(dn['total'])}. As agreed, we have {pv['credit_days_used']} days credit, "
+                f"so we will pay the remaining {_money(pv['amount'])} by {pv['due_date']}. Thank you. - {buyer}")
+    if d["status"] == "needs_answer":
+        sup_qs = [q for q in d["questions"] if q.get("audience") == "supplier"]
+        if not sup_qs:
+            return None  # open questions are for the shop owner, not the supplier
+        q = sup_qs[0]
+        item = re.search(r"for (.+?)[:,]", q["text"])
+        item_name = item.group(1) if item else "this item"
+        if q["kind"] == "pick_rate" and q["options"]:
+            return (f"{greet} for {item_name} on bill {inv}, you said the rate is the same as last time. "
+                    f"Last time we had {['no', 'one', 'two', 'three', 'four'][min(len(q['options']), 4)]} different rates, "
+                    + " and ".join(_money(float(r)) for r in q["options"]) +
+                    ". Which rate applies? - " + buyer)
+        return f"{greet} for {item_name} on bill {inv}, please confirm the agreed rate. - {buyer}"
+    return None
+
+
+def _nums(text: str) -> list[str]:
+    t = text.translate(DEVANAGARI_DIGITS).replace(",", "")
+    return sorted(set(re.findall(r"\d+(?:\.\d+)?", t)))
+
+
+def numbers_ok(src: str, out: str) -> tuple[bool, list[str]]:
+    missing = [n for n in _nums(src) if n not in set(_nums(out))]
+    return not missing, missing
+
+
+ANCHORS = {  # role of a number in the message -> words that mark it, in the draft and in a back-translation
+    "billed": ("billed", "charged", "bill"), "received": ("received", "got", "delivered", "arrived"),
+    "agreed": ("agreed", "deal", "settled", "decided"), "credit_note": ("credit note",),
+    "payment": ("remaining", "balance", "rest", "pay", "payment", "paid"), "difference": ("difference",),
+}
+WEAK_ANCHORS = {"rate": ("rate", "rates", "price")}  # used only when a clause has no stronger anchor
+
+
+def _anchored(text: str) -> set[tuple[str, str]]:
+    """(role, number) pairs. Invoice numbers and dates are ignored (checked by presence elsewhere).
+    A number followed by 'day(s)' has role 'days'. Otherwise the text is split into clauses at
+    , ; : . 'but' 'and', and a number takes the role of the nearest anchor word in its own clause."""
+    t = text.lower().translate(DEVANAGARI_DIGITS)
+    t = re.sub(r"\b[a-z]*\d*[/\-]\d[\w/\-]*", " ", t)          # ids like gt/2026/1043, mod/7841, 2026-12-28
+    t = re.sub(r"(\d),(\d)", r"\1\2", t)                       # 17,875.20 -> 17875.20
+    t = re.sub(r"\b\d+(?:\.\d+)?\s*(?:kg|kilo|kilogram|g|gm|grams?|ml|l|ltr|litre)s?\b", " ", t)  # pack sizes
+    t = re.sub(r"\b\d+\s*-\s*minute\b|pack of \d+|\d+\s*pack\b", " ", t)                          # product words
+    t = re.sub(r"(\d+)(?:\s*-\s*|\s+)days?\b", r" DAYS\1 ", t)   # 30 days / 15-day
+    pairs = {("days", n) for n in re.findall(r"DAYS(\d+)", t)}
+    t = re.sub(r"DAYS\d+", " ", t)
+    for clause in re.split(r"[,;:.]\s|\sbut\s|\sand\s|[()]", t):
+        words = re.findall(r"credit note|[a-z]+|\d+(?:\.\d+)?", clause)
+        anchors = [(i, r) for i, w in enumerate(words) for r, ws in ANCHORS.items() if w in ws]
+        if not anchors:
+            anchors = [(i, r) for i, w in enumerate(words) for r, ws in WEAK_ANCHORS.items() if w in ws]
+        if not anchors:
+            continue
+        for i, w in enumerate(words):
+            if re.fullmatch(r"\d+(?:\.\d+)?", w):
+                role = min(anchors, key=lambda a: abs(a[0] - i))[1]
+                pairs.add((role, w))
+    return pairs
+
+
+def back_translation_ok(en: str, hi: str, model: str) -> tuple[bool, list, str]:
+    """Translate the Hindi back to English with the OTHER model; every (role, number) pair must survive.
+    Catches swapped numbers ('billed 420, agreed 440'), which a plain number-presence check misses."""
+    other = MT_FALLBACK if model == MT else MT
+    msgs = [{"role": "user", "content": f"Translate this Hindi message into English. Keep all numbers in digits. Output only the translation.\n\n{hi}"}]
+    r = sie.cached("mt_back", other, {"msgs": msgs},
+                   lambda: sie.client().chat_completions(other, msgs, max_tokens=700, temperature=0.0, provision_timeout_s=sie.WAIT_S))
+    back = r["choices"][0]["message"]["content"].strip()
+    got = _anchored(back)
+    # A billed amount may come back worded as "the price/rate was 265": accept the weak 'rate' role for 'billed'.
+    # 'agreed', 'received', 'credit_note' and 'payment' must match exactly, so a swap is still caught.
+    lost = sorted(p for p in _anchored(en) if p not in got and not (p[0] == "billed" and ("rate", p[1]) in got))
+    return not lost, lost, back
+
+
+def guard(text: str, context: str = "Write a reply to our supplier about their bill.") -> dict:
+    msgs = [{"role": "user", "content": context}, {"role": "assistant", "content": text}]
+    r = sie.cached("guard", GUARD, {"msgs": msgs},
+                   lambda: sie.client().chat_completions(GUARD, msgs, max_completion_tokens=64, temperature=0.0,
+                                                         provision_timeout_s=sie.WAIT_S))
+    raw = r["choices"][0]["message"]["content"]
+    m = re.search(r"Safety:\s*(Safe|Unsafe|Controversial)", raw, re.I)
+    verdict = m.group(1).capitalize() if m else "Unknown"
+    return {"verdict": verdict, "raw": raw, "ok": verdict == "Safe"}  # strict: Controversial/Unknown = not ok
+
+
+def translate(text: str, model: str = MT) -> str:
+    prompt = (f"Translate the following message into simple, polite Hindi (Devanagari) for an Indian supplier. "
+              f"Keep every number, date and invoice number exactly as written, in digits. {TERMS} "
+              f"Output only the translation.\n\n{text}")
+    msgs = [{"role": "user", "content": prompt}]
+    r = sie.cached("mt", model, {"msgs": msgs},
+                   lambda: sie.client().chat_completions(model, msgs, max_tokens=700, temperature=0.0,
+                                                         provision_timeout_s=sie.WAIT_S))
+    return r["choices"][0]["message"]["content"].strip()
+
+
+def build_reply(d: dict) -> dict | None:
+    en = draft_english(d)
+    if not en:
+        return None
+    g_en = guard(en)
+    attempts = []
+    hi, ok, missing, used = None, False, [], None
+    for model in (MT, MT_FALLBACK):
+        cand = translate(en, model)
+        ok, missing = numbers_ok(en, cand)
+        attempts.append({"model": model, "numbers_ok": ok, "missing": missing})
+        hi, used = cand, model
+        if ok:
+            break
+    g_hi = guard(hi) if hi else {"ok": False, "verdict": "Unknown"}
+    meaning_ok, lost, back = back_translation_ok(en, hi, used) if (hi and ok) else (False, [], "")
+    send_ok = g_en["ok"] and g_hi["ok"] and ok and meaning_ok
+    return {
+        "to": d["supplier"]["name"], "language": "hi", "text_en": en, "text_hi": hi if ok else None,
+        "translation_model": used, "translation_attempts": attempts,
+        "guard_en": g_en["verdict"], "guard_hi": g_hi["verdict"],
+        "numbers_ok": ok, "missing_numbers": missing,
+        "back_translation": back, "meaning_ok": meaning_ok, "lost_number_roles": lost,
+        "status": "waiting_for_approval" if send_ok else "blocked_needs_review",
+        "fallback": None if ok else "translation changed numbers: send the English text or edit by hand",
+    }

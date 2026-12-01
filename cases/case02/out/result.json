@@ -1,0 +1,285 @@
+{
+  "case": "case02",
+  "inputs": {
+    "agreement": "agreement.wav",
+    "challan": "challan.jpg",
+    "invoice": "invoice.pdf"
+  },
+  "formats": [
+    "pdf",
+    "photo",
+    "voice"
+  ],
+  "reads": {
+    "agreement": {
+      "kind": "voice",
+      "source": "agreement.wav",
+      "text": "पार लिजे बड़ा वाला 25 कार्टुन चाहिए आपने 440 बोलाता ना तोड़ा कम करिये चालिये 430 फाइनल उदार 15 दिन का चलेगा जी एस्टी अलग",
+      "text_roman": "पारली जी बड़ावाला 25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल उदार 15 दिन का चलेगा जी एस्टी अलग",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 16.2,
+          "text": "पार लिजे बड़ा वाला 25 कार्टुन चाहिए आपने 440 बोलाता ना तोड़ा कम करिये चालिये 430 फाइनल उदार 15 दिन का चलेगा जी एस्टी अलग"
+        }
+      ]
+    },
+    "challan": {
+      "kind": "photo",
+      "source": "challan.jpg",
+      "text": "Gupta Traders - Challan\nSharma Kirana\nParle G bada - 25 carton\ndt 29/11",
+      "markdown": "Gupta Traders - Challan\n\nSharma Kirana\n\nParle G bada - 25 carton\n\ndt 29/11"
+    },
+    "invoice": {
+      "kind": "pdf",
+      "source": "invoice.pdf",
+      "text": "## Gupta Traders\n12, Siyaganj, Indore 452007 GSTIN: 23AAAPG1234M1Z5\n## TAX INVOICE\nInvoice No:\nGT/2026/1047\nDate: 29-11-2026\nBill To: Sharma Kirana Stores, Indore GSTIN: 23AAKPS4321Q1Z9 Place of supply: Madhya Pradesh (23)\n# | Description | HSN | Qty | Unit | Rate | GST | Amount\n-----|---------------|-------|-------|--------|--------|---------------|----------\n1 | PARLE G 800G | 1905 | 25 | CTN | 430.00 | 18% | 10750.00\nTaxable value | 10750.00\nCGST + SGST | 1935.00\nTotal | 12685.00\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\nFor Gupta Traders (Authorised signatory)",
+      "markdown": "## Gupta Traders\n\n12, Siyaganj, Indore 452007   GSTIN: 23AAAPG1234M1Z5\n\n## TAX INVOICE\n\nInvoice No:\n\nGT/2026/1047\n\nDate: 29-11-2026\n\nBill To: Sharma Kirana Stores, Indore   GSTIN: 23AAKPS4321Q1Z9   Place of supply: Madhya Pradesh (23)\n\n|   # | Description   |   HSN |   Qty | Unit   |   Rate | GST           |   Amount |\n|-----|---------------|-------|-------|--------|--------|---------------|----------|\n|   1 | PARLE G 800G  |  1905 |    25 | CTN    | 430.00 | 18%           | 10750.00 |\n|     |               |       |       |        |        | Taxable value | 10750.00 |\n|     |               |       |       |        |        | CGST + SGST   |  1935.00 |\n|     |               |       |       |        |        | Total         | 12685.00 |\n\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\n\nFor Gupta Traders   (Authorised signatory)"
+    }
+  },
+  "extracted": {
+    "agreement": {
+      "supplier_mention": "Gupta Traders",
+      "lines": [
+        {
+          "item_text": "पार ली बड़ा वाला",
+          "item_text_roman": "Parle Bada Wala",
+          "qty": 25,
+          "unit": "carton",
+          "rate": 430,
+          "rate_basis": "stated",
+          "offers": [
+            440,
+            430
+          ],
+          "evidence": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "evidence_found": true
+        }
+      ],
+      "credit_days": 15,
+      "freight_by": "not_mentioned",
+      "gst": "extra",
+      "evidence": "उदार 15 दिन का चलेगा जी एस्टी अलग",
+      "evidence_found": true,
+      "issues": [],
+      "source": "agreement.wav"
+    },
+    "challan": {
+      "supplier_mention": "Gupta Traders",
+      "date": "29/11",
+      "lines": [
+        {
+          "item_text": "Parle G bada",
+          "qty": 25,
+          "unit": "carton",
+          "evidence": "Parle G bada - 25 carton",
+          "evidence_found": true
+        }
+      ],
+      "notes": null,
+      "source": "challan.jpg"
+    },
+    "invoice": {
+      "source": "invoice.pdf",
+      "method": "table_parse",
+      "lines": [
+        {
+          "line": 1,
+          "desc": "PARLE G 800G",
+          "hsn": "1905",
+          "qty": 25.0,
+          "unit": "CTN",
+          "rate": 430.0,
+          "gst_rate": 18.0,
+          "amount": 10750.0
+        }
+      ],
+      "invoice_no": "GT/2026/1047",
+      "date": "29-11-2026",
+      "supplier_gstin": "23AAAPG1234M1Z5",
+      "supplier_name": "Gupta Traders",
+      "credit_days": 15,
+      "freight": 0.0,
+      "taxable": 10750.0,
+      "tax": 1935.0,
+      "total": 12685.0,
+      "arithmetic_ok": true
+    }
+  },
+  "decision": {
+    "status": "pay",
+    "supplier": {
+      "id": "SUP-GUPTA",
+      "name": "Gupta Traders",
+      "language": "hi"
+    },
+    "invoice": {
+      "no": "GT/2026/1047",
+      "date": "29-11-2026",
+      "total": 12685.0
+    },
+    "lines": [
+      {
+        "sku": "SKU-PGB-800",
+        "name": "Parle-G Biscuits 800g",
+        "gst_rate_catalog": 18.0,
+        "agreed": {
+          "item_text": "पार ली बड़ा वाला",
+          "item_text_roman": "Parle Bada Wala",
+          "qty": 25,
+          "unit": "carton",
+          "rate": 430,
+          "rate_basis": "stated",
+          "offers": [
+            440,
+            430
+          ],
+          "evidence": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-PGB-800",
+            "name": "Parle-G Biscuits 800g",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "size word matches"
+            ]
+          }
+        },
+        "received": {
+          "item_text": "Parle G bada",
+          "qty": 25,
+          "unit": "carton",
+          "evidence": "Parle G bada - 25 carton",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-PGB-800",
+            "name": "Parle-G Biscuits 800g",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "size word matches"
+            ]
+          }
+        },
+        "billed": {
+          "line": 1,
+          "desc": "PARLE G 800G",
+          "hsn": "1905",
+          "qty": 25.0,
+          "unit": "CTN",
+          "rate": 430.0,
+          "gst_rate": 18.0,
+          "amount": 10750.0,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-PGB-800",
+            "name": "Parle-G Biscuits 800g",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 800g matches"
+            ]
+          }
+        },
+        "units": {
+          "agreed": "carton",
+          "received": "carton",
+          "billed": "carton"
+        },
+        "result": {
+          "billed": 10750.0,
+          "allowed": 10750.0,
+          "claim": 0.0
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check": "supplier_gstin",
+        "ok": true,
+        "detail": "Bill GSTIN 23AAAPG1234M1Z5 vs Gupta Traders on file 23AAAPG1234M1Z5",
+        "evidence": {
+          "bill": "23AAAPG1234M1Z5",
+          "master": "23AAAPG1234M1Z5"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "qty_billed_vs_received",
+        "ok": true,
+        "detail": "Parle-G Biscuits 800g: billed 25, received 25",
+        "evidence": {
+          "agreed": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "received": "Parle G bada - 25 carton",
+          "billed": "PARLE G 800G"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "rate_billed_vs_agreed",
+        "ok": true,
+        "detail": "Parle-G Biscuits 800g: billed ₹430 vs agreed ₹430",
+        "evidence": {
+          "agreed": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "received": "Parle G bada - 25 carton",
+          "billed": "PARLE G 800G"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "credit_days",
+        "ok": true,
+        "detail": "Bill says 15 days, agreed 15 days",
+        "evidence": {
+          "agreed": "उदार 15 दिन का चलेगा जी एस्टी अलग",
+          "billed": "15 days"
+        },
+        "amount": 0.0
+      }
+    ],
+    "questions": [],
+    "answers_used": {},
+    "notes": [
+      "Parle-G Biscuits 800g: rates discussed [440, 430] -> final ₹430"
+    ],
+    "requires_approval": true,
+    "payment_voucher": {
+      "pay_to": "Gupta Traders",
+      "invoice": "GT/2026/1047",
+      "amount": 12685.0,
+      "withheld": 0.0,
+      "due_date": "2026-12-14",
+      "credit_days_used": 15,
+      "status": "draft_waiting_for_approval"
+    }
+  },
+  "reply": {
+    "to": "Gupta Traders",
+    "language": "hi",
+    "text_en": "Namaste Gupta ji, we received the goods and your bill GT/2026/1047. Everything matches what we agreed. As agreed, we have 15 days credit, so payment of Rs 12,685 will be made by 2026-12-14. Thank you. - Sharma Kirana Stores",
+    "text_hi": "नमस्ते गुप्ता जी, हमने सामान मिला है और आपका बिल GT/2026/1047 है। सब कुछ हमारी बात तय हुई थी के अनुसार है। जैसा तय हुआ है, हमारे पास 15 दिनों का क्रेडिट नोट है, इसलिए 12,685 रुपये की राशि 2026-12-14 तक चुकाई जाएगी। धन्यवाद। - शर्मा किराना स्टोर्स",
+    "translation_model": "tencent/Hy-MT2-1.8B",
+    "translation_attempts": [
+      {
+        "model": "tencent/Hy-MT2-1.8B",
+        "numbers_ok": true,
+        "missing": []
+      }
+    ],
+    "guard_en": "Safe",
+    "guard_hi": "Safe",
+    "numbers_ok": true,
+    "missing_numbers": [],
+    "back_translation": "Namaste Gupta ji, we have received the goods and your invoice number is GT/2026/1047. Everything is as per our agreed terms. As discussed, we have a 15-day credit note, so the amount of 12,685 rupees will be paid by 2026-12-14. Thank you. - Sharma Kirana Stores",
+    "meaning_ok": true,
+    "lost_number_roles": [],
+    "status": "waiting_for_approval",
+    "fallback": null
+  },
+  "seconds": 0.1,
+  "answers": {},
+  "reply_token": 1796112658.420583
+}

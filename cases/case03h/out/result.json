@@ -1,0 +1,287 @@
+{
+  "case": "case03h",
+  "inputs": {
+    "agreement": "agreement.wav",
+    "challan": "challan.jpg",
+    "invoice": "invoice.pdf"
+  },
+  "formats": [
+    "pdf",
+    "photo",
+    "voice"
+  ],
+  "reads": {
+    "agreement": {
+      "kind": "voice",
+      "source": "agreement.wav",
+      "text": "गुप्ता जी ताटा नमक दस पूरी बेज देना रेट वाही जो पिछली बार्ता",
+      "text_roman": "Gupta ji, taata namak das poori bej dhena, rete vahi jho pichli bata.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 9.5,
+          "text": "गुप्ता जी ताटा नमक दस पूरी बेज देना रेट वाही जो पिछली बार्ता"
+        }
+      ]
+    },
+    "challan": {
+      "kind": "photo",
+      "source": "challan.jpg",
+      "text": "Gupta Traders\nChallan no: 526\nTo: Sharma Kishana\nTata namak 1kg - 10 bori\nDt 30/11/26\nSign: Ramesh",
+      "markdown": "Gupta Traders  \nChallan no: 526  \nTo: Sharma Kishana  \nTata namak 1kg - 10 bori  \nDt 30/11/26  \nSign: Ramesh"
+    },
+    "invoice": {
+      "kind": "pdf",
+      "source": "invoice.pdf",
+      "text": "## Gupta Traders\n12, Siyaganj, Indore 452007 GSTIN: 23AAAPG1234M1Z5\n## TAX INVOICE\nInvoice No:\nGT/2026/1051\nDate: 30-11-2026\nBill To: Sharma Kirana Stores, Indore GSTIN: 23AAKPS4321Q1Z9 Place of supply: Madhya Pradesh (23)\n# | Description | HSN | Qty | Unit | Rate | GST | Amount\n-----|---------------|-------|-------|--------|--------|---------------|----------\n1 | TATA SALT 1KG | 2501 | 10 | BAG | 265.00 | 0% | 2650.00\nTaxable value | 2650.00\nCGST + SGST | 0.00\nTotal | 2650.00\nPayment: 30 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\nFor Gupta Traders (Authorised signatory)",
+      "markdown": "## Gupta Traders\n\n12, Siyaganj, Indore 452007   GSTIN: 23AAAPG1234M1Z5\n\n## TAX INVOICE\n\nInvoice No:\n\nGT/2026/1051\n\nDate: 30-11-2026\n\nBill To: Sharma Kirana Stores, Indore   GSTIN: 23AAKPS4321Q1Z9   Place of supply: Madhya Pradesh (23)\n\n|   # | Description   |   HSN |   Qty | Unit   |   Rate | GST           |   Amount |\n|-----|---------------|-------|-------|--------|--------|---------------|----------|\n|   1 | TATA SALT 1KG |  2501 |    10 | BAG    | 265.00 | 0%            |  2650.00 |\n|     |               |       |       |        |        | Taxable value |  2650.00 |\n|     |               |       |       |        |        | CGST + SGST   |     0.00 |\n|     |               |       |       |        |        | Total         |  2650.00 |\n\nPayment: 30 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\n\nFor Gupta Traders   (Authorised signatory)"
+    }
+  },
+  "extracted": {
+    "agreement": {
+      "supplier_mention": "Gupta ji",
+      "lines": [
+        {
+          "item_text": "ताटा नमक",
+          "item_text_roman": "Tata Namak",
+          "qty": 10,
+          "unit": "poori",
+          "rate": null,
+          "rate_basis": "same_as_last_time",
+          "offers": [],
+          "evidence": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "evidence_found": true
+        }
+      ],
+      "credit_days": null,
+      "freight_by": "not_mentioned",
+      "gst": "not_mentioned",
+      "evidence": "",
+      "evidence_found": false,
+      "issues": [],
+      "source": "agreement.wav"
+    },
+    "challan": {
+      "supplier_mention": "Gupta Traders",
+      "date": "30/11/26",
+      "lines": [
+        {
+          "item_text": "Tata namak 1kg",
+          "qty": 10,
+          "unit": "bori",
+          "evidence": "Tata namak 1kg - 10 bori",
+          "evidence_found": true
+        }
+      ],
+      "notes": null,
+      "source": "challan.jpg"
+    },
+    "invoice": {
+      "source": "invoice.pdf",
+      "method": "table_parse",
+      "lines": [
+        {
+          "line": 1,
+          "desc": "TATA SALT 1KG",
+          "hsn": "2501",
+          "qty": 10.0,
+          "unit": "BAG",
+          "rate": 265.0,
+          "gst_rate": 0.0,
+          "amount": 2650.0
+        }
+      ],
+      "invoice_no": "GT/2026/1051",
+      "date": "30-11-2026",
+      "supplier_gstin": "23AAAPG1234M1Z5",
+      "supplier_name": "Gupta Traders",
+      "credit_days": 30,
+      "freight": 0.0,
+      "taxable": 2650.0,
+      "tax": 0.0,
+      "total": 2650.0,
+      "arithmetic_ok": true
+    }
+  },
+  "decision": {
+    "status": "needs_answer",
+    "supplier": {
+      "id": "SUP-GUPTA",
+      "name": "Gupta Traders",
+      "language": "hi"
+    },
+    "invoice": {
+      "no": "GT/2026/1051",
+      "date": "30-11-2026",
+      "total": 2650.0
+    },
+    "lines": [
+      {
+        "sku": "SKU-TSL-1K",
+        "name": "Tata Salt Iodised 1kg",
+        "gst_rate_catalog": 0.0,
+        "agreed": {
+          "item_text": "ताटा नमक",
+          "item_text_roman": "Tata Namak",
+          "qty": 10,
+          "unit": "poori",
+          "rate": null,
+          "rate_basis": "same_as_last_time",
+          "offers": [],
+          "evidence": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-TSL-1K",
+            "name": "Tata Salt Iodised 1kg",
+            "confidence": 0.842,
+            "why": [
+              "name/alias/invoice code matches"
+            ]
+          }
+        },
+        "received": {
+          "item_text": "Tata namak 1kg",
+          "qty": 10,
+          "unit": "bori",
+          "evidence": "Tata namak 1kg - 10 bori",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-TSL-1K",
+            "name": "Tata Salt Iodised 1kg",
+            "confidence": 0.838,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 1kg matches"
+            ]
+          }
+        },
+        "billed": {
+          "line": 1,
+          "desc": "TATA SALT 1KG",
+          "hsn": "2501",
+          "qty": 10.0,
+          "unit": "BAG",
+          "rate": 265.0,
+          "gst_rate": 0.0,
+          "amount": 2650.0,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-TSL-1K",
+            "name": "Tata Salt Iodised 1kg",
+            "confidence": 0.837,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 1kg matches"
+            ]
+          }
+        },
+        "units": {
+          "agreed": "bori?",
+          "received": "bori",
+          "billed": "bori"
+        },
+        "result": {
+          "billed": 2650.0,
+          "allowed": 2650.0,
+          "claim": 0.0
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check": "supplier_gstin",
+        "ok": true,
+        "detail": "Bill GSTIN 23AAAPG1234M1Z5 vs Gupta Traders on file 23AAAPG1234M1Z5",
+        "evidence": {
+          "bill": "23AAAPG1234M1Z5",
+          "master": "23AAAPG1234M1Z5"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "same_as_last_time",
+        "ok": false,
+        "detail": "ambiguous: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988)",
+        "evidence": {
+          "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "received": "Tata namak 1kg - 10 bori",
+          "billed": "TATA SALT 1KG"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "qty_billed_vs_received",
+        "ok": true,
+        "detail": "Tata Salt Iodised 1kg: billed 10, received 10",
+        "evidence": {
+          "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "received": "Tata namak 1kg - 10 bori",
+          "billed": "TATA SALT 1KG"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "credit_days",
+        "ok": true,
+        "detail": "Bill says 30 days, agreed 30 days",
+        "evidence": {
+          "agreed": "",
+          "billed": "30 days"
+        },
+        "amount": 0.0
+      }
+    ],
+    "questions": [
+      {
+        "id": "rate:SKU-TSL-1K",
+        "text": "'Rate same as last time' for Tata Salt Iodised 1kg: there were 2 different recent rates: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988). Which one was meant?",
+        "kind": "pick_rate",
+        "options": [
+          "255",
+          "265"
+        ],
+        "audience": "supplier"
+      }
+    ],
+    "answers_used": {},
+    "notes": [
+      "Credit days not stated in the deal; using Gupta Traders's usual 30 days"
+    ],
+    "requires_approval": true,
+    "payment_voucher": {
+      "pay_to": "Gupta Traders",
+      "invoice": "GT/2026/1051",
+      "amount": 2650.0,
+      "withheld": 0.0,
+      "due_date": "2026-12-30",
+      "credit_days_used": 30,
+      "status": "draft_waiting_for_answers"
+    }
+  },
+  "reply": {
+    "to": "Gupta Traders",
+    "language": "hi",
+    "text_en": "Namaste Gupta ji, for Tata Salt Iodised 1kg on bill GT/2026/1051, you said the rate is the same as last time. Last time we had two different rates, Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
+    "text_hi": "नमस्कार गुप्ता जी, GT/2026/1051 नंबर के Tata Salt Iodised 1किलोग्राम बिल के लिए, आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारे पास दो अलग-अलग दरें थीं, Rs 255 और Rs 265। कौन-सी दर लागू है? - शर्मा किराना स्टोर्स",
+    "translation_model": "tencent/Hy-MT2-1.8B",
+    "translation_attempts": [
+      {
+        "model": "tencent/Hy-MT2-1.8B",
+        "numbers_ok": true,
+        "missing": []
+      }
+    ],
+    "guard_en": "Safe",
+    "guard_hi": "Safe",
+    "numbers_ok": true,
+    "missing_numbers": [],
+    "back_translation": "Namaste Gupta ji, regarding the bill for Tata Salt Iodised 1 kilogram under number GT/2026/1051, you mentioned that the rate is the same as last time. Last time we had two different rates: Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
+    "meaning_ok": true,
+    "lost_number_roles": [],
+    "status": "waiting_for_approval",
+    "fallback": null
+  },
+  "seconds": 0.5
+}

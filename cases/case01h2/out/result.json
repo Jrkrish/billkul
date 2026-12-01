@@ -1,0 +1,299 @@
+{
+  "case": "case01h2",
+  "inputs": {
+    "agreement": "agreement.wav",
+    "challan": "challan.jpg",
+    "invoice": "invoice.pdf"
+  },
+  "formats": [
+    "pdf",
+    "photo",
+    "voice"
+  ],
+  "reads": {
+    "agreement": {
+      "kind": "voice",
+      "source": "agreement.wav",
+      "text": "गुपता जी, शर्मा के राना से बोल रहा हूँ, मागी का बरावाला बॉक्स 40 पेती बेज दीजिए, रेट 420 फाइनल, पेमन 30 दिन में करेंगे, फ्रेइट आपकी तरफ से धन्यवाद।",
+      "text_roman": "Mr. Gupta Ji, Sharma Kirana Se Bol Raha Ho, Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final, Payment 30 DIN May Karayenge, Freight Aapki Tرف Se Dhaniwaad.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 17.6,
+          "text": "गुपता जी, शर्मा के राना से बोल रहा हूँ, मागी का बरावाला बॉक्स 40 पेती बेज दीजिए, रेट 420 फाइनल, पेमन 30 दिन में करेंगे, फ्रेइट आपकी तरफ से धन्यवाद।"
+        }
+      ]
+    },
+    "challan": {
+      "kind": "photo",
+      "source": "challan.jpg",
+      "text": "Gupta Traders - Delivery\nSharma Kirana\nMaggi 12 wala - 38 peti peti\n(2 peti kam)\ndt 28/11",
+      "markdown": "Gupta Traders - Delivery\n\nSharma Kirana\n\nMaggi 12 wala - 38 peti peti  \n(2 peti kam)\n\ndt 28/11"
+    },
+    "invoice": {
+      "kind": "pdf",
+      "source": "invoice.pdf",
+      "text": "## Gupta Traders\n12, Siyaganj, Indore 452007 GSTIN: 23AAAPG1234M1Z5\n## TAX INVOICE\nInvoice No:\nGT/2026/1043\nDate: 28-11-2026\nBill To: Sharma Kirana Stores, Indore GSTIN: 23AAKPS4321Q1Z9 Place of supply: Madhya Pradesh (23)\n# | Description | HSN | Qty | Unit | Rate | GST | Amount\n-----|------------------|-------|-------|--------|--------|---------------|----------\n1 | MAGGI NDL 12X70G | 1902 | 40 | PETI | 440.00 | 12% | 17600.00\nTaxable value | 17600.00\nCGST + SGST | 2112.00\nTotal | 19712.00\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\nFor Gupta Traders (Authorised signatory)",
+      "markdown": "## Gupta Traders\n\n12, Siyaganj, Indore 452007   GSTIN: 23AAAPG1234M1Z5\n\n## TAX INVOICE\n\nInvoice No:\n\nGT/2026/1043\n\nDate: 28-11-2026\n\nBill To: Sharma Kirana Stores, Indore   GSTIN: 23AAKPS4321Q1Z9   Place of supply: Madhya Pradesh (23)\n\n|   # | Description      |   HSN |   Qty | Unit   |   Rate | GST           |   Amount |\n|-----|------------------|-------|-------|--------|--------|---------------|----------|\n|   1 | MAGGI NDL 12X70G |  1902 |    40 | PETI   | 440.00 | 12%           | 17600.00 |\n|     |                  |       |       |        |        | Taxable value | 17600.00 |\n|     |                  |       |       |        |        | CGST + SGST   |  2112.00 |\n|     |                  |       |       |        |        | Total         | 19712.00 |\n\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\n\nFor Gupta Traders   (Authorised signatory)"
+    }
+  },
+  "extracted": {
+    "agreement": {
+      "supplier_mention": "Gupta Ji",
+      "lines": [
+        {
+          "item_text": "Maggi Ka Bara Waala Box",
+          "item_text_roman": "Maggi Big Box",
+          "qty": 40,
+          "unit": "peti",
+          "rate": 420,
+          "rate_basis": "stated",
+          "offers": [
+            420
+          ],
+          "evidence": "Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final",
+          "evidence_found": true
+        }
+      ],
+      "credit_days": 30,
+      "freight_by": "supplier",
+      "gst": "not_mentioned",
+      "evidence": "Payment 30 DIN May Karayenge, Freight Aapki Tرف Se Dhaniwaad",
+      "evidence_found": true,
+      "issues": [],
+      "source": "agreement.wav"
+    },
+    "challan": {
+      "supplier_mention": "Gupta Traders",
+      "date": "28/11",
+      "lines": [
+        {
+          "item_text": "Maggi 12 wala",
+          "qty": 38,
+          "unit": "peti",
+          "evidence": "Maggi 12 wala - 38 peti peti",
+          "evidence_found": true
+        }
+      ],
+      "notes": "2 peti kam",
+      "source": "challan.jpg"
+    },
+    "invoice": {
+      "source": "invoice.pdf",
+      "method": "table_parse",
+      "lines": [
+        {
+          "line": 1,
+          "desc": "MAGGI NDL 12X70G",
+          "hsn": "1902",
+          "qty": 40.0,
+          "unit": "PETI",
+          "rate": 440.0,
+          "gst_rate": 12.0,
+          "amount": 17600.0
+        }
+      ],
+      "invoice_no": "GT/2026/1043",
+      "date": "28-11-2026",
+      "supplier_gstin": "23AAAPG1234M1Z5",
+      "supplier_name": "Gupta Traders",
+      "credit_days": 15,
+      "freight": 0.0,
+      "taxable": 17600.0,
+      "tax": 2112.0,
+      "total": 19712.0,
+      "arithmetic_ok": true
+    }
+  },
+  "decision": {
+    "status": "hold_and_claim",
+    "supplier": {
+      "id": "SUP-GUPTA",
+      "name": "Gupta Traders",
+      "language": "hi"
+    },
+    "invoice": {
+      "no": "GT/2026/1043",
+      "date": "28-11-2026",
+      "total": 19712.0
+    },
+    "lines": [
+      {
+        "sku": "SKU-MAG-12",
+        "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+        "gst_rate_catalog": 12.0,
+        "agreed": {
+          "item_text": "Maggi Ka Bara Waala Box",
+          "item_text_roman": "Maggi Big Box",
+          "qty": 40,
+          "unit": "peti",
+          "rate": 420,
+          "rate_basis": "stated",
+          "offers": [
+            420
+          ],
+          "evidence": "Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-MAG-12",
+            "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+            "confidence": 0.979,
+            "why": []
+          }
+        },
+        "received": {
+          "item_text": "Maggi 12 wala",
+          "qty": 38,
+          "unit": "peti",
+          "evidence": "Maggi 12 wala - 38 peti peti",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-MAG-12",
+            "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 12x matches"
+            ]
+          }
+        },
+        "billed": {
+          "line": 1,
+          "desc": "MAGGI NDL 12X70G",
+          "hsn": "1902",
+          "qty": 40.0,
+          "unit": "PETI",
+          "rate": 440.0,
+          "gst_rate": 12.0,
+          "amount": 17600.0,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-MAG-12",
+            "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 70g matches",
+              "pack size 12x matches"
+            ]
+          }
+        },
+        "units": {
+          "agreed": "peti",
+          "received": "peti",
+          "billed": "peti"
+        },
+        "result": {
+          "billed": 17600.0,
+          "allowed": 15960.0,
+          "claim": 1640.0
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check": "supplier_gstin",
+        "ok": true,
+        "detail": "Bill GSTIN 23AAAPG1234M1Z5 vs Gupta Traders on file 23AAAPG1234M1Z5",
+        "evidence": {
+          "bill": "23AAAPG1234M1Z5",
+          "master": "23AAAPG1234M1Z5"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "qty_billed_vs_received",
+        "ok": false,
+        "detail": "Maggi 2-Minute Masala Noodles 70g (pack of 12): billed 40, received 38 -> 2 short",
+        "evidence": {
+          "agreed": "Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final",
+          "received": "Maggi 12 wala - 38 peti peti",
+          "billed": "MAGGI NDL 12X70G"
+        },
+        "amount": 880.0
+      },
+      {
+        "check": "rate_billed_vs_agreed",
+        "ok": false,
+        "detail": "Maggi 2-Minute Masala Noodles 70g (pack of 12): billed ₹440 vs agreed ₹420 (+₹20/unit)",
+        "evidence": {
+          "agreed": "Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final",
+          "received": "Maggi 12 wala - 38 peti peti",
+          "billed": "MAGGI NDL 12X70G"
+        },
+        "amount": 760.0
+      },
+      {
+        "check": "credit_days",
+        "ok": false,
+        "detail": "Bill says 15 days, agreed 30 days",
+        "evidence": {
+          "agreed": "Payment 30 DIN May Karayenge, Freight Aapki Tرف Se Dhaniwaad",
+          "billed": "15 days"
+        },
+        "amount": 0.0
+      }
+    ],
+    "questions": [],
+    "answers_used": {},
+    "notes": [
+      "Maggi 2-Minute Masala Noodles 70g (pack of 12): ordered 40, received 38; 2 still pending"
+    ],
+    "requires_approval": true,
+    "debit_note": {
+      "type": "debit_note_commercial_claim",
+      "against_invoice": "GT/2026/1043",
+      "lines": [
+        {
+          "sku": "SKU-MAG-12",
+          "item": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+          "billed_qty": 40.0,
+          "billed_rate": 440.0,
+          "allowed_qty": 38.0,
+          "allowed_rate": 420.0,
+          "claim_taxable": 1640.0,
+          "gst_rate": 12.0,
+          "claim_gst": 196.8,
+          "claim_total": 1836.8
+        }
+      ],
+      "total": 1836.8,
+      "request": "Please issue a GST credit note for this amount (Section 34: the supplier issues the credit note)."
+    },
+    "payment_voucher": {
+      "pay_to": "Gupta Traders",
+      "invoice": "GT/2026/1043",
+      "amount": 17875.2,
+      "withheld": 1836.8,
+      "due_date": "2026-12-28",
+      "credit_days_used": 30,
+      "status": "draft_waiting_for_approval"
+    }
+  },
+  "reply": {
+    "to": "Gupta Traders",
+    "language": "hi",
+    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1043 against our deal and the delivery. Maggi 2-Minute Masala Noodles 70g (pack of 12): 40 billed but 38 received and the bill charges Rs 440 per unit but we agreed Rs 420 (difference Rs 1,836.80 including GST). Please send a credit note for Rs 1,836.80. As agreed, we have 30 days credit, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
+    "text_hi": "नमस्ते गुप्ता जी, हमने आपके बिल GT/2026/1043 को हमारे समझौते एवं डिलीवरी के साथ जाँचा। मैगी 2-मिनट मसाला नूडल्स 70 ग्राम (12 पैक): 40 का बिल लगा है, लेकिन 38 मिला है। बिल में लगाया गया है Rs 440 प्रति यूनिट, लेकिन हमारी बात तय हुई थी Rs 420 (अंतर Rs 1,836.80, GST सहित)। कृपया Rs 1,836.80 के लिए क्रेडिट नोट भेजें। जैसा कि तय हुआ, हमारे पास 30 दिनों का क्रेडिट है, इसलिए हम बाकी Rs 17,875.20 को 2026-12-28 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर्स",
+    "translation_model": "tencent/Hy-MT2-1.8B",
+    "translation_attempts": [
+      {
+        "model": "tencent/Hy-MT2-1.8B",
+        "numbers_ok": true,
+        "missing": []
+      }
+    ],
+    "guard_en": "Safe",
+    "guard_hi": "Safe",
+    "numbers_ok": true,
+    "missing_numbers": [],
+    "back_translation": "Namaste Gupta Ji, we have checked your invoice GT/2026/1043 against our agreement and delivery. Maggi 2-Minute Masala Noodles 70 grams (12 pack): billed quantity is 40, but received quantity is 38. The unit price on the invoice is Rs 440, whereas the agreed price was Rs 420 (difference of Rs 1,836.80, inclusive of GST). Please send a credit note for Rs 1,836.80. As agreed, we have 30 days of credit, so we will settle the remaining balance of Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
+    "meaning_ok": true,
+    "lost_number_roles": [],
+    "status": "waiting_for_approval",
+    "fallback": null
+  },
+  "seconds": 0.4
+}

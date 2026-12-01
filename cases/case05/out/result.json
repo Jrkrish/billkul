@@ -1,0 +1,323 @@
+{
+  "case": "case05",
+  "inputs": {
+    "agreement": "agreement.txt",
+    "challan": "challan.jpg",
+    "invoice": "invoice.pdf"
+  },
+  "formats": [
+    "chat",
+    "pdf",
+    "photo"
+  ],
+  "reads": {
+    "agreement": {
+      "kind": "chat",
+      "source": "agreement.txt",
+      "text": "Sharma Kirana: Agrawal ji, surf excel 1 kilo 12 peti bhejo, 1180 wala rate\nAgrawal Distributors: Ok ji, saath mein besan bhi bhej du? naya brand aaya hai\nSharma Kirana: Haan 20 packet bhej do, rate baad mein batana\nAgrawal Distributors: Ji. 15 din ka udhaar rahega",
+      "messages": [
+        {
+          "date": "29/11/26",
+          "time": "11:05 am",
+          "sender": "Sharma Kirana",
+          "text": "Agrawal ji, surf excel 1 kilo 12 peti bhejo, 1180 wala rate"
+        },
+        {
+          "date": "29/11/26",
+          "time": "11:09 am",
+          "sender": "Agrawal Distributors",
+          "text": "Ok ji, saath mein besan bhi bhej du? naya brand aaya hai"
+        },
+        {
+          "date": "29/11/26",
+          "time": "11:10 am",
+          "sender": "Sharma Kirana",
+          "text": "Haan 20 packet bhej do, rate baad mein batana"
+        },
+        {
+          "date": "29/11/26",
+          "time": "11:11 am",
+          "sender": "Agrawal Distributors",
+          "text": "Ji. 15 din ka udhaar rahega"
+        }
+      ]
+    },
+    "challan": {
+      "kind": "photo",
+      "source": "challan.jpg",
+      "text": "AGRAWAL DISTRIBUTORS\nSharma Kirana\nSurf excel 1kg - 12 peti\nBesan 500g - 20 pkt\ndt 30/11",
+      "markdown": "AGRAWAL DISTRIBUTORS\n\nSharma Kirana\n\nSurf excel 1kg - 12 peti\n\nBesan 500g - 20 pkt\n\ndt 30/11"
+    },
+    "invoice": {
+      "kind": "pdf",
+      "source": "invoice.pdf",
+      "text": "## Agrawal Distributors\n88, Loha Mandi, Indore 452002 GSTIN: 23AABFA5678K1Z2\n## TAX INVOICE\nInvoice No:\nAD/26/3398\nDate: 30-11-2026\nBill To: Sharma Kirana Stores, Indore GSTIN: 23AAKPS4321Q1Z9 Place of supply: Madhya Pradesh (23)\n# | Description | HSN | Qty | Unit | Rate | GST | Amount\n---------------|--------------------|---------------|---------------|---------------|---------------|---------------|----------\n1 | SURF EXCELEW 1KG | 3402 | 12 | PETI | 1180.00 | 18% | 14160.00\n2 | KWALITY BESAN 500G | 1106 | 20 | PKT | 62.00 | 0% | 1240.00\nTaxable value | Taxable value | Taxable value | Taxable value | Taxable value | Taxable value | Taxable value | 15400.00\nCGST + SGST | CGST + SGST | CGST + SGST | CGST + SGST | CGST + SGST | CGST + SGST | CGST + SGST | 2548.80\nTotal | Total | Total | Total | Total | Total | Total | 17948.80\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\nFor Agrawal Distributors (Authorised signatory)",
+      "markdown": "## Agrawal Distributors\n\n88, Loha Mandi, Indore 452002   GSTIN: 23AABFA5678K1Z2\n\n## TAX INVOICE\n\nInvoice No:\n\nAD/26/3398\n\nDate: 30-11-2026\n\nBill To: Sharma Kirana Stores, Indore   GSTIN: 23AAKPS4321Q1Z9   Place of supply: Madhya Pradesh (23)\n\n| #             | Description        | HSN           | Qty           | Unit          | Rate          | GST           |   Amount |\n|---------------|--------------------|---------------|---------------|---------------|---------------|---------------|----------|\n| 1             | SURF EXCELEW 1KG   | 3402          | 12            | PETI          | 1180.00       | 18%           | 14160.00 |\n| 2             | KWALITY BESAN 500G | 1106          | 20            | PKT           | 62.00         | 0%            |  1240.00 |\n| Taxable value | Taxable value      | Taxable value | Taxable value | Taxable value | Taxable value | Taxable value | 15400.00 |\n| CGST + SGST   | CGST + SGST        | CGST + SGST   | CGST + SGST   | CGST + SGST   | CGST + SGST   | CGST + SGST   |  2548.80 |\n| Total         | Total              | Total         | Total         | Total         | Total         | Total         | 17948.80 |\n\nPayment: 15 days. Goods once sold will not be taken back. Subject to Indore jurisdiction.\n\nFor Agrawal Distributors   (Authorised signatory)"
+    }
+  },
+  "extracted": {
+    "agreement": {
+      "supplier_mention": "Agrawal ji",
+      "lines": [
+        {
+          "item_text": "surf excel 1 kilo",
+          "item_text_roman": "Surf Excel 1 kilo",
+          "qty": 12,
+          "unit": "peti",
+          "rate": 1180,
+          "rate_basis": "stated",
+          "offers": [
+            1180
+          ],
+          "evidence": "surf excel 1 kilo 12 peti bhejo, 1180 wala rate",
+          "evidence_found": true
+        },
+        {
+          "item_text": "besan",
+          "item_text_roman": "besan",
+          "qty": 20,
+          "unit": "packet",
+          "rate": null,
+          "rate_basis": "to_be_told_later",
+          "offers": [],
+          "evidence": "20 packet bhej do, rate baad mein batana",
+          "evidence_found": true
+        }
+      ],
+      "credit_days": 15,
+      "freight_by": "not_mentioned",
+      "gst": "not_mentioned",
+      "evidence": "15 din ka udhaar rahega",
+      "evidence_found": true,
+      "issues": [],
+      "source": "agreement.txt"
+    },
+    "challan": {
+      "supplier_mention": "AGRAWAL DISTRIBUTORS",
+      "date": "30/11",
+      "lines": [
+        {
+          "item_text": "Surf excel 1kg",
+          "qty": 12,
+          "unit": "peti",
+          "evidence": "Surf excel 1kg - 12 peti",
+          "evidence_found": true
+        },
+        {
+          "item_text": "Besan 500g",
+          "qty": 20,
+          "unit": "pkt",
+          "evidence": "Besan 500g - 20 pkt",
+          "evidence_found": true
+        }
+      ],
+      "notes": null,
+      "source": "challan.jpg"
+    },
+    "invoice": {
+      "source": "invoice.pdf",
+      "method": "table_parse",
+      "lines": [
+        {
+          "line": 1,
+          "desc": "SURF EXCELEW 1KG",
+          "hsn": "3402",
+          "qty": 12.0,
+          "unit": "PETI",
+          "rate": 1180.0,
+          "gst_rate": 18.0,
+          "amount": 14160.0
+        },
+        {
+          "line": 2,
+          "desc": "KWALITY BESAN 500G",
+          "hsn": "1106",
+          "qty": 20.0,
+          "unit": "PKT",
+          "rate": 62.0,
+          "gst_rate": 0.0,
+          "amount": 1240.0
+        }
+      ],
+      "invoice_no": "AD/26/3398",
+      "date": "30-11-2026",
+      "supplier_gstin": "23AABFA5678K1Z2",
+      "supplier_name": "Agrawal Distributors",
+      "credit_days": 15,
+      "freight": 0.0,
+      "taxable": 15400.0,
+      "tax": 2548.8,
+      "total": 17948.8,
+      "arithmetic_ok": true
+    }
+  },
+  "decision": {
+    "status": "needs_answer",
+    "supplier": {
+      "id": "SUP-AGRAWAL",
+      "name": "Agrawal Distributors",
+      "language": "hi"
+    },
+    "invoice": {
+      "no": "AD/26/3398",
+      "date": "30-11-2026",
+      "total": 17948.8
+    },
+    "lines": [
+      {
+        "sku": "SKU-SRF-1K",
+        "name": "Surf Excel Easy Wash 1kg",
+        "gst_rate_catalog": 18.0,
+        "agreed": {
+          "item_text": "surf excel 1 kilo",
+          "item_text_roman": "Surf Excel 1 kilo",
+          "qty": 12,
+          "unit": "peti",
+          "rate": 1180,
+          "rate_basis": "stated",
+          "offers": [
+            1180
+          ],
+          "evidence": "surf excel 1 kilo 12 peti bhejo, 1180 wala rate",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-SRF-1K",
+            "name": "Surf Excel Easy Wash 1kg",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 1kg matches"
+            ]
+          }
+        },
+        "received": {
+          "item_text": "Surf excel 1kg",
+          "qty": 12,
+          "unit": "peti",
+          "evidence": "Surf excel 1kg - 12 peti",
+          "evidence_found": true,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-SRF-1K",
+            "name": "Surf Excel Easy Wash 1kg",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 1kg matches"
+            ]
+          }
+        },
+        "billed": {
+          "line": 1,
+          "desc": "SURF EXCELEW 1KG",
+          "hsn": "3402",
+          "qty": 12.0,
+          "unit": "PETI",
+          "rate": 1180.0,
+          "gst_rate": 18.0,
+          "amount": 14160.0,
+          "match": {
+            "verdict": "matched",
+            "sku": "SKU-SRF-1K",
+            "name": "Surf Excel Easy Wash 1kg",
+            "confidence": 1.0,
+            "why": [
+              "name/alias/invoice code matches",
+              "pack size 1kg matches"
+            ]
+          }
+        },
+        "units": {
+          "agreed": "peti",
+          "received": "peti",
+          "billed": "peti"
+        },
+        "result": {
+          "billed": 14160.0,
+          "allowed": 14160.0,
+          "claim": 0.0
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check": "supplier_gstin",
+        "ok": true,
+        "detail": "Bill GSTIN 23AABFA5678K1Z2 vs Agrawal Distributors on file 23AABFA5678K1Z2",
+        "evidence": {
+          "bill": "23AABFA5678K1Z2",
+          "master": "23AABFA5678K1Z2"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "item_in_catalogue",
+        "ok": false,
+        "detail": "'KWALITY BESAN 500G' not in catalogue",
+        "evidence": {
+          "bill": "KWALITY BESAN 500G"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "qty_billed_vs_received",
+        "ok": true,
+        "detail": "Surf Excel Easy Wash 1kg: billed 12, received 12",
+        "evidence": {
+          "agreed": "surf excel 1 kilo 12 peti bhejo, 1180 wala rate",
+          "received": "Surf excel 1kg - 12 peti",
+          "billed": "SURF EXCELEW 1KG"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "rate_billed_vs_agreed",
+        "ok": true,
+        "detail": "Surf Excel Easy Wash 1kg: billed ₹1180 vs agreed ₹1180",
+        "evidence": {
+          "agreed": "surf excel 1 kilo 12 peti bhejo, 1180 wala rate",
+          "received": "Surf excel 1kg - 12 peti",
+          "billed": "SURF EXCELEW 1KG"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "credit_days",
+        "ok": true,
+        "detail": "Bill says 15 days, agreed 15 days",
+        "evidence": {
+          "agreed": "15 din ka udhaar rahega",
+          "billed": "15 days"
+        },
+        "amount": 0.0
+      }
+    ],
+    "questions": [
+      {
+        "id": "new_item:KWALITY BESAN 500G",
+        "text": "'KWALITY BESAN 500G' on the bill (20 x Rs 62) is not in our catalogue (no match). The chat said its rate would be told later. Accept this line or reject it?",
+        "kind": "accept_reject",
+        "options": [
+          "accept",
+          "reject"
+        ],
+        "audience": "owner"
+      }
+    ],
+    "answers_used": {},
+    "notes": [],
+    "requires_approval": true,
+    "payment_voucher": {
+      "pay_to": "Agrawal Distributors",
+      "invoice": "AD/26/3398",
+      "amount": 17948.8,
+      "withheld": 0.0,
+      "due_date": "2026-12-15",
+      "credit_days_used": 15,
+      "status": "draft_waiting_for_answers"
+    }
+  },
+  "reply": null,
+  "seconds": 1.7
+}
