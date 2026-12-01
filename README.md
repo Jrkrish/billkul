@@ -3,9 +3,9 @@
 **Billkul theek? Check before you pay.** An agent for Indian small businesses that checks a supplier's bill against the deal agreed on a phone call or WhatsApp and against what actually arrived. It then prepares the payment, or holds part of it with a debit note and a polite message to the supplier in Hindi.
 
 - **Workflow:** A purchase manager at an Indian MSME (a kirana wholesaler or a small manufacturer) agrees the deal with a supplier on a call or in a WhatsApp chat: rate, quantity, credit days, who pays transport. There is no purchase order. When the goods and the bill arrive, someone checks them by hand, from memory, or doesn't check at all.
-- **Input:** The agreement as a Hindi/Hinglish **voice note** or **WhatsApp chat**, a **photo of the handwritten delivery challan** (what arrived), and the supplier's **tax invoice PDF** (what was billed).
-- **Action:** Produces a **payment voucher**, or **holds the overcharge and drafts a debit note** asking the supplier for a GST credit note, plus a **reply in the supplier's language** that has passed a guard model. Everything is JSON, and nothing is paid or sent until a person approves it on the approval screen.
-- **Proof:** Every rupee is computed in plain Python from quoted evidence. On a hold-out set of 16 independently generated deals, Billkul made the right call on **16/16** and computed the exact amount to withhold on **12/12**, overpaying ₹0. A one-call LLM baseline (Qwen3.8-27B) managed 12/16 and 5/12. Details, including the first run where Billkul made mistakes, are under [Results](#results).
+- **Input:** Sent on **WhatsApp** (Meta Cloud API): the agreement as a Hindi/Hinglish **voice note** or **chat**, a **photo of the handwritten delivery challan** (what arrived), and the supplier's **tax invoice PDF** (what was billed).
+- **Action:** Produces a **payment voucher**, or **holds the overcharge and drafts a debit note** asking the supplier for a GST credit note, plus a **message in the supplier's language** that has passed a guard model. Everything is JSON. Receipts and questions go out on WhatsApp at once; anything about money is sent only after a person approves it on the approval screen.
+- **Proof:** Every rupee is computed in plain Python from quoted evidence. On the newest frozen hold-out (set C, 16 independently written deals) Billkul made the right call on **14/16**, got the exact amount on **9/11**, overpaid **₹0** and never paid a bill it should have asked about; both misses asked a person to confirm an item instead of holding. Both LLM baselines managed 12/16 and 5/11, and would have overpaid ₹2,678.60 and ₹2,880.60. Every step of the loop has also worked **live on real WhatsApp** for one deal (voice note, handwritten challan photo, PDF in; approved Hindi credit-note request out), though not yet in one uninterrupted pass. Details under [Results](#results) and [Live on WhatsApp](#live-on-whatsapp).
 
 Superlinked has permission to republish this project as an example.
 
@@ -36,8 +36,8 @@ The voice notes are real recordings (read from Roman-script scripts), and the `*
 ## How it works
 ```mermaid
 flowchart TD
-    subgraph IN["1. What comes in"]
-        C["WhatsApp chat"]
+    subgraph IN["1. What comes in on WhatsApp"]
+        C["Chat text"]
         V["Voice note<br/>Hindi / Hinglish"]
         P["Challan photo<br/>handwritten"]
         B["Supplier invoice<br/>PDF"]
@@ -68,13 +68,15 @@ flowchart TD
     subgraph MSG["6. Message to the supplier"]
         E["English draft from the numbers"]
         G1["Qwen3Guard-Gen-4B"]
-        H["Hy-MT2-1.8B to Hindi"]
-        CHK["Every number kept?<br/>Back-translated, roles match?"]
+        H["Qwen3.8-27B to Hindi<br/>Hy-MT2-1.8B fallback"]
+        CHK["Every number kept? Only Hindi + English letters?<br/>Back-translated by Hy-MT, roles match?"]
         G2["Qwen3Guard again"]
     end
 
     APP["7. Approval screen<br/><b>a person decides</b>"]
     OUT["Payment voucher · debit note<br/>Tally XML draft · ledger entry"]
+    WA["8. Money message sent on WhatsApp<br/>only after approval"]
+    Q["Receipts and questions to the supplier<br/>go out at once: they commit no money"]
 
     C --> QA
     V --> W
@@ -93,6 +95,8 @@ flowchart TD
     ASK --> E
     E --> G1 --> H --> CHK --> G2 --> APP
     APP --> OUT
+    APP --> WA
+    ASK -.-> Q
 
     classDef sie fill:#eaf0fa,stroke:#1f4e8c,color:#1d2433
     classDef code fill:#f7f2e4,stroke:#4a5060,color:#1d2433
@@ -101,7 +105,7 @@ flowchart TD
     classDef decide fill:#f7f2e4,stroke:#1d2433,color:#1d2433,stroke-width:2px
     classDef outcome fill:#ffffff,stroke:#4a5060,color:#1d2433
     class W,O,D,QA,QC,M,G1,H,G2 sie
-    class T,E,CHK,OUT code
+    class T,E,CHK,OUT,WA,Q code
     class DEC decide
     class PAY,HOLD,ASK outcome
     class APP person
@@ -120,7 +124,9 @@ Following Superlinked's own advice: plain code does the lookups and sums, small 
 - The approval screen requires an answer to every open question before approval.
 - The guard model checks the English draft and the Hindi text, in response mode, strictly: "Controversial" counts as unsafe.
 - The translation is checked for every number, and for numbers swapped between roles (this caught "we *accepted* ₹420" instead of "we *agreed* ₹420").
+- The Hindi may contain only Devanagari and plain English letters: Qwen3.8 sometimes slipped in a Punjabi vowel sign or a Cyrillic letter, which no number check catches. The fixed glossary phrases are restored if a vowel sign is dropped, and "including GST" must not come back as "excluding".
 - Model output counts only if its quoted evidence appears in the source.
+- WhatsApp: every incoming call must carry Meta's signature; unknown numbers are ignored; a message about money is sent once, after approval, never twice.
 
 **GST note:** a buyer's debit note is a commercial claim. Under Section 34 of the CGST Act only the **supplier** issues the GST credit note, so Billkul holds the amount and asks for one.
 
@@ -130,7 +136,24 @@ Measured with an independent, synthetic test set. The method protects against gr
 - The baselines and the system code were **hash-frozen before each test set existed** (`eval/FROZEN.txt`).
 - A deal that **asks** a question pays nothing yet, so the "overpaid" row counts only real money lost.
 
-**Hold-out set B (16 deals, run after the fixes below; never seen while building):**
+**Newest hold-out, set C (16 deals, code frozen 1 Dec 2026 before the deals were written):**
+
+| | Keyword + fuzzy | One LLM call (Qwen3.8-27B) | One LLM call + catalogue + history | **Billkul** |
+| --- | --- | --- | --- | --- |
+| Decision right (pay / hold / ask) | 31% (5/16) | 75% (12/16) | 75% (12/16) | **88% (14/16)** |
+| Amount to withhold exact (±₹1) | 0% (0/11) | 45% (5/11) | 45% (5/11) | **82% (9/11)** |
+| ₹ that would be **overpaid** | ₹0 | ₹2,678.60 | ₹2,880.60 | **₹0** |
+| Deals **paid when it should have asked** | 0 | 2 | 2 | **0** |
+| ₹ wrongly withheld | ₹0 | ₹94.40 | ₹132.00 | **₹0** |
+| Bill line → right catalogue item or "no match" | 60% (21/35) | — | — | **100% (35/35)** |
+| Deal terms extracted (qty, rate, credit days, freight) | 23% (23/100) | — | — | 88% (88/100) |
+| SIE credits per deal (1 credit = $0.00001) | 57 | 152 | 214 | 413 (582 with the Hindi message) |
+
+**Billkul's two misses on set C** (c01 Maggi, c14 Parle-G): it was only about 50% sure that an item name on the bill or slip was the catalogue item, so it **asked a person to confirm the item** instead of holding. The claim it had computed was exactly right (₹84.00 and ₹141.60), but the scorer counts "ask" as wrong when the answer is "hold", and so do we. No money would have moved without a person.
+
+**Hindi messages on set C:** all **10 messages Billkul drafted** passed every check (c01 and c14 produced none, because Billkul asked instead of holding). Four chats on set C mix in Devanagari lines.
+
+**Earlier hold-out, set B (16 deals, run after the set A fixes; before the Hindi-message changes of 1 Dec):**
 
 | | Keyword + fuzzy | One LLM call (Qwen3.8-27B) | One LLM call + catalogue + history | **Billkul** |
 | --- | --- | --- | --- | --- |
@@ -145,7 +168,7 @@ Measured with an independent, synthetic test set. The method protects against gr
 
 Every test deal's agreement is a **WhatsApp text chat**. Voice was measured separately (FLEURS and the 3 real notes, below), so this table is not a voice result.
 
-**Hindi replies on set B:** of the 13 deals that needed a supplier message, **9 passed every check** (guard on English and Hindi, numbers kept, back-translation roles matched) and **4 were blocked for a person to review**. A blocked reply is the safe failure: it is never sent.
+**Hindi replies on set B:** of the 13 deals that needed a supplier message, **9 passed every check** and **4 were blocked for a person to review** (a blocked reply is never sent). Reading those blocks showed a real flaw: the small translator once turned "difference including GST" into "insurance ... excluding GST". Qwen3.8 now translates, Hy-MT checks it back, and the checks above were added; set C (10 of 10 drafted messages passed) is the first fair measure of that change.
 
 **First run, set A (26 deals, frozen code, before any fix):**
 
@@ -162,21 +185,38 @@ Every test deal's agreement is a **WhatsApp text chat**. Voice was measured sepa
 3. "TATATEAGOLD 1KG", a PDF that lost its spaces, matched Tata **Salt** at a displayed 100%. Names are now also compared without spaces, and the shown confidence drops when the runner-up is close.
 4. The model subtracted a "2 carton kam" note from a written "18 carton". Code now restores the number written on the slip line.
 
-After the fixes, set A scores 100%/100%, but that is tuned on A and not a fair claim. Set B is the fair one.
+After the fixes, set A scores 100%/100%, but that is tuned on A and not a fair claim. Sets B and C are the fair ones.
 
 **Known error on set B:** "TATA SALT LITE 1KG" was matched to regular Tata Salt. The decision was still right, because that deal had to ask anyway. Left unfixed so set B stays a clean hold-out.
 
 **How to read this honestly:**
-- 16 deals is a small sample.
+- 16 deals per hold-out set is a small sample.
 - The test challans are a handwriting-style font, and the bills come from two templates. Real documents will be harder.
 - The LLM baselines are an open 27B model on SIE, not a frontier model.
-- Billkul costs about 2–3× a single LLM call: roughly ₹0.35 per deal, plus a one-time ~3,100-credit catalogue index. The extra cost buys exact amounts and zero overpayment on this test.
-- Full per-deal tables: `eval/setB/RESULTS.md`, `eval/setA_frozen/RESULTS.md`, `eval/setA_after_fixes/RESULTS.md`.
+- Billkul costs about 2–3× a single LLM call: 413 SIE credits per deal on set C (about ₹0.35; about ₹0.50 with the Hindi message), plus a one-time catalogue index (1,554 credits on the set C run). The extra cost buys exact amounts and zero overpayment on these tests.
+- Full per-deal tables: `eval/setC/RESULTS.md`, `eval/setB/RESULTS.md`, `eval/setA_frozen/RESULTS.md`, `eval/setA_after_fixes/RESULTS.md`.
 
 Also measured:
 - **Speech:** on 20 Google FLEURS Hindi clips, whisper-large-v3-turbo on SIE scored 21.5% word error rate with no hint and **15.7%** with the `hi` hint (strict scoring).
 - **Real voice notes:** on the 3 real deal notes, every number and term was heard correctly. Brand names were misspelt; matching recovers them.
 - **Handwriting:** on 4 real handwritten challans (Roman Hinglish), the item, quantity and unit were correct 4/4. Handwritten Devanagari is untested.
+
+## Live on WhatsApp
+On 1 Dec 2026 one full deal ran on real WhatsApp, through Meta's Cloud API test number, with the developer's phone playing the supplier Gupta Traders:
+1. A Hinglish **voice note** ("10 bag Tata namak, 255 wala rate"), a **photo of the handwritten challan** and the **bill PDF** were sent from the phone.
+2. Billkul downloaded each one and answered with a Hindi receipt saying what was still missing; WhatsApp showed them delivered and read.
+3. It read all three: agreed ₹255, 10 bags received, billed ₹265. Decision: **hold ₹100, pay ₹2,550** in 30 days (188 seconds, with some models cold).
+4. A person approved it on the screen, and the Hindi credit-note request arrived on the phone word for word.
+
+Honestly, it was not one uninterrupted pass. Three steps were re-run by hand after a fix: the first Hindi receipt (resent after the access token was renewed), the bill check (re-run after the server was restarted to load the voice-note fix below; the 188 seconds are from that re-run), and the final message (resent after the permanent token went in). Every step worked on real WhatsApp, but a clean single run is still to be recorded.
+
+What going live found, and what changed:
+- **WhatsApp voice notes leave out the Ogg "end of stream" flag**, and SIE's decoder rejected the real file. `readers.py` now sets the flag (pure Python, page checksum recomputed); the same note then transcribed as "नमस्ते, गुप्ता ट्रेड़से, 10 बैग टाटा नमक, 255 वाला रेट।"
+- **Meta's temporary access tokens expired within about an hour.** A permanent system-user token is used now.
+- **Meta disabled the brand-new WhatsApp account** ("Commerce Policy") before it had sent anything, while the business profile was incomplete (legal name, country and website missing). It was restored later the same day.
+- **Twilio** is built in as a second provider (`WA_PROVIDER=twilio`), but its free "Try out WhatsApp" trial was not usable: inbound media sits in Twilio's shared account (HTTP 401/403 on download) and only template messages may be sent (error 21654).
+
+`tests/wa_e2e.py` replays the whole loop against local fakes of Meta's and Twilio's APIs (15 checks each: signatures, unknown numbers, repeat deliveries, the question loop, a vague answer that is asked again, approval, no double send). Setup: `docs/WHATSAPP_SETUP.md`.
 
 ## Run it
 Needs [uv](https://docs.astral.sh/uv/) and an SIE Serverless key ([console.superlinked.com](https://console.superlinked.com)).
@@ -188,7 +228,9 @@ uv run python -m billkul.pipeline cases/case01   # one deal end to end -> cases/
 uv run python -m billkul.server                  # approval screen at http://127.0.0.1:8765
 uv run python eval/run_eval.py                   # the measured comparison below
 ```
-The first call to a cold model can take a few minutes. Results are cached in `.cache/`.
+The first call to a cold model can take a few minutes; `uv run python -m scripts.warmup` wakes every model first. Results are cached in `.cache/`.
+
+**WhatsApp:** fill `whatsapp.env` (see `whatsapp.env.example` and `docs/WHATSAPP_SETUP.md`), start the server (it also starts the webhook on 127.0.0.1:8766), expose only that port with a tunnel, then `uv run python -m scripts.meta_webhook` to point Meta at it.
 
 **Without a key:** the 9 demo results are committed (`cases/*/out/result.json`), so `uv run python -m billkul.server` shows the full approval screen straight after cloning. Answering a question or re-running a deal needs an SIE key.
 
@@ -200,15 +242,21 @@ The first call to a cold model can take a few minutes. Results are cached in `.c
 | `billkul/match.py` | catalogue matching with confidence and "no match" |
 | `billkul/decide.py` | the call, in plain Python; answerable questions |
 | `billkul/reply.py` | guarded Hindi message with number and role checks |
-| `billkul/server.py`, `web/index.html` | approval screen (standard library only) |
+| `billkul/whatsapp.py` | WhatsApp in and out (Meta Cloud API or Twilio): webhook, media, one bill per supplier, the supplier question loop |
+| `billkul/server.py`, `web/index.html` | approval screen (standard library only), with the WhatsApp inbox and conversation |
 | `billkul/tally.py` | debit note → TallyPrime import XML (draft format; test on a copy company) |
 | `data/seed/` | catalogue (40 items with Hindi and invoice-style names), suppliers, purchase history, rules |
 | `cases/` | 5 demo deals + 4 with real handwritten challans |
-| `eval/` | baselines, the independent test set, scorer, `FROZEN.txt` (hashes taken before the test set existed) |
+| `eval/` | baselines, the independent test sets A, B and C, scorer, `FROZEN.txt` (hashes taken before each test set existed) |
+| `tests/wa_e2e.py` | WhatsApp loop against fake Meta and Twilio APIs |
+| `scripts/` | warm-up, Meta webhook re-point, Hindi message check over all deals, case and eval rendering |
+| `docs/WHATSAPP_SETUP.md` | connecting a Meta app or Twilio |
 
 ## Honest limits
 - Synthetic suppliers, catalogue, bills and most challans. Voice notes and 4 challans are real but role-played.
 - Handwritten Hindi script, noisy phone-call audio and long multi-party threads are not tested yet.
+- Live WhatsApp has run one full deal, from one phone (the developer's, playing the supplier), on Meta's test number, which can message at most 5 registered phones. The laptop needs a tunnel for the webhook.
+- The Meta business is not verified and has no payment method, so Billkul can only reply inside WhatsApp's 24-hour window after the supplier writes. A money message approved more than 24 hours later would need a template and is not sent.
 - The Tally XML follows Tally's sample format. No official Debit Note sample exists, so import into a copy company first.
 - No survey measures how often MSMEs buy without a purchase order; the problem evidence above is qualitative.
 

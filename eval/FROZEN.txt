@@ -68,3 +68,11 @@ ac02edda78c830ef1d97b2670c14217fc9981a71dc1abdbc504e1fe81c8e5664 *data/seed/supp
 fb943122d3d2cac46684e4286068611e04758e1fc7cc2b9a3735a181cff990b2 *billkul/readers.py
 # Set C truth received 2026-12-01T19:04:06+05:30 (16 deals, written by a helper that read only catalog/suppliers/history):
 e30ebf4d0dbd8cfdba6b75e4cad3739972bec7758da578fd89ee108655b3d2cb *eval/setC/cases_truth.json
+# Set C rendered and run 2026-12-01T23:00:24+05:30; code unchanged since the readers.py entry above:
+88d8d97228e499c19038ce5f6a3492dcfd019cd08425f57f861153abe35fa566 *billkul/extract.py
+342152b37748acdec37bd46311fe9acd01a25c10af543d3537e03318042164d9 *billkul/match.py
+4fb9bcc691430c52457433b15386bff1194f54849cd36f786bc5c8c1f267dad1 *billkul/decide.py
+3b639d60c21c5a44478f807c73e7cd8bb0d63553a8c554e441471023dc8edbe0 *billkul/reply.py
+fb943122d3d2cac46684e4286068611e04758e1fc7cc2b9a3735a181cff990b2 *billkul/readers.py
+0ac5573fdcf164b1db22a0924648269c6eb35d1c17387970007bd3551b5c0da3 *eval/baselines.py
+2283d90089a58e97e491ab799fe1d7e8fa4579fd0727a804ad1453f526b8f7e2 *eval/run_eval.py
