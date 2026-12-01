@@ -104,7 +104,7 @@
     }
   },
   "decision": {
-    "status": "needs_answer",
+    "status": "hold_and_claim",
     "supplier": {
       "id": "SUP-GUPTA",
       "name": "Gupta Traders",
@@ -183,8 +183,8 @@
         },
         "result": {
           "billed": 2650.0,
-          "allowed": 2650.0,
-          "claim": 0.0
+          "allowed": 2550.0,
+          "claim": 100.0
         }
       }
     ],
@@ -201,8 +201,8 @@
       },
       {
         "check": "same_as_last_time",
-        "ok": false,
-        "detail": "ambiguous: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988)",
+        "ok": true,
+        "detail": "ambiguous: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988) -> confirmed Rs 255",
         "evidence": {
           "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
           "received": "Tata namak - 10 bori",
@@ -222,6 +222,17 @@
         "amount": 0.0
       },
       {
+        "check": "rate_billed_vs_agreed",
+        "ok": false,
+        "detail": "Tata Salt Iodised 1kg: billed ₹265 vs agreed ₹255 (+₹10/unit)",
+        "evidence": {
+          "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "received": "Tata namak - 10 bori",
+          "billed": "TATA SALT 1KG"
+        },
+        "amount": 100.0
+      },
+      {
         "check": "credit_days",
         "ok": true,
         "detail": "Bill says 30 days, agreed 30 days",
@@ -232,57 +243,76 @@
         "amount": 0.0
       }
     ],
-    "questions": [
-      {
-        "id": "rate:SKU-TSL-1K",
-        "text": "'Rate same as last time' for Tata Salt Iodised 1kg: there were 2 different recent rates: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988). Which one was meant?",
-        "kind": "pick_rate",
-        "options": [
-          "255",
-          "265"
-        ],
-        "audience": "supplier"
-      }
-    ],
-    "answers_used": {},
+    "questions": [],
+    "answers_used": {
+      "rate:SKU-TSL-1K": "255"
+    },
     "notes": [
       "Credit days not stated in the deal; using Gupta Traders's usual 30 days"
     ],
     "requires_approval": true,
+    "debit_note": {
+      "type": "debit_note_commercial_claim",
+      "against_invoice": "GT/2026/1051",
+      "lines": [
+        {
+          "sku": "SKU-TSL-1K",
+          "item": "Tata Salt Iodised 1kg",
+          "billed_qty": 10.0,
+          "billed_rate": 265.0,
+          "allowed_qty": 10.0,
+          "allowed_rate": 255.0,
+          "claim_taxable": 100.0,
+          "gst_rate": 0.0,
+          "claim_gst": 0.0,
+          "claim_total": 100.0
+        }
+      ],
+      "total": 100.0,
+      "request": "Please issue a GST credit note for this amount (Section 34: the supplier issues the credit note)."
+    },
     "payment_voucher": {
       "pay_to": "Gupta Traders",
       "invoice": "GT/2026/1051",
-      "amount": 2650.0,
-      "withheld": 0.0,
+      "amount": 2550.0,
+      "withheld": 100.0,
       "due_date": "2026-12-30",
       "credit_days_used": 30,
-      "status": "draft_waiting_for_answers"
+      "status": "draft_waiting_for_approval"
     }
   },
   "reply": {
     "to": "Gupta Traders",
     "language": "hi",
-    "text_en": "Namaste Gupta ji, for Tata Salt Iodised 1kg on bill GT/2026/1051, you said the rate is the same as last time. Last time we had two different rates, Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
-    "text_hi": "नमस्कार गुप्ता जी, GT/2026/1051 नंबर के Tata Salt Iodised 1किलोग्राम बिल के लिए, आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारे पास दो अलग-अलग दरें थीं, Rs 255 और Rs 265। कौन-सी दर लागू है? - शर्मा किराना स्टोर्स",
-    "translation_model": "tencent/Hy-MT2-1.8B",
+    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1051. Tata Salt Iodised 1kg: the bill charges Rs 265 per unit but we agreed Rs 255. The difference is Rs 100 including GST. Please send a credit note for Rs 100. As agreed, we have 30 days credit, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Kirana Stores",
+    "text_hi": "नमस्ते गुप्ता जी, हमने आपका बिल GT/2026/1051 जांचा। टाटा सॉल्ट आयोडाइज्ड 1 किग्रा: बिल में लगाया गया है Rs 265 प्रति यूनिट, पर हमारी बात तय हुई थी Rs 255। इसमें GST समेत अंतर Rs 100 है। कृपया Rs 100 का क्रेडिट नोट भेजें। जैसा तय हुआ था, हमारे पास 30 दिन का क्रेडिट है, इसलिए हम बाकी Rs 2,550 को 2026-12-30 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर",
+    "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
-        "model": "tencent/Hy-MT2-1.8B",
+        "model": "Qwen/Qwen3.8-27B-FP8",
         "numbers_ok": true,
-        "missing": []
+        "missing": [],
+        "script_ok": true,
+        "bad_chars": [],
+        "spelling_repairs": [
+          "बिल में लगाया गय ह -> बिल में लगाया गया है"
+        ]
       }
     ],
     "guard_en": "Safe",
     "guard_hi": "Safe",
     "numbers_ok": true,
     "missing_numbers": [],
-    "back_translation": "Namaste Gupta ji, regarding the bill for Tata Salt Iodised 1 kilogram under number GT/2026/1051, you mentioned that the rate is the same as last time. Last time we had two different rates: Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
+    "script_ok": true,
+    "back_translation": "Hello Mr. Gupta, we have checked your bill GT/2026/1051. Tata Salt Iodized 1 kg: The bill shows Rs 265 per unit, but our agreement was Rs 255. The difference, including GST, is Rs 100. Please send us a credit note for Rs 100. As per our agreement, we have a 30-day credit period, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Grocery Store",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 0.1,
-  "answers": {},
-  "reply_token": 1796112728.9983573
+  "seconds": 0.3,
+  "answers": {
+    "rate:SKU-TSL-1K": "255"
+  },
+  "reply_token": 1796142567.1457582
 }

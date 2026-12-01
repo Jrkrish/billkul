@@ -1,0 +1,1791 @@
+[
+ {
+  "id": "c01",
+  "supplier_id": "SUP-GUPTA",
+  "invoice_date": "09-12-2026",
+  "chat": [
+   {
+    "time": "10:05",
+    "sender": "Sharma Kirana",
+    "text": "gupta bhai maggi 12 wala pachees peti aur tata namak das bori bhejo"
+   },
+   {
+    "time": "10:12",
+    "sender": "Gupta Traders",
+    "text": "maggi 425 lagega, namak 262"
+   },
+   {
+    "time": "10:15",
+    "sender": "Sharma Kirana",
+    "text": "425 bahut jyada hai bhai, 410 karo"
+   },
+   {
+    "time": "10:20",
+    "sender": "Gupta Traders",
+    "text": "418 final, isse kam nai hoga"
+   },
+   {
+    "time": "10:24",
+    "sender": "Sharma Kirana",
+    "text": "415 kar do roz ka grahak hu"
+   },
+   {
+    "time": "10:31",
+    "sender": "Gupta Traders",
+    "text": "chalo 415. namak 262 hi rahega. bhada hamara"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-MAG-12",
+     "qty": 25,
+     "unit": "peti",
+     "rate": 415,
+     "rate_basis": "stated",
+     "offers": [
+      425,
+      410,
+      418,
+      415
+     ]
+    },
+    {
+     "sku": "SKU-TSL-1K",
+     "qty": 10,
+     "unit": "bori",
+     "rate": 262,
+     "rate_basis": "stated",
+     "offers": [
+      262
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "supplier",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Magi 12wala - 25 pt",
+     "sku": "SKU-MAG-12",
+     "qty": 25,
+     "unit": "peti"
+    },
+    {
+     "text": "Tata namak - 10 bori",
+     "sku": "SKU-TSL-1K",
+     "qty": 10,
+     "unit": "bori"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "GT/2026/1047",
+   "layout": "standard",
+   "credit_days": 30,
+   "lines": [
+    {
+     "desc": "MAGGI MSL NDL 12*70G",
+     "sku": "SKU-MAG-12",
+     "hsn": "1902",
+     "qty": 25,
+     "unit": "PETI",
+     "rate": 418,
+     "gst_rate": 12
+    },
+    {
+     "desc": "TATA SALT 1KG",
+     "sku": "SKU-TSL-1K",
+     "hsn": "2501",
+     "qty": 10,
+     "unit": "BORI",
+     "rate": 262,
+     "gst_rate": 0
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 84.0,
+   "invoice_total": 14324.0,
+   "pay": 14240.0,
+   "credit_days_shorter": false,
+   "why": "Maggi settled at 415 after 425/410/418 but billed at 418; claim 25 x 3 + 12% GST = 84.00."
+  }
+ },
+ {
+  "id": "c02",
+  "supplier_id": "SUP-AGRAWAL",
+  "invoice_date": "02-12-2026",
+  "chat": [
+   {
+    "time": "11:02",
+    "sender": "Sharma Kirana",
+    "text": "agrawal ji colgate 200g paanch peti, lux das peti aur patanjali dant kanti do peti"
+   },
+   {
+    "time": "11:15",
+    "sender": "Agrawal Distributors",
+    "text": "colgate 2340, lux 1480, dant kanti 1150. gst extra, bhada hamara"
+   },
+   {
+    "time": "11:18",
+    "sender": "Sharma Kirana",
+    "text": "thik hai bhej do"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-CLG-200",
+     "qty": 5,
+     "unit": "peti",
+     "rate": 2340,
+     "rate_basis": "stated",
+     "offers": [
+      2340
+     ]
+    },
+    {
+     "sku": "SKU-LUX-150",
+     "qty": 10,
+     "unit": "peti",
+     "rate": 1480,
+     "rate_basis": "stated",
+     "offers": [
+      1480
+     ]
+    },
+    {
+     "sku": null,
+     "qty": 2,
+     "unit": "peti",
+     "rate": 1150,
+     "rate_basis": "stated",
+     "offers": [
+      1150
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "supplier",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Colget 200 - 5 pt",
+     "sku": "SKU-CLG-200",
+     "qty": 5,
+     "unit": "peti"
+    },
+    {
+     "text": "Lux sabun - 10 pt",
+     "sku": "SKU-LUX-150",
+     "qty": 10,
+     "unit": "peti"
+    },
+    {
+     "text": "Dant kanti - 2 pt",
+     "sku": null,
+     "qty": 2,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "AD/26/3518",
+   "layout": "standard",
+   "credit_days": 15,
+   "lines": [
+    {
+     "desc": "COLGATE ST 200G",
+     "sku": "SKU-CLG-200",
+     "hsn": "3306",
+     "qty": 5,
+     "unit": "PETI",
+     "rate": 2340,
+     "gst_rate": 18
+    },
+    {
+     "desc": "LUX SOAP 150G",
+     "sku": "SKU-LUX-150",
+     "hsn": "3401",
+     "qty": 10,
+     "unit": "PETI",
+     "rate": 1480,
+     "gst_rate": 18
+    },
+    {
+     "desc": "PTJL DANT KANTI 200G",
+     "sku": null,
+     "hsn": "3306",
+     "qty": 2,
+     "unit": "PETI",
+     "rate": 1150,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "needs_answer",
+   "withhold": null,
+   "invoice_total": 33984.0,
+   "pay": null,
+   "credit_days_shorter": false,
+   "why": "Patanjali Dant Kanti (2 x 1150) is not in the catalogue, so a person must confirm it before paying the 33984.00 bill."
+  }
+ },
+ {
+  "id": "c03",
+  "supplier_id": "SUP-MEHTA",
+  "invoice_date": "08-12-2026",
+  "chat": [
+   {
+    "time": "16:40",
+    "sender": "Sharma Kirana",
+    "text": "mehta ji fortune ka tin aath chahiye, rate pichli baar wala hi lagana"
+   },
+   {
+    "time": "16:52",
+    "sender": "Mehta Oil Depot",
+    "text": "haan ji pichli baar wala rate. saath me dhara sarson 1 ltr 5 peti bhi bhej du? 1720 ki peti"
+   },
+   {
+    "time": "16:55",
+    "sender": "Sharma Kirana",
+    "text": "haan bhej do 5 peti dhara. 21 din"
+   },
+   {
+    "time": "17:01",
+    "sender": "Mehta Oil Depot",
+    "text": "theek, bhada hamara"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-FOR-15L",
+     "qty": 8,
+     "unit": "tin",
+     "rate": null,
+     "rate_basis": "same_as_last_time",
+     "offers": []
+    },
+    {
+     "sku": "SKU-DHR-1L",
+     "qty": 5,
+     "unit": "peti",
+     "rate": 1720,
+     "rate_basis": "stated",
+     "offers": [
+      1720
+     ]
+    }
+   ],
+   "credit_days": 21,
+   "freight_by": "supplier",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Fortun dabba 15L - 8",
+     "sku": "SKU-FOR-15L",
+     "qty": 8,
+     "unit": "tin"
+    },
+    {
+     "text": "Dhara srsn 1L - 5 pt",
+     "sku": "SKU-DHR-1L",
+     "qty": 5,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "MOD/7861",
+   "layout": "alt",
+   "credit_days": 21,
+   "lines": [
+    {
+     "desc": "FORTUNE SOYA 15L TIN (SOY)",
+     "sku": "SKU-FOR-15L",
+     "hsn": "1507",
+     "qty": 8,
+     "unit": "TIN",
+     "rate": 2190,
+     "gst_rate": 5
+    },
+    {
+     "desc": "DHARA KG MUSTARD 1LTR",
+     "sku": "SKU-DHR-1L",
+     "hsn": "1514",
+     "qty": 5,
+     "unit": "PETI",
+     "rate": 1720,
+     "gst_rate": 5
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "pay",
+   "withhold": 0.0,
+   "invoice_total": 27426.0,
+   "pay": 27426.0,
+   "credit_days_shorter": false,
+   "why": "Last-time Fortune tin rate in the 30 days before 08-12 is only 2190 (18-11), which matches the bill; 8 x 2190 + 5 x 1720 + 5% GST = 27426.00, nothing to claim."
+  }
+ },
+ {
+  "id": "c04",
+  "supplier_id": "SUP-JAIN",
+  "invoice_date": "04-12-2026",
+  "chat": [
+   {
+    "time": "09:10",
+    "sender": "Sharma Kirana",
+    "text": "jain ji kurkure bees carton, lays pachees carton bhejna"
+   },
+   {
+    "time": "09:26",
+    "sender": "Jain Biscuit Agency",
+    "text": "kurkure 480, lays 455 + gst"
+   },
+   {
+    "time": "09:30",
+    "sender": "Sharma Kirana",
+    "text": "ok bhejo, 15 din"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-KUR-90",
+     "qty": 20,
+     "unit": "carton",
+     "rate": 480,
+     "rate_basis": "stated",
+     "offers": [
+      480
+     ]
+    },
+    {
+     "sku": "SKU-LAY-50",
+     "qty": 25,
+     "unit": "carton",
+     "rate": 455,
+     "rate_basis": "stated",
+     "offers": [
+      455
+     ]
+    }
+   ],
+   "credit_days": 15,
+   "freight_by": "not_mentioned",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Kurkre - 20 ctn",
+     "sku": "SKU-KUR-90",
+     "qty": 20,
+     "unit": "carton"
+    },
+    {
+     "text": "Lays 50g - 25 ctn",
+     "sku": "SKU-LAY-50",
+     "qty": 25,
+     "unit": "carton"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "JBA/1612",
+   "layout": "alt",
+   "credit_days": 15,
+   "lines": [
+    {
+     "desc": "KURKURE MM 90G",
+     "sku": "SKU-KUR-90",
+     "hsn": "2106",
+     "qty": 20,
+     "unit": "CARTON",
+     "rate": 480,
+     "gst_rate": 12
+    },
+    {
+     "desc": "LAYS CLSC SLTD 50G",
+     "sku": "SKU-LAY-50",
+     "hsn": "2005",
+     "qty": 25,
+     "unit": "CARTON",
+     "rate": 455,
+     "gst_rate": 12
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "pay",
+   "withhold": 0.0,
+   "invoice_total": 23492.0,
+   "pay": 23492.0,
+   "credit_days_shorter": false,
+   "why": "Qty and rates match chat and challan: 20 x 480 + 25 x 455 + 12% GST = 23492.00, pay in full."
+  }
+ },
+ {
+  "id": "c05",
+  "supplier_id": "SUP-KHAN",
+  "invoice_date": "05-12-2026",
+  "chat": [
+   {
+    "time": "19:20",
+    "sender": "Sharma Kirana",
+    "text": "khan bhai cheeni ki bori chaar aur toor dal 5 peti"
+   },
+   {
+    "time": "19:34",
+    "sender": "Khan Brothers Wholesale",
+    "text": "cheeni ka rate kal mandi khulne pe batayenge, toor dal 1450 peti"
+   },
+   {
+    "time": "19:36",
+    "sender": "Sharma Kirana",
+    "text": "theek hai bhej do, rate baad me bata dena"
+   },
+   {
+    "time": "19:40",
+    "sender": "Khan Brothers Wholesale",
+    "text": "haan bhai, bhada aapka"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-SGR-50K",
+     "qty": 4,
+     "unit": "bori",
+     "rate": null,
+     "rate_basis": "to_be_told_later",
+     "offers": []
+    },
+    {
+     "sku": "SKU-TDL-1K",
+     "qty": 5,
+     "unit": "peti",
+     "rate": 1450,
+     "rate_basis": "stated",
+     "offers": [
+      1450
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "buyer",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Chini bori 50kg - 4",
+     "sku": "SKU-SGR-50K",
+     "qty": 4,
+     "unit": "bori"
+    },
+    {
+     "text": "Tuar dal - 5 pt",
+     "sku": "SKU-TDL-1K",
+     "qty": 5,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "KB/1163",
+   "layout": "alt",
+   "credit_days": 30,
+   "lines": [
+    {
+     "desc": "SUGAR M30 50KG",
+     "sku": "SKU-SGR-50K",
+     "hsn": "1701",
+     "qty": 4,
+     "unit": "BORI",
+     "rate": 2080,
+     "gst_rate": 5
+    },
+    {
+     "desc": "TATA SMPN TOOR 1KG",
+     "sku": "SKU-TDL-1K",
+     "hsn": "0713",
+     "qty": 5,
+     "unit": "PETI",
+     "rate": 1450,
+     "gst_rate": 0
+    }
+   ],
+   "freight": 400,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "needs_answer",
+   "withhold": null,
+   "invoice_total": 16386.0,
+   "pay": null,
+   "credit_days_shorter": false,
+   "why": "Sugar rate was left to be told later, so the billed 2080 per bori must be confirmed by a person before paying the 16386.00 bill."
+  }
+ },
+ {
+  "id": "c06",
+  "supplier_id": "SUP-GUPTA",
+  "invoice_date": "11-12-2026",
+  "chat": [
+   {
+    "time": "12:00",
+    "sender": "Sharma Kirana",
+    "text": "gupta bhai red label chai chhe peti aur tata gold chaar peti, rate batao"
+   },
+   {
+    "time": "12:14",
+    "sender": "Gupta Traders",
+    "text": "red label 4650, tata gold 5200, gst alag"
+   },
+   {
+    "time": "12:20",
+    "sender": "Sharma Kirana",
+    "text": "red label 4620 aur gold 5180 lagao, 21 din me payment"
+   },
+   {
+    "time": "12:26",
+    "sender": "Gupta Traders",
+    "text": "done 4620 / 5180. 21 din theek"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-RLB-1K",
+     "qty": 6,
+     "unit": "peti",
+     "rate": 4620,
+     "rate_basis": "stated",
+     "offers": [
+      4650,
+      4620
+     ]
+    },
+    {
+     "sku": "SKU-TTG-1K",
+     "qty": 4,
+     "unit": "peti",
+     "rate": 5180,
+     "rate_basis": "stated",
+     "offers": [
+      5200,
+      5180
+     ]
+    }
+   ],
+   "credit_days": 21,
+   "freight_by": "not_mentioned",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Red lebal 1kg - 5 pt",
+     "sku": "SKU-RLB-1K",
+     "qty": 5,
+     "unit": "peti"
+    },
+    {
+     "text": "Tata gold chai - 4 pt",
+     "sku": "SKU-TTG-1K",
+     "qty": 4,
+     "unit": "peti"
+    }
+   ],
+   "note": "red label 1 peti agli gaadi me"
+  },
+  "invoice": {
+   "invoice_no": "GT/2026/1063",
+   "layout": "standard",
+   "credit_days": 21,
+   "lines": [
+    {
+     "desc": "RED LBL TEA 1KG",
+     "sku": "SKU-RLB-1K",
+     "hsn": "0902",
+     "qty": 6,
+     "unit": "PETI",
+     "rate": 4620,
+     "gst_rate": 5
+    },
+    {
+     "desc": "TATA TEA GOLD 1KG",
+     "sku": "SKU-TTG-1K",
+     "hsn": "0902",
+     "qty": 4,
+     "unit": "PETI",
+     "rate": 5180,
+     "gst_rate": 5
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 4851.0,
+   "invoice_total": 50862.0,
+   "pay": 46011.0,
+   "credit_days_shorter": false,
+   "why": "Red Label billed 6 peti but challan shows 5 received; claim 1 x 4620 + 5% GST = 4851.00."
+  }
+ },
+ {
+  "id": "c07",
+  "supplier_id": "SUP-AGRAWAL",
+  "invoice_date": "07-12-2026",
+  "chat": [
+   {
+    "time": "10:40",
+    "sender": "Sharma Kirana",
+    "text": "agrawal bhai clinic plus ladi sau aur lifebuoy pandrah peti"
+   },
+   {
+    "time": "10:52",
+    "sender": "Agrawal Distributors",
+    "text": "clinic 31 rs ladi, lifebuoy 1250"
+   },
+   {
+    "time": "10:55",
+    "sender": "Sharma Kirana",
+    "text": "lifebuoy 1240 karo bhai"
+   },
+   {
+    "time": "11:03",
+    "sender": "Agrawal Distributors",
+    "text": "ok 1240. 10 din ka udhaar milega is baar"
+   },
+   {
+    "time": "11:04",
+    "sender": "Sharma Kirana",
+    "text": "chalo thik"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-CLN-RD",
+     "qty": 100,
+     "unit": "ladi",
+     "rate": 31,
+     "rate_basis": "stated",
+     "offers": [
+      31
+     ]
+    },
+    {
+     "sku": "SKU-LFB-125",
+     "qty": 15,
+     "unit": "peti",
+     "rate": 1240,
+     "rate_basis": "stated",
+     "offers": [
+      1250,
+      1240
+     ]
+    }
+   ],
+   "credit_days": 10,
+   "freight_by": "not_mentioned",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Clinic+ ladi - 100",
+     "sku": "SKU-CLN-RD",
+     "qty": 100,
+     "unit": "ladi"
+    },
+    {
+     "text": "Lifboy - 15 pti",
+     "sku": "SKU-LFB-125",
+     "qty": 15,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "AD/26/3529",
+   "layout": "alt",
+   "credit_days": 10,
+   "lines": [
+    {
+     "desc": "CLINIC PLUS SCH 16S",
+     "sku": "SKU-CLN-RD",
+     "hsn": "3305",
+     "qty": 100,
+     "unit": "LADI",
+     "rate": 31.4,
+     "gst_rate": 18
+    },
+    {
+     "desc": "LIFEBUOY TOTAL 125G",
+     "sku": "SKU-LFB-125",
+     "hsn": "3401",
+     "qty": 15,
+     "unit": "PETI",
+     "rate": 1240,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "pay",
+   "withhold": 0.0,
+   "invoice_total": 25653.2,
+   "pay": 25653.2,
+   "credit_days_shorter": false,
+   "why": "Clinic Plus billed 31.40 vs agreed 31, only 0.40 over (within 0.50 tolerance); 100 x 31.40 + 15 x 1240 + 18% GST = 25653.20, pay in full."
+  }
+ },
+ {
+  "id": "c08",
+  "supplier_id": "SUP-MEHTA",
+  "invoice_date": "12-12-2026",
+  "chat": [
+   {
+    "time": "08:45",
+    "sender": "Sharma Kirana",
+    "text": "mehta ji fortune tin das, amul ghee 1 litre teen peti"
+   },
+   {
+    "time": "09:02",
+    "sender": "Mehta Oil Depot",
+    "text": "fortune tin 2200, amul ghee 6480 ki peti"
+   },
+   {
+    "time": "09:05",
+    "sender": "Sharma Kirana",
+    "text": "tin 2180 karo, ghee theek hai. 21 din ka hi rakhna"
+   },
+   {
+    "time": "09:12",
+    "sender": "Mehta Oil Depot",
+    "text": "chalo 2180. gst lagega"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-FOR-15L",
+     "qty": 10,
+     "unit": "tin",
+     "rate": 2180,
+     "rate_basis": "stated",
+     "offers": [
+      2200,
+      2180
+     ]
+    },
+    {
+     "sku": "SKU-AML-1L",
+     "qty": 3,
+     "unit": "peti",
+     "rate": 6480,
+     "rate_basis": "stated",
+     "offers": [
+      6480
+     ]
+    }
+   ],
+   "credit_days": 21,
+   "freight_by": "not_mentioned",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Fortun tin 15L - 9",
+     "sku": "SKU-FOR-15L",
+     "qty": 9,
+     "unit": "tin"
+    },
+    {
+     "text": "Amul ghi - 3 pt",
+     "sku": "SKU-AML-1L",
+     "qty": 3,
+     "unit": "peti"
+    }
+   ],
+   "note": "1 tin leak tha wapas"
+  },
+  "invoice": {
+   "invoice_no": "MOD/7874",
+   "layout": "alt",
+   "credit_days": 21,
+   "lines": [
+    {
+     "desc": "FORTUNE SOYA REF 15LTR TIN",
+     "sku": "SKU-FOR-15L",
+     "hsn": "1507",
+     "qty": 10,
+     "unit": "TIN",
+     "rate": 2180,
+     "gst_rate": 5
+    },
+    {
+     "desc": "AMUL GHEE 1L",
+     "sku": "SKU-AML-1L",
+     "hsn": "0405",
+     "qty": 3,
+     "unit": "PETI",
+     "rate": 6520,
+     "gst_rate": 12
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 2423.4,
+   "invoice_total": 44797.2,
+   "pay": 42373.8,
+   "credit_days_shorter": false,
+   "why": "Fortune billed 10 tin but 9 received: 1 x 2180 + 5% = 2289.00; Amul ghee billed 6520 vs agreed 6480: 3 x 40 + 12% = 134.40; total claim 2423.40."
+  }
+ },
+ {
+  "id": "c09",
+  "supplier_id": "SUP-JAIN",
+  "invoice_date": "10-12-2026",
+  "chat": [
+   {
+    "time": "15:05",
+    "sender": "Sharma Kirana",
+    "text": "jain ji good day kaju pandrah carton, marie gold das carton"
+   },
+   {
+    "time": "15:21",
+    "sender": "Jain Biscuit Agency",
+    "text": "good day 205, marie 260. bhada aapka"
+   },
+   {
+    "time": "15:23",
+    "sender": "Sharma Kirana",
+    "text": "theek hai"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-BRT-GD",
+     "qty": 15,
+     "unit": "carton",
+     "rate": 205,
+     "rate_basis": "stated",
+     "offers": [
+      205
+     ]
+    },
+    {
+     "sku": "SKU-BRT-MRI",
+     "qty": 10,
+     "unit": "carton",
+     "rate": 260,
+     "rate_basis": "stated",
+     "offers": [
+      260
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "buyer",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Gud day kaju - 15 ctn",
+     "sku": "SKU-BRT-GD",
+     "qty": 15,
+     "unit": "carton"
+    },
+    {
+     "text": "Mari gold - 10 ctn",
+     "sku": "SKU-BRT-MRI",
+     "qty": 10,
+     "unit": "carton"
+    },
+    {
+     "text": "Parle chhota - 10 ctn",
+     "sku": "SKU-PGS-100",
+     "qty": 10,
+     "unit": "carton"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "JBA/1627",
+   "layout": "standard",
+   "credit_days": 15,
+   "lines": [
+    {
+     "desc": "BRIT GOODDAY CSHW 200G",
+     "sku": "SKU-BRT-GD",
+     "hsn": "1905",
+     "qty": 15,
+     "unit": "CARTON",
+     "rate": 205,
+     "gst_rate": 18
+    },
+    {
+     "desc": "BRIT MARIE GOLD 250G",
+     "sku": "SKU-BRT-MRI",
+     "hsn": "1905",
+     "qty": 10,
+     "unit": "CARTON",
+     "rate": 260,
+     "gst_rate": 18
+    },
+    {
+     "desc": "PARLE G 100G",
+     "sku": "SKU-PGS-100",
+     "hsn": "1905",
+     "qty": 10,
+     "unit": "CARTON",
+     "rate": 420,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 250,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "needs_answer",
+   "withhold": null,
+   "invoice_total": 11902.5,
+   "pay": null,
+   "credit_days_shorter": false,
+   "why": "Parle-G 100g (10 x 420) was delivered and billed but never ordered in the chat, so a person must decide before paying the 11902.50 bill."
+  }
+ },
+ {
+  "id": "c10",
+  "supplier_id": "SUP-KHAN",
+  "invoice_date": "14-12-2026",
+  "chat": [
+   {
+    "time": "13:30",
+    "sender": "Sharma Kirana",
+    "text": "khan bhai aashirvaad atta 5 kilo tees katta aur 10 kilo das katta"
+   },
+   {
+    "time": "13:41",
+    "sender": "Khan Brothers Wholesale",
+    "text": "5 kilo 248, 10 kilo 485"
+   },
+   {
+    "time": "13:44",
+    "sender": "Sharma Kirana",
+    "text": "5 kilo 245 lagao"
+   },
+   {
+    "time": "13:50",
+    "sender": "Khan Brothers Wholesale",
+    "text": "ठीक है 245 कर देंगे, भाड़ा हमारा"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-AAS-5K",
+     "qty": 30,
+     "unit": "katta",
+     "rate": 245,
+     "rate_basis": "stated",
+     "offers": [
+      248,
+      245
+     ]
+    },
+    {
+     "sku": "SKU-AAS-10K",
+     "qty": 10,
+     "unit": "katta",
+     "rate": 485,
+     "rate_basis": "stated",
+     "offers": [
+      485
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "supplier",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Ashirwad 5kg - 30 katta",
+     "sku": "SKU-AAS-5K",
+     "qty": 30,
+     "unit": "katta"
+    },
+    {
+     "text": "Ashirwad 10kg - 10 katta",
+     "sku": "SKU-AAS-10K",
+     "qty": 10,
+     "unit": "katta"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "KB/1171",
+   "layout": "standard",
+   "credit_days": 21,
+   "lines": [
+    {
+     "desc": "ASHIRVAD ATTA SC 5KG",
+     "sku": "SKU-AAS-5K",
+     "hsn": "1101",
+     "qty": 30,
+     "unit": "KATTA",
+     "rate": 245,
+     "gst_rate": 0
+    },
+    {
+     "desc": "AASHIRVAAD ATTA 10KG",
+     "sku": "SKU-AAS-10K",
+     "hsn": "1101",
+     "qty": 10,
+     "unit": "KATTA",
+     "rate": 485,
+     "gst_rate": 0
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "pay",
+   "withhold": 0.0,
+   "invoice_total": 12200.0,
+   "pay": 12200.0,
+   "credit_days_shorter": true,
+   "why": "30 x 245 + 10 x 485 at 0% GST = 12200.00 matches the deal; bill gives 21 days credit vs Khan's default 30 (chat silent), so flag shorter credit but pay."
+  }
+ },
+ {
+  "id": "c11",
+  "supplier_id": "SUP-GUPTA",
+  "invoice_date": "03-12-2026",
+  "chat": [
+   {
+    "time": "18:10",
+    "sender": "Sharma Kirana",
+    "text": "gupta ji tata namak pandrah bori aur maggi 4 wala das peti"
+   },
+   {
+    "time": "18:22",
+    "sender": "Gupta Traders",
+    "text": "namak pichli baar wala rate lagayenge, maggi chhota 148"
+   },
+   {
+    "time": "18:25",
+    "sender": "Sharma Kirana",
+    "text": "theek hai, tees din udhaar rahega na"
+   },
+   {
+    "time": "18:27",
+    "sender": "Gupta Traders",
+    "text": "haan ji 30 din"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-TSL-1K",
+     "qty": 15,
+     "unit": "bori",
+     "rate": null,
+     "rate_basis": "same_as_last_time",
+     "offers": []
+    },
+    {
+     "sku": "SKU-MAG-04",
+     "qty": 10,
+     "unit": "peti",
+     "rate": 148,
+     "rate_basis": "stated",
+     "offers": [
+      148
+     ]
+    }
+   ],
+   "credit_days": 30,
+   "freight_by": "not_mentioned",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Tata nmk - 15 bori",
+     "sku": "SKU-TSL-1K",
+     "qty": 15,
+     "unit": "bori"
+    },
+    {
+     "text": "Magi 4 wala - 10 pt",
+     "sku": "SKU-MAG-04",
+     "qty": 10,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "GT/2026/1029",
+   "layout": "alt",
+   "credit_days": 30,
+   "lines": [
+    {
+     "desc": "TATA SALT 1KG",
+     "sku": "SKU-TSL-1K",
+     "hsn": "2501",
+     "qty": 15,
+     "unit": "BORI",
+     "rate": 265,
+     "gst_rate": 0
+    },
+    {
+     "desc": "MAGGI NDL 4X70G",
+     "sku": "SKU-MAG-04",
+     "hsn": "1902",
+     "qty": 10,
+     "unit": "PETI",
+     "rate": 148,
+     "gst_rate": 12
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "needs_answer",
+   "withhold": null,
+   "invoice_total": 5632.6,
+   "pay": null,
+   "credit_days_shorter": false,
+   "why": "'Pichli baar wala' Tata salt rate has two different rates in the 30 days before 03-12 (265 on 10-11, 255 scheme on 12-11), so a person must confirm the billed 265 before paying the 5632.60 bill."
+  }
+ },
+ {
+  "id": "c12",
+  "supplier_id": "SUP-AGRAWAL",
+  "invoice_date": "06-12-2026",
+  "chat": [
+   {
+    "time": "10:00",
+    "sender": "Sharma Kirana",
+    "text": "agrawal ji surf 1 kilo barah peti aur vim bar das peti"
+   },
+   {
+    "time": "10:09",
+    "sender": "Agrawal Distributors",
+    "text": "surf 1195, vim 1340 + gst"
+   },
+   {
+    "time": "10:13",
+    "sender": "Sharma Kirana",
+    "text": "surf 1180 lagao bhai"
+   },
+   {
+    "time": "10:20",
+    "sender": "Agrawal Distributors",
+    "text": "theek hai 1180. vim 1340 hi. bhada hamara"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-SRF-1K",
+     "qty": 12,
+     "unit": "peti",
+     "rate": 1180,
+     "rate_basis": "stated",
+     "offers": [
+      1195,
+      1180
+     ]
+    },
+    {
+     "sku": "SKU-VIM-BAR",
+     "qty": 10,
+     "unit": "peti",
+     "rate": 1340,
+     "rate_basis": "stated",
+     "offers": [
+      1340
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "supplier",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Surf exel 1kg - 12 pti",
+     "sku": "SKU-SRF-1K",
+     "qty": 12,
+     "unit": "peti"
+    },
+    {
+     "text": "Vim bar - 8 peti",
+     "sku": "SKU-VIM-BAR",
+     "qty": 8,
+     "unit": "peti"
+    }
+   ],
+   "note": "vim 2 peti short godown me nahi tha"
+  },
+  "invoice": {
+   "invoice_no": "AD/26/3523",
+   "layout": "standard",
+   "credit_days": 15,
+   "lines": [
+    {
+     "desc": "SURF EXCEL EW 1KG",
+     "sku": "SKU-SRF-1K",
+     "hsn": "3402",
+     "qty": 12,
+     "unit": "PETI",
+     "rate": 1180,
+     "gst_rate": 18
+    },
+    {
+     "desc": "VIM BAR 155G",
+     "sku": "SKU-VIM-BAR",
+     "hsn": "3401",
+     "qty": 10,
+     "unit": "PETI",
+     "rate": 1340,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 3162.4,
+   "invoice_total": 32520.8,
+   "pay": 29358.4,
+   "credit_days_shorter": false,
+   "why": "Vim bar billed 10 peti but challan shows 8 received; claim 2 x 1340 + 18% GST = 3162.40."
+  }
+ },
+ {
+  "id": "c13",
+  "supplier_id": "SUP-MEHTA",
+  "invoice_date": "15-12-2026",
+  "chat": [
+   {
+    "time": "11:20",
+    "sender": "Sharma Kirana",
+    "text": "mehta bhai saffola gold 1 ltr chaar peti, fortune pouch 1 litre das peti"
+   },
+   {
+    "time": "11:33",
+    "sender": "Mehta Oil Depot",
+    "text": "saffola 2350, fortune pouch 1580 peti. भाड़ा हमारा रहेगा"
+   },
+   {
+    "time": "11:36",
+    "sender": "Sharma Kirana",
+    "text": "fortune 1560 karo"
+   },
+   {
+    "time": "11:41",
+    "sender": "Mehta Oil Depot",
+    "text": "1570 se kam nahi hoga"
+   },
+   {
+    "time": "11:43",
+    "sender": "Sharma Kirana",
+    "text": "ok 1570"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-SAF-1L",
+     "qty": 4,
+     "unit": "peti",
+     "rate": 2350,
+     "rate_basis": "stated",
+     "offers": [
+      2350
+     ]
+    },
+    {
+     "sku": "SKU-FOR-1L",
+     "qty": 10,
+     "unit": "peti",
+     "rate": 1570,
+     "rate_basis": "stated",
+     "offers": [
+      1580,
+      1560,
+      1570
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "supplier",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Safola gold - 4 pt",
+     "sku": "SKU-SAF-1L",
+     "qty": 4,
+     "unit": "peti"
+    },
+    {
+     "text": "Fortun pouch 1L - 10 pt",
+     "sku": "SKU-FOR-1L",
+     "qty": 10,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "MOD/7889",
+   "layout": "standard",
+   "credit_days": 21,
+   "lines": [
+    {
+     "desc": "SAFFOLA GLD 1L PCH",
+     "sku": "SKU-SAF-1L",
+     "hsn": "1507",
+     "qty": 4,
+     "unit": "PETI",
+     "rate": 2350,
+     "gst_rate": 5
+    },
+    {
+     "desc": "FORTUNE SOYA REF 1LTR PCH",
+     "sku": "SKU-FOR-1L",
+     "hsn": "1507",
+     "qty": 10,
+     "unit": "PETI",
+     "rate": 1570,
+     "gst_rate": 5
+    }
+   ],
+   "freight": 450,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 450.0,
+   "invoice_total": 26805.0,
+   "pay": 26355.0,
+   "credit_days_shorter": false,
+   "why": "Mehta said bhada hamara (supplier pays transport) but billed freight 450; claim the full 450.00."
+  }
+ },
+ {
+  "id": "c14",
+  "supplier_id": "SUP-JAIN",
+  "invoice_date": "16-12-2026",
+  "chat": [
+   {
+    "time": "17:05",
+    "sender": "Sharma Kirana",
+    "text": "jain sahab parle g bada tees carton aur monaco das carton"
+   },
+   {
+    "time": "17:18",
+    "sender": "Jain Biscuit Agency",
+    "text": "parle bada 440, monaco 380"
+   },
+   {
+    "time": "17:21",
+    "sender": "Sharma Kirana",
+    "text": "parle 434 karo"
+   },
+   {
+    "time": "17:30",
+    "sender": "Jain Biscuit Agency",
+    "text": "ठीक है 436 लगा देंगे, 15 दिन"
+   },
+   {
+    "time": "17:31",
+    "sender": "Sharma Kirana",
+    "text": "ok"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-PGB-800",
+     "qty": 30,
+     "unit": "carton",
+     "rate": 436,
+     "rate_basis": "stated",
+     "offers": [
+      440,
+      434,
+      436
+     ]
+    },
+    {
+     "sku": "SKU-MON-75",
+     "qty": 10,
+     "unit": "carton",
+     "rate": 380,
+     "rate_basis": "stated",
+     "offers": [
+      380
+     ]
+    }
+   ],
+   "credit_days": 15,
+   "freight_by": "not_mentioned",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Parle G bda - 30 ctn",
+     "sku": "SKU-PGB-800",
+     "qty": 30,
+     "unit": "carton"
+    },
+    {
+     "text": "Monacco - 10 ctn",
+     "sku": "SKU-MON-75",
+     "qty": 10,
+     "unit": "carton"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "JBA/1638",
+   "layout": "standard",
+   "credit_days": 15,
+   "lines": [
+    {
+     "desc": "PARLE-G 800GM",
+     "sku": "SKU-PGB-800",
+     "hsn": "1905",
+     "qty": 30,
+     "unit": "CARTON",
+     "rate": 440,
+     "gst_rate": 18
+    },
+    {
+     "desc": "PARLE MONACO 75G",
+     "sku": "SKU-MON-75",
+     "hsn": "1905",
+     "qty": 10,
+     "unit": "CARTON",
+     "rate": 380,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 0,
+   "extra_charges": []
+  },
+  "expected": {
+   "status": "hold_and_claim",
+   "withhold": 141.6,
+   "invoice_total": 20060.0,
+   "pay": 19918.4,
+   "credit_days_shorter": false,
+   "why": "Parle-G 800g agreed at 436 but billed at 440; claim 30 x 4 + 18% GST = 141.60."
+  }
+ },
+ {
+  "id": "c15",
+  "supplier_id": "SUP-KHAN",
+  "invoice_date": "18-12-2026",
+  "chat": [
+   {
+    "time": "20:02",
+    "sender": "Sharma Kirana",
+    "text": "khan bhai bournvita 500g do peti, horlicks do peti, nescafe ek peti"
+   },
+   {
+    "time": "20:15",
+    "sender": "Khan Brothers Wholesale",
+    "text": "bournvita 2280, horlicks 2450, nescafe 1890. gst extra"
+   },
+   {
+    "time": "20:17",
+    "sender": "Sharma Kirana",
+    "text": "ok bhej do, 30 din"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-BRV-500",
+     "qty": 2,
+     "unit": "peti",
+     "rate": 2280,
+     "rate_basis": "stated",
+     "offers": [
+      2280
+     ]
+    },
+    {
+     "sku": "SKU-HOR-500",
+     "qty": 2,
+     "unit": "peti",
+     "rate": 2450,
+     "rate_basis": "stated",
+     "offers": [
+      2450
+     ]
+    },
+    {
+     "sku": "SKU-NES-50",
+     "qty": 1,
+     "unit": "peti",
+     "rate": 1890,
+     "rate_basis": "stated",
+     "offers": [
+      1890
+     ]
+    }
+   ],
+   "credit_days": 30,
+   "freight_by": "not_mentioned",
+   "gst": "extra"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Bornvita - 2 pt",
+     "sku": "SKU-BRV-500",
+     "qty": 2,
+     "unit": "peti"
+    },
+    {
+     "text": "Horlix - 2 pt",
+     "sku": "SKU-HOR-500",
+     "qty": 2,
+     "unit": "peti"
+    },
+    {
+     "text": "Nescfe 50g - 1 pt",
+     "sku": "SKU-NES-50",
+     "qty": 1,
+     "unit": "peti"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "KB/1184",
+   "layout": "standard",
+   "credit_days": 30,
+   "lines": [
+    {
+     "desc": "BVITA 500G JAR",
+     "sku": "SKU-BRV-500",
+     "hsn": "1806",
+     "qty": 2,
+     "unit": "PETI",
+     "rate": 2280,
+     "gst_rate": 18
+    },
+    {
+     "desc": "HORLICKS CLSC 500G",
+     "sku": "SKU-HOR-500",
+     "hsn": "1901",
+     "qty": 2,
+     "unit": "PETI",
+     "rate": 2450,
+     "gst_rate": 18
+    },
+    {
+     "desc": "NESCAFE CLSC 50G",
+     "sku": "SKU-NES-50",
+     "hsn": "2101",
+     "qty": 1,
+     "unit": "PETI",
+     "rate": 1890,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 350,
+   "extra_charges": [
+    {
+     "desc": "HAMMALI CHGS",
+     "amount": 120
+    }
+   ]
+  },
+  "expected": {
+   "status": "needs_answer",
+   "withhold": null,
+   "invoice_total": 13863.0,
+   "pay": null,
+   "credit_days_shorter": false,
+   "why": "Bill adds freight 350 though the chat never said who pays transport, and a hammali charge of 120 that was never agreed; a person must confirm both before paying the 13863.00 bill."
+  }
+ },
+ {
+  "id": "c16",
+  "supplier_id": "SUP-GUPTA",
+  "invoice_date": "19-12-2026",
+  "chat": [
+   {
+    "time": "09:15",
+    "sender": "Sharma Kirana",
+    "text": "Gupta bhai Parle G bada bees carton, good day das carton"
+   },
+   {
+    "time": "09:28",
+    "sender": "Gupta Traders",
+    "text": "parle bada 440, good day 205. gaadi ka bhada aapka 300 lagega"
+   },
+   {
+    "time": "09:31",
+    "sender": "Sharma Kirana",
+    "text": "parle 436 karo to bhada de denge"
+   },
+   {
+    "time": "09:40",
+    "sender": "Gupta Traders",
+    "text": "ठीक है 436 में दे देंगे, लोडिंग के 100 अलग"
+   },
+   {
+    "time": "09:42",
+    "sender": "Sharma Kirana",
+    "text": "ok loading 100 chalega"
+   }
+  ],
+  "truth_agreement": {
+   "lines": [
+    {
+     "sku": "SKU-PGB-800",
+     "qty": 20,
+     "unit": "carton",
+     "rate": 436,
+     "rate_basis": "stated",
+     "offers": [
+      440,
+      436
+     ]
+    },
+    {
+     "sku": "SKU-BRT-GD",
+     "qty": 10,
+     "unit": "carton",
+     "rate": 205,
+     "rate_basis": "stated",
+     "offers": [
+      205
+     ]
+    }
+   ],
+   "credit_days": null,
+   "freight_by": "buyer",
+   "gst": "not_mentioned"
+  },
+  "challan": {
+   "lines": [
+    {
+     "text": "Parle G bada - 20 ctn",
+     "sku": "SKU-PGB-800",
+     "qty": 20,
+     "unit": "carton"
+    },
+    {
+     "text": "Gooday kaju - 10 ctn",
+     "sku": "SKU-BRT-GD",
+     "qty": 10,
+     "unit": "carton"
+    }
+   ],
+   "note": ""
+  },
+  "invoice": {
+   "invoice_no": "GT/2026/1081",
+   "layout": "alt",
+   "credit_days": 30,
+   "lines": [
+    {
+     "desc": "PARLE G 800G",
+     "sku": "SKU-PGB-800",
+     "hsn": "1905",
+     "qty": 20,
+     "unit": "CARTON",
+     "rate": 436,
+     "gst_rate": 18
+    },
+    {
+     "desc": "BRIT GOODDAY CSHW 200G",
+     "sku": "SKU-BRT-GD",
+     "hsn": "1905",
+     "qty": 10,
+     "unit": "CARTON",
+     "rate": 205,
+     "gst_rate": 18
+    }
+   ],
+   "freight": 300,
+   "extra_charges": [
+    {
+     "desc": "LOADING CHGS",
+     "amount": 100
+    }
+   ]
+  },
+  "expected": {
+   "status": "pay",
+   "withhold": 0.0,
+   "invoice_total": 13108.6,
+   "pay": 13108.6,
+   "credit_days_shorter": false,
+   "why": "Rates and qty match; buyer agreed bhada 300 and loading 100: 20 x 436 + 10 x 205 + 18% GST + 300 + 100 = 13108.60, pay in full."
+  }
+ }
+]

@@ -42,3 +42,29 @@ c41ddfed0fc6e4ca0b3617365086c90327893e23261fc45343bfdb472dabe0f6 *eval/setB/case
 # Metering only 2026-12-01T13:20:14+05:30: catalogue embedding tagged as one-time setup cost (match.py behaviour unchanged).
 342152b37748acdec37bd46311fe9acd01a25c10af543d3537e03318042164d9 *billkul/match.py
 2283d90089a58e97e491ab799fe1d7e8fa4579fd0727a804ad1453f526b8f7e2 *eval/run_eval.py
+
+# Before eval set C existed (2026-12-01T18:53:48+05:30). Changes since set B, all in the Hindi message step or outside decisions:
+# reply.py: Qwen3.8 now main translator (Hy-MT fallback + back-translator), script check, glossary spelling repair, simpler English draft, GST-sense check, 'invoice'/'agreement' role words.
+# pipeline.py: atomic JSON writes. whatsapp.py/server.py/web: WhatsApp intake (not used by the eval). extract.py and decide.py unchanged since set B; match.py changed only by tagging the catalogue index as a one-time setup cost (cost metering, after set B; no matching logic).
+f246b2cafe1f0abab5bde83aec93b6a41aa9e811cf184efc8e3afb1b7df75b72 *billkul/__init__.py
+4fb9bcc691430c52457433b15386bff1194f54849cd36f786bc5c8c1f267dad1 *billkul/decide.py
+88d8d97228e499c19038ce5f6a3492dcfd019cd08425f57f861153abe35fa566 *billkul/extract.py
+342152b37748acdec37bd46311fe9acd01a25c10af543d3537e03318042164d9 *billkul/match.py
+dabcc8c1d447c67226125833a672bbc7cbe7141f460c8fbc2bc12e1699728be1 *billkul/pipeline.py
+dd29cd1656defcd5e24a05283736c3f00b3f739cff962991703989c112a4437e *billkul/readers.py
+3b639d60c21c5a44478f807c73e7cd8bb0d63553a8c554e441471023dc8edbe0 *billkul/reply.py
+9b9ffb2f5fe9b73517e200bf88e74931d28748c0fa44bf27f2bd805e35985c45 *billkul/server.py
+e963314987bc8fdb21bfe44bfc27950d036b8a5753fea41c60db64488886aa45 *billkul/sie.py
+26719a37e7cc0fa08f8801beba26c65a151643dcc6fae363c4bbb30f3d10190f *billkul/tally.py
+325be350f9b870f60ce83fdd70ddf6221b402851d952c71adc1b9193e9aecf52 *billkul/whatsapp.py
+cdabe014853b8398c4c5d5778c3290cee5f405a08caeb33752385514b1ec8f91 *data/seed/catalog.csv
+57e4107da6df697aeff69c325f5b7bc84a658cd657fe7f36348e56ce77cf4165 *data/seed/purchase_history.csv
+ac02edda78c830ef1d97b2670c14217fc9981a71dc1abdbc504e1fe81c8e5664 *data/seed/suppliers.csv
+50e3db136c748ab03ab5e626625dbad51070f90e051a8e9c2d34f9384da212fc *data/seed/rules.yaml
+0ac5573fdcf164b1db22a0924648269c6eb35d1c17387970007bd3551b5c0da3 *eval/baselines.py
+2283d90089a58e97e491ab799fe1d7e8fa4579fd0727a804ad1453f526b8f7e2 *eval/run_eval.py
+6c167fbe25f63edb2e3dd541ee37bbb212430bbd1425ee5ead866f1f0b0846f8 *eval/render_eval.py
+# 2026-12-01T19:04:06+05:30: readers.py changed AFTER the set C freeze but BEFORE set C was rendered or run: WhatsApp OGG voice notes get the end-of-stream flag set (SIE rejected the real file). Set C has text chats only, so this path is not exercised by it.
+fb943122d3d2cac46684e4286068611e04758e1fc7cc2b9a3735a181cff990b2 *billkul/readers.py
+# Set C truth received 2026-12-01T19:04:06+05:30 (16 deals, written by a helper that read only catalog/suppliers/history):
+e30ebf4d0dbd8cfdba6b75e4cad3739972bec7758da578fd89ee108655b3d2cb *eval/setC/cases_truth.json

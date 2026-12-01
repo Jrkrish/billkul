@@ -8,3 +8,4 @@ cases/*/out/*
 !cases/*/out/result.json
 
 PROGRESS.md
+whatsapp.env

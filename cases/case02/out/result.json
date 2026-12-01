@@ -260,26 +260,28 @@
     "to": "Gupta Traders",
     "language": "hi",
     "text_en": "Namaste Gupta ji, we received the goods and your bill GT/2026/1047. Everything matches what we agreed. As agreed, we have 15 days credit, so payment of Rs 12,685 will be made by 2026-12-14. Thank you. - Sharma Kirana Stores",
-    "text_hi": "नमस्ते गुप्ता जी, हमने सामान मिला है और आपका बिल GT/2026/1047 है। सब कुछ हमारी बात तय हुई थी के अनुसार है। जैसा तय हुआ है, हमारे पास 15 दिनों का क्रेडिट नोट है, इसलिए 12,685 रुपये की राशि 2026-12-14 तक चुकाई जाएगी। धन्यवाद। - शर्मा किराना स्टोर्स",
-    "translation_model": "tencent/Hy-MT2-1.8B",
+    "text_hi": "नमस्ते गुप्ता जी, हमें सामान और आपका बिल GT/2026/1047 मिला। सब कुछ उसी के मुताबिक है जिसकी हमारी बात तय हुई थी। जैसा कि तय हुआ था, हमारे पास 15 दिन का क्रेडिट है, इसलिए Rs 12,685 का भुगतान 2026-12-14 तक किया जाएगा। धन्यवाद। - शर्मा किराना स्टोर्स",
+    "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
-        "model": "tencent/Hy-MT2-1.8B",
+        "model": "Qwen/Qwen3.8-27B-FP8",
         "numbers_ok": true,
-        "missing": []
+        "missing": [],
+        "script_ok": true,
+        "bad_chars": [],
+        "spelling_repairs": []
       }
     ],
     "guard_en": "Safe",
     "guard_hi": "Safe",
     "numbers_ok": true,
     "missing_numbers": [],
-    "back_translation": "Namaste Gupta ji, we have received the goods and your invoice number is GT/2026/1047. Everything is as per our agreed terms. As discussed, we have a 15-day credit note, so the amount of 12,685 rupees will be paid by 2026-12-14. Thank you. - Sharma Kirana Stores",
+    "script_ok": true,
+    "back_translation": "Hello Mr. Gupta, we have received the goods and your bill GT/2026/1047. Everything is as agreed upon. As planned, we have 15 days of credit, so the payment of Rs 12,685 will be made by 2026-12-14. Thank you. - Sharma Kiranas Stores",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 0.1,
-  "answers": {},
-  "reply_token": 1796112658.420583
+  "seconds": 0.2
 }

@@ -92,6 +92,11 @@ details summary{color:var(--blue);margin-top:8px} details .quote{margin-top:6px}
 .field label{font-size:13px;color:var(--ink-2)}
 .field input{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);border-radius:3px}
 .hint{font-size:13px;color:var(--amber);margin:8px 0 0} .done{margin-top:10px}
+.walog{list-style:none;margin:0;padding:0}
+.walog li{display:grid;grid-template-columns:118px 1fr auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.walog .when{color:var(--ink-2);font-size:13px;font-variant-numeric:tabular-nums} .walog .ws{font-size:13px;white-space:nowrap;text-align:right}
+.arriving{padding:10px 18px;border-bottom:1px solid var(--rule)} .arriving .sup{font-weight:600}
+.arriving .sub{display:block;color:var(--ink-2);font-size:13px}
 footer{padding:14px 26px 30px;color:var(--ink-2);font-size:13px;max-width:1180px}
 dialog{border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);padding:20px;max-width:420px}
 dialog::backdrop{background:rgba(0,0,0,.35)}
@@ -127,8 +132,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </div>
 <footer>
   How the papers are read: speech by whisper-large-v3-turbo, photos by LightOnOCR-3-4B, PDFs by docling, Hinglish terms by Qwen3.8-27B with a strict schema,
-  item matching by bge-m3 and Qwen3-Reranker-4B, the message by Hy-MT2-1.8B and Qwen3Guard-Gen-4B, all on Superlinked SIE. Every rupee is computed in plain Python.
-  Nothing is paid or sent from this screen.
+  item matching by bge-m3 and Qwen3-Reranker-4B, the Hindi message by Qwen3.8-27B (checked back by Hy-MT2-1.8B) and Qwen3Guard-Gen-4B, all on Superlinked SIE. Every rupee is computed in plain Python.
+  Nothing is paid from this screen. A message about money goes to the supplier on WhatsApp only after you approve, and only if every check passed.
 </footer>
 <dialog id="rejectDlg" aria-labelledby="rejectTitle">
   <h2 id="rejectTitle" style="margin-top:0;font-size:17px">Reject this bill?</h2>
@@ -163,17 +168,31 @@ function statusOf(c, approval){
   return ["Needs your answer","s-ask"];
 }
 
-async function loadList(){
+const FILEKIND = f => f.startsWith("agreement.txt") ? "a text about the deal" : f.startsWith("agreement.") ? "a voice note (the deal)" : f.startsWith("challan.") ? "the challan photo" : f.startsWith("invoice.") ? "the bill PDF" : f.startsWith("reply_") ? "a voice reply" : f;
+const SLOT = {agreement:"deal", challan:"challan", invoice:"bill"};
+let listSig = "";
+function inboxHtml(items){
+  if(!items.length) return "";
+  return `<li><h2>Arriving on WhatsApp</h2></li>` + items.map(i => {
+    const have = Object.entries(i.have).map(([k,v]) => `${v ? "✓" : "·"} ${SLOT[k]}`).join("   ");
+    const st = i.state==="checking" ? "All papers in. Checking the bill…" : i.state==="error" ? `Could not check: ${i.error||"error"}` : "Waiting for the other papers";
+    return `<li class="arriving"><span class="sup">${esc(i.supplier)}</span><span class="sub">${esc(have)}</span><span class="sub ${i.state==="error"?"red":""}">${esc(st)}</span></li>`;
+  }).join("") + `<li><h2>Bills to check</h2></li>`;
+}
+async function loadList(quiet){
   const list = $("#list");
   try{
-    const cases = await api("/api/cases");
+    const [cases, inbox] = await Promise.all([api("/api/cases"), api("/api/inbox").catch(() => [])]);
+    const sig = JSON.stringify([cases, inbox, current]);
+    if(quiet && sig===listSig) return cases;
+    listSig = sig;
     list.setAttribute("aria-busy","false");
-    if(!cases.length){ list.innerHTML = `<li class="state">No checked bills yet. Run <code>uv run python -m billkul.pipeline cases/case01</code> and reload.</li>`; $("#counts").textContent = ""; return; }
+    if(!cases.length && !inbox.length){ list.innerHTML = `<li class="state">No checked bills yet. Run <code>uv run python -m billkul.pipeline cases/case01</code> and reload.</li>`; $("#counts").textContent = ""; return; }
     const open = cases.filter(c=>!c.approval).length;
     $("#counts").textContent = `${open} of ${cases.length} waiting for you`;
-    list.innerHTML = cases.map(c => {
+    list.innerHTML = inboxHtml(inbox) + cases.map(c => {
       const [label, cls] = statusOf(c, c.approval);
-      const kinds = c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
+      const kinds = (c.whatsapp ? "LIVE on WhatsApp · " : "Sample papers · ") + c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
       return `<li><button type="button" class="row" data-c="${c.case}" aria-current="${current===c.case}">
         <span class="sup">${esc(c.supplier)}</span><span class="amt">${rs(c.total)}</span>
         <span class="sub">${esc(c.invoice)}</span><span class="st ${cls}"><span class="mk" aria-hidden="true"></span>${label}</span>
@@ -207,7 +226,11 @@ function questionsHtml(r){
   const d = r.decision;
   if(!d.questions.length || r.approval) return "";
   return `<section aria-labelledby="qh"><h2 id="qh">Before anything is paid</h2>` + d.questions.map((q,i)=>{
-    const who = q.audience==="supplier" ? `Ask ${esc(d.supplier.name)} (the message below asks them), then record the answer` : "Your decision";
+    const asked = ((r.whatsapp||{}).asked||{})[q.id];
+    const last = asked && (asked.replies||[]).slice(-1)[0];
+    let who = q.audience==="supplier" ? `Ask ${esc(d.supplier.name)} (the message below asks them), then record the answer` : "Your decision";
+    if(asked && asked.status==="sent") who = `Asked ${esc(d.supplier.name)} on WhatsApp, ${esc(when(asked.at))}. Waiting for their reply, or record the answer yourself.`
+      + (last && last.value==null ? ` Their last reply was not clear (“${esc(last.text)}”), so Billkul asked again.` : "");
     const opts = q.options.length
       ? q.options.map(o=>`<button type="button" class="btn" data-q="${esc(q.id)}" data-v="${esc(o)}">${q.kind==="pick_rate" ? rs(o) : esc(o[0].toUpperCase()+o.slice(1))}</button>`).join("")
       : `<label class="hi" for="n${i}" style="font-family:var(--font)">Value</label><input id="n${i}" type="number" step="any" inputmode="decimal"><button type="button" class="btn" data-q="${esc(q.id)}" data-num="n${i}">Save</button>`;
@@ -278,7 +301,7 @@ function messageHtml(r){
   return `<section aria-labelledby="mh"><h2 id="mh">Message to ${esc(sup)}, in Hindi</h2>
     ${blocked?`<p class="hint">Held back for you to read: a check below did not pass, so it will not be sent as is.</p>`:""}
     <div class="msg" lang="hi">${esc(m.text_hi || "(The translation changed a number, so only the English draft is shown below.)")}</div>
-    <ul class="msgchecks">${ok(m.guard_en==="Safe","English draft passed the guard","English draft failed the guard")}${ok(m.guard_hi==="Safe","Hindi text passed the guard","Hindi text failed the guard")}${ok(m.numbers_ok,"every number kept","a number changed")}${ok(m.meaning_ok,"translated back, every amount kept its meaning","translated back, an amount changed meaning")}</ul>
+    <ul class="msgchecks">${ok(m.guard_en==="Safe","English draft passed the guard","English draft failed the guard")}${ok(m.guard_hi==="Safe","Hindi text passed the guard","Hindi text failed the guard")}${ok(m.numbers_ok,"every number kept","a number changed")}${ok(m.script_ok!==false,"only Hindi and English letters","letters from another script slipped in")}${ok(m.meaning_ok,"translated back, every amount kept its meaning","translated back, an amount changed meaning")}</ul>
     <details><summary>English draft and the back-translation</summary><p class="quote">${esc(m.text_en)}</p><p class="quote">${esc(m.back_translation)}</p></details></section>`;
 }
 
@@ -286,7 +309,8 @@ function approvalHtml(r){
   const d = r.decision, ap = r.approval, pv = d.payment_voucher;
   if(ap){
     const files = (ap.files||[]).map(f=>`<a href="/download/${r.case}/${f}" download>${esc(f)}</a>`).join(", ");
-    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.</p>
+    const wa = ap.whatsapp ? (ap.whatsapp.status==="sent" ? ` The Hindi message was sent to ${esc(d.supplier.name)} on WhatsApp.` : ` WhatsApp message not sent: ${esc(ap.whatsapp.note || ap.whatsapp.error || ap.whatsapp.status)}.`) : "";
+    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.${wa}</p>
       <button type="button" class="btn quiet" id="reset">Undo answers and decision</button></section>`;
   }
   const translating = (r.reply||{}).status==="translating";
@@ -298,9 +322,35 @@ function approvalHtml(r){
       <button type="button" class="btn" id="reject">Reject this bill</button></div>
     ${d.questions.length?`<p class="hint">Answer the question${d.questions.length>1?"s":""} above first.</p>`:""}
     ${translating?`<p class="hint">Waiting for the checked message before approval.</p>`:""}
-    <p class="quote" style="margin-top:8px">Approving writes the payment voucher${d.debit_note?", the debit note and a Tally import file":""}. Nothing is paid or sent from here.</p>
+    <p class="quote" style="margin-top:8px">Approving writes the payment voucher${d.debit_note?", the debit note and a Tally import file":""}.${r.whatsapp ? ((r.reply||{}).status==="waiting_for_approval" ? ` It also sends the Hindi message above to ${esc(d.supplier.name)} on WhatsApp.` : ` The message did not pass every check, so nothing will be sent on WhatsApp.`) : " Nothing is paid or sent from here."}</p>
     ${Object.keys(d.answers_used||{}).length?`<p class="quote">Your answers so far: ${Object.entries(d.answers_used).map(([k,v])=>`${esc(k.split(":").slice(1).join(":")||k)} = ${esc(v)}`).join("; ")}. <button type="button" class="btn quiet" id="reset">Undo</button></p>`:""}
   </section>`;
+}
+
+const when = iso => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); };
+const OUTKIND = {ack:"receipt", question:"question", final:"message about the bill", notify:"alert"};
+function sentWord(m){
+  if(m.status==="blocked_by_guard") return `<span class="red">held: failed the guard</span>`;
+  if(m.status==="send_failed" || m.status==="not_sent") return `<span class="red">not sent</span>`;
+  return esc(m.delivery || "sent");
+}
+function waHtml(r){
+  const w = r.whatsapp; if(!w) return "";
+  const sup = r.decision.supplier.name;
+  const answered = Object.values(w.asked||{}).filter(a=>a.answer!=null).map(a => {
+    const rep = (a.replies||[]).find(x=>x.value===a.answer) || {};
+    return `<p class="done">${esc(sup)} answered on WhatsApp: “<span class="${hasHi(rep.text)?"hi":""}">${esc((rep.text||"").split("\n")[0])}</span>”. Read as <b>${esc(a.kind==="pick_rate"||a.kind==="number" ? rs(a.answer) : a.answer)}</b> (${rep.method==="code" ? "the number matched one of the options" : "Qwen3.8-27B, with the words quoted"}). The bill was decided again with this answer.</p>`;
+  }).join("");
+  const rows = (w.messages||[]).map(m => {
+    const who = m.dir==="in" ? `<b>${m.from==="owner" ? "You" : esc(sup)}</b> sent` : `<b>Billkul</b> sent ${m.to==="owner" ? "you" : esc(sup)}`;
+    let what = m.dir==="in" ? (m.file && m.file!=="agreement.txt" ? FILEKIND(m.file) : (m.type==="text" ? "a text" : esc(m.type||""))) : `a ${OUTKIND[m.kind]||"message"}`;
+    const txt = m.text ? (m.file==="agreement.txt" ? m.text.split(": ").slice(1).join(": ") : m.text) : "";
+    if(txt) what += `: “<span class="${hasHi(txt)?"hi":""}">${esc(txt)}</span>”`;
+    if(m.note) what += ` <span class="quote">(${esc(m.note)})</span>`;
+    return `<li><span class="when">${esc(when(m.at))}</span><span>${who} ${what}</span><span class="ws">${m.dir==="out" ? sentWord(m) : ""}</span></li>`;
+  }).join("");
+  return `<section aria-labelledby="wh"><h2 id="wh">On WhatsApp</h2>${answered}<ol class="walog">${rows || `<li><span></span><span class="quote">No messages yet.</span><span></span></li>`}</ol>
+    <p class="quote">Every message Billkul sends passes Qwen3Guard first. Receipts and questions go out at once; a message about money waits for your approval.</p></section>`;
 }
 
 function render(r){
@@ -308,8 +358,8 @@ function render(r){
   const kinds = Object.values(r.reads).map(x=>KIND[x.kind]||x.kind).join(", ");
   $("#sheet").innerHTML = `<article class="sheet" aria-labelledby="sup">
     <h1 id="sup">${esc(d.supplier.name)}</h1>
-    <p class="meta">Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
-    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${papersHtml(r)}${messageHtml(r)}${approvalHtml(r)}</article>`;
+    <p class="meta">${r.whatsapp ? `<b class="bluet">Came in live on WhatsApp.</b> ` : `Sample papers from the cases folder (not from WhatsApp). `}Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
+    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
   wire(r);
 }
 
@@ -341,7 +391,15 @@ function wire(r){
     catch(e){ sheetError(e.message, () => openCase(r.case)); }
   });
   clearTimeout(window._poll);
-  if((r.reply||{}).status==="translating") window._poll = setTimeout(async () => { if(current===r.case){ try{ render(await api(`/api/case/${r.case}`)); }catch(e){} } }, 3000);
+  const sig = JSON.stringify([r.decision, r.reply, r.approval, r.whatsapp]);
+  if((r.reply||{}).status==="translating" || (r.whatsapp && !r.approval)) window._poll = setTimeout(async () => {
+    if(current!==r.case) return;
+    try{
+      const n = await api(`/api/case/${r.case}`);
+      const typing = document.activeElement && document.activeElement.tagName==="INPUT" && document.activeElement.value;
+      if(JSON.stringify([n.decision, n.reply, n.approval, n.whatsapp])!==sig && !typing) render(n); else wire(n);
+    }catch(e){}
+  }, 3000);
 }
 
 async function openCase(c, focus){
@@ -353,6 +411,7 @@ async function openCase(c, focus){
 }
 
 loadList().then(cases => { if(cases && cases.length) openCase(cases[0].case, false); });
+setInterval(() => loadList(true), 4000);  /* bills arriving on WhatsApp show up without a reload */
 </script>
 </body>
 </html>

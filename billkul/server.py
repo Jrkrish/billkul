@@ -14,14 +14,15 @@ import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .pipeline import redecide
+from . import whatsapp
+from .pipeline import redecide, write_json
 from .tally import debit_note_xml
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "cases"
 WEB = ROOT / "web"
 LEDGER = ROOT / "runs" / "ledger.jsonl"
-MEDIA_OK = re.compile(r"^(agreement\.(wav|ogg|opus|txt)|challan\.(jpg|jpeg|png)|invoice\.pdf)$")
+MEDIA_OK = re.compile(r"^(agreement\.(wav|ogg|opus|mp3|m4a|txt)|challan\.(jpg|jpeg|png)|invoice\.pdf|reply_\d+\.(ogg|mp3|m4a|wav))$")
 CASE_OK = re.compile(r"^[a-z0-9_]+$")
 
 
@@ -35,6 +36,8 @@ def _load(case: Path) -> dict:
     ap = case / "out" / "approval.json"
     r["approval"] = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else None
     r["media"] = sorted(f.name for f in case.iterdir() if MEDIA_OK.match(f.name))
+    wa = case / "wa.json"
+    r["whatsapp"] = json.loads(wa.read_text(encoding="utf-8")) if wa.exists() else None
     return r
 
 
@@ -44,7 +47,8 @@ def _summary(case: Path) -> dict:
     return {"case": case.name, "status": d["status"], "supplier": d["supplier"]["name"], "invoice": d["invoice"]["no"],
             "total": d["invoice"]["total"], "pay": d["payment_voucher"]["amount"], "withheld": d["payment_voucher"]["withheld"],
             "open_questions": len(d["questions"]), "formats": r.get("formats", []),
-            "approval": (r["approval"] or {}).get("action"), "handwritten": case.name.endswith(("h", "h2"))}
+            "approval": (r["approval"] or {}).get("action"), "handwritten": case.name.endswith(("h", "h2")),
+            "whatsapp": (r["whatsapp"] or {}).get("state")}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -66,6 +70,16 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             return self._send(200, (WEB / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if path == "/api/inbox":  # WhatsApp cases still collecting papers (no result yet)
+            items = []
+            for c in whatsapp.wa_cases():
+                st = json.loads((c / "wa.json").read_text(encoding="utf-8"))
+                if (c / "out" / "result.json").exists():
+                    continue
+                sup = whatsapp._suppliers().get(st["supplier_id"], {})
+                items.append({"case": c.name, "supplier": sup.get("name"), "state": st.get("state"), "created": st.get("created"),
+                              "error": st.get("error"), "have": whatsapp.slots(c)})
+            return self._json(items)
         if path == "/api/cases":
             cases = sorted(p for p in CASES.iterdir() if p.is_dir() and (p / "out" / "result.json").exists())
             return self._json([_summary(c) for c in cases])
@@ -120,10 +134,13 @@ class Handler(BaseHTTPRequestHandler):
                 (out / "debit_note.json").write_text(json.dumps({**d["debit_note"], "voucher_no": vno, "approved_at": stamp}, ensure_ascii=False, indent=2), encoding="utf-8")
                 (out / "tally_debit_note.xml").write_text(debit_note_xml(d, vno), encoding="utf-8")
                 files += ["debit_note.json", "tally_debit_note.xml"]
+        sent = whatsapp.on_approved(case, r) if action == "approve" else None
         rec = {"case": case.name, "action": action, "at": stamp, "note": body.get("note", ""), "status": d["status"],
                "invoice": d["invoice"]["no"], "supplier": d["supplier"]["name"], "pay": d["payment_voucher"]["amount"],
                "withheld": d["payment_voucher"]["withheld"], "message_status": (r.get("reply") or {}).get("status"), "files": files}
-        (out / "approval.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+        if sent:
+            rec["whatsapp"] = {k: sent.get(k) for k in ("status", "at", "id", "note", "error")}
+        write_json(out / "approval.json", rec)
         LEDGER.parent.mkdir(exist_ok=True)
         with LEDGER.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -133,6 +150,11 @@ class Handler(BaseHTTPRequestHandler):
 def main(port: int = 8765) -> None:
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Billkul approval screen: http://127.0.0.1:{port}")
+    if whatsapp.configured():
+        whatsapp.start()
+        print("WhatsApp webhook: http://127.0.0.1:8766/webhook (expose only this port through the tunnel)")
+    else:
+        print("WhatsApp: not set up (no whatsapp.env); the screen works on the cases folder only")
     srv.serve_forever()
 
 

@@ -272,25 +272,31 @@
   "reply": {
     "to": "Gupta Traders",
     "language": "hi",
-    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1043 against our deal and the delivery. Maggi 2-Minute Masala Noodles 70g (pack of 12): 40 billed but 38 received and the bill charges Rs 440 per unit but we agreed Rs 420 (difference Rs 1,836.80 including GST). Please send a credit note for Rs 1,836.80. As agreed, we have 30 days credit, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
-    "text_hi": "नमस्ते गुप्ता जी, हमने आपके बिल GT/2026/1043 को हमारे समझौते एवं डिलीवरी के साथ जाँचा। मैगी 2-मिनट मसाला नूडल्स 70 ग्राम (12 पैक): 40 का बिल लगा है, लेकिन 38 मिला है। बिल में लगाया गया है Rs 440 प्रति यूनिट, लेकिन हमारी बात तय हुई थी Rs 420 (अंतर Rs 1,836.80, GST सहित)। कृपया Rs 1,836.80 के लिए क्रेडिट नोट भेजें। जैसा कि तय हुआ, हमारे पास 30 दिनों का क्रेडिट है, इसलिए हम बाकी Rs 17,875.20 को 2026-12-28 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर्स",
-    "translation_model": "tencent/Hy-MT2-1.8B",
+    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1043. Maggi 2-Minute Masala Noodles 70g (pack of 12): the bill has 40 but we received 38 and the bill charges Rs 440 per unit but we agreed Rs 420. The difference is Rs 1,836.80 including GST. Please send a credit note for Rs 1,836.80. As agreed, we have 30 days credit, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
+    "text_hi": "नमस्ते गुप्ता जी, हमने आपका बिल GT/2026/1043 जांचा। मैगी 2-मिनट मसाला नूडल्स 70g (पैक ऑफ 12): बिल में 40 लिखा है लेकिन हमें 38 मिले और बिल में लगाया गया है Rs 440 प्रति यूनिट जबकि हमारी बात तय हुई थी Rs 420। इसमें GST समेत अंतर Rs 1,836.80 है। कृपया Rs 1,836.80 का क्रेडिट नोट भेजें। जैसा कि तय हुआ था, हमारे पास 30 दिन का क्रेडिट है, इसलिए हम बाकी Rs 17,875.20 की राशि 2026-12-28 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर्स",
+    "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
-        "model": "tencent/Hy-MT2-1.8B",
+        "model": "Qwen/Qwen3.8-27B-FP8",
         "numbers_ok": true,
-        "missing": []
+        "missing": [],
+        "script_ok": true,
+        "bad_chars": [],
+        "spelling_repairs": [
+          "बिल में लगाय गय हए -> बिल में लगाया गया है"
+        ]
       }
     ],
     "guard_en": "Safe",
     "guard_hi": "Safe",
     "numbers_ok": true,
     "missing_numbers": [],
-    "back_translation": "Namaste Gupta Ji, we have checked your invoice GT/2026/1043 against our agreement and delivery. Maggi 2-Minute Masala Noodles 70 grams (12 pack): billed quantity is 40, but received quantity is 38. The unit price on the invoice is Rs 440, whereas the agreed price was Rs 420 (difference of Rs 1,836.80, inclusive of GST). Please send a credit note for Rs 1,836.80. As agreed, we have 30 days of credit, so we will settle the remaining balance of Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
+    "script_ok": true,
+    "back_translation": "Hello Mr. Gupta, we have checked your bill GT/2026/1043. Maggi 2-minute spice noodles 70g (12 packs): The bill states 40, but we received 38. The bill amounts to Rs 440 per unit, while our agreement was Rs 420. The difference, including GST, is Rs 1,836.80. Please send us a credit note for Rs 1,836.80. As agreed, we have a 30-day credit period, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kiraana Stores",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 0.4
+  "seconds": 0.6
 }

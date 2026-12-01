@@ -24,6 +24,35 @@ WA_LINE = re.compile(r"^\[?(\d{1,2}/\d{1,2}/\d{2,4}),? (\d{1,2}:\d{2}(?::\d{2})?
 
 
 # ---------------------------------------------------------------- voice
+def _ogg_crc(page: bytes) -> int:
+    """Ogg page CRC-32 (polynomial 0x04C11DB7, no reflection, initial 0), over the page with its CRC field zeroed."""
+    crc = 0
+    for byte in page:
+        crc ^= byte << 24
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF if crc & 0x80000000 else (crc << 1) & 0xFFFFFFFF
+    return crc
+
+
+def ogg_mark_end(data: bytes) -> bytes:
+    """WhatsApp voice notes leave the 'end of stream' flag off the last Ogg page; SIE's decoder then reports
+    'unexpected end of file' (found 1 Dec on a real voice note). Set the flag and fix that page's CRC.
+    Audio bytes are untouched; files that already end properly are returned as they are."""
+    i = data.rfind(b"OggS")
+    if i < 0 or len(data) < i + 27 or data[i + 5] & 0x04:
+        return data
+    nseg = data[i + 26]
+    seg_table = data[i + 27:i + 27 + nseg]
+    end = i + 27 + nseg + sum(seg_table)
+    if end != len(data):
+        return data  # not a clean last page; leave it alone
+    page = bytearray(data[i:end])
+    page[5] |= 0x04
+    page[22:26] = b"\x00\x00\x00\x00"
+    page[22:26] = _ogg_crc(bytes(page)).to_bytes(4, "little")
+    return data[:i] + bytes(page)
+
+
 def _whisper(data: bytes, fmt: str, language: str) -> dict:
     opts = {"timestamp_granularities": ["segment"], "language": language}
     return sie.cached("asr", MODELS["asr"], {"audio": sie.digest(data), "opts": opts},
@@ -44,6 +73,8 @@ def read_voice(path: Path) -> dict:
     best for brand names). Measured 30 Nov: hint 'hi' WER 15.7% vs 21.5% without a hint (FLEURS, 20 clips)."""
     data = path.read_bytes()
     fmt = AUDIO_FORMATS.get(path.suffix.lower(), "wav")
+    if fmt == "ogg":
+        data = ogg_mark_end(data)
     hi_text, hi_segs = _segments(_whisper(data, fmt, "hi"))
     en_text, _ = _segments(_whisper(data, fmt, "en"))
     return {"kind": "voice", "source": path.name, "text": hi_text, "text_roman": en_text, "segments": hi_segs}

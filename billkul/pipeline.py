@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 import threading
 import time
@@ -20,8 +21,22 @@ from .readers import read_any
 from .reply import build_reply
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = {"agreement": ("agreement.wav", "agreement.ogg", "agreement.opus", "agreement.txt"),
+INPUTS = {"agreement": ("agreement.wav", "agreement.ogg", "agreement.opus", "agreement.mp3", "agreement.m4a", "agreement.txt"),
           "challan": ("challan.jpg", "challan.jpeg", "challan.png"), "invoice": ("invoice.pdf",)}
+
+
+def write_json(path: Path, obj) -> None:
+    """Write via a temp file and swap it in, so a reader (the screen, the WhatsApp worker) never sees half a file.
+    Windows may refuse the swap for a moment while another thread reads the file: retry briefly."""
+    tmp = path.with_suffix(path.suffix + f".{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    for i in range(20):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05 * (i + 1))
+    os.replace(tmp, path)
 
 
 def _find(case: Path, names: tuple[str, ...]) -> Path | None:
@@ -51,7 +66,7 @@ def run(case: Path) -> dict:
               "decision": decision, "reply": reply, "seconds": round(time.time() - t0, 1)}
     out = case / "out"
     out.mkdir(exist_ok=True)
-    (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(out / "result.json", result)
     return result
 
 
@@ -69,7 +84,7 @@ def redecide(case: Path, answers: dict, background_reply: bool = False) -> dict:
     result["answers"] = answers
     token = time.time()
     result["reply_token"] = token
-    (out / "answers.json").write_text(json.dumps(answers, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(out / "answers.json", answers)
 
     def finish() -> None:
         try:
@@ -80,17 +95,17 @@ def redecide(case: Path, answers: dict, background_reply: bool = False) -> dict:
             cur = json.loads((out / "result.json").read_text(encoding="utf-8"))
             if cur.get("reply_token") == token:  # a newer answer may have replaced this one
                 cur["reply"] = reply
-                (out / "result.json").write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
+                write_json(out / "result.json", cur)
 
     if background_reply:
         result["reply"] = {"status": "translating"}
         with _write_lock:
-            (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+            write_json(out / "result.json", result)
         threading.Thread(target=finish, daemon=True).start()
         return result
     result["reply"] = build_reply(result["decision"])
     with _write_lock:
-        (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_json(out / "result.json", result)
     return result
 
 

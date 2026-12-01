@@ -264,24 +264,28 @@
     "to": "Gupta Traders",
     "language": "hi",
     "text_en": "Namaste Gupta ji, for Tata Salt Iodised 1kg on bill GT/2026/1051, you said the rate is the same as last time. Last time we had two different rates, Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
-    "text_hi": "नमस्कार गुप्ता जी, GT/2026/1051 नंबर के Tata Salt Iodised 1किलोग्राम बिल के लिए, आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारे पास दो अलग-अलग दरें थीं, Rs 255 और Rs 265। कौन-सी दर लागू है? - शर्मा किराना स्टोर्स",
-    "translation_model": "tencent/Hy-MT2-1.8B",
+    "text_hi": "नमस्ते गुप्ता जी, टाटा सॉल्ट आयोडाइज्ड 1kg के लिए बिल GT/2026/1051 में आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारी दो अलग-अलग दरें थीं, रु 255 और रु 265। कौन सी दर लागू होगी? - शर्मा किराना स्टोर",
+    "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
-        "model": "tencent/Hy-MT2-1.8B",
+        "model": "Qwen/Qwen3.8-27B-FP8",
         "numbers_ok": true,
-        "missing": []
+        "missing": [],
+        "script_ok": true,
+        "bad_chars": [],
+        "spelling_repairs": []
       }
     ],
     "guard_en": "Safe",
     "guard_hi": "Safe",
     "numbers_ok": true,
     "missing_numbers": [],
-    "back_translation": "Namaste Gupta ji, regarding the bill for Tata Salt Iodised 1 kilogram under number GT/2026/1051, you mentioned that the rate is the same as last time. Last time we had two different rates: Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
+    "script_ok": true,
+    "back_translation": "Hello Mr. Gupta, regarding the Tata Salt Iodized 1kg, you mentioned in bill GT/2026/1051 that the price is the same as last time. Last time, we had two different prices: Rs 255 and Rs 265. Which price will apply? - Sharma Grocery Store",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 0.5
+  "seconds": 0.6
 }
