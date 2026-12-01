@@ -34,19 +34,86 @@ The sell-side "WhatsApp order desk" is already well covered (Snapdo/Chat2Cash, Z
 The voice notes are real recordings (read from Roman-script scripts), and the `*h` cases use **real handwritten challan photos** taken on a phone. These were read correctly 4/4. Other challans and all bills are synthetic.
 
 ## How it works
+```mermaid
+flowchart TD
+    subgraph IN["1. What comes in"]
+        C["WhatsApp chat"]
+        V["Voice note<br/>Hindi / Hinglish"]
+        P["Challan photo<br/>handwritten"]
+        B["Supplier invoice<br/>PDF"]
+    end
+
+    subgraph READ["2. Read on SIE"]
+        W["whisper-large-v3-turbo<br/>Hindi + English hints"]
+        O["LightOnOCR-3-4B"]
+        D["docling"]
+    end
+
+    subgraph UND["3. Turn into typed records"]
+        QA["Qwen3.8-27B + strict JSON Schema<br/><b>agreed terms</b>, each with a quote"]
+        QC["Qwen3.8-27B + JSON Schema<br/><b>what arrived</b>"]
+        T["Plain-code table parse<br/><b>what was billed</b><br/>Qwen fallback only if the sums fail"]
+    end
+
+    subgraph MATCH["4. Match every item to the catalogue"]
+        M["bge-m3 + fuzzy search<br/>then Qwen3-Reranker-4B<br/>then pack-size and alias checks"]
+    end
+
+    DEC["<b>5. Plain Python decides</b><br/>agreed vs received vs billed<br/>purchase history · credit days · freight · GST<br/>every rupee computed in code"]
+
+    PAY["Pay"]
+    HOLD["Hold the overcharge<br/>+ debit note"]
+    ASK["Ask a question<br/>owner or supplier"]
+
+    subgraph MSG["6. Message to the supplier"]
+        E["English draft from the numbers"]
+        G1["Qwen3Guard-Gen-4B"]
+        H["Hy-MT2-1.8B to Hindi"]
+        CHK["Every number kept?<br/>Back-translated, roles match?"]
+        G2["Qwen3Guard again"]
+    end
+
+    APP["7. Approval screen<br/><b>a person decides</b>"]
+    OUT["Payment voucher · debit note<br/>Tally XML draft · ledger entry"]
+
+    C --> QA
+    V --> W
+    W --> QA
+    P --> O --> QC
+    B --> D --> T
+    QA --> M
+    QC --> M
+    T --> M
+    M --> DEC
+    DEC --> PAY
+    DEC --> HOLD
+    DEC --> ASK
+    PAY --> E
+    HOLD --> E
+    ASK --> E
+    E --> G1 --> H --> CHK --> G2 --> APP
+    APP --> OUT
+
+    classDef sie fill:#eaf0fa,stroke:#1f4e8c,color:#1d2433
+    classDef code fill:#f7f2e4,stroke:#4a5060,color:#1d2433
+    classDef person fill:#fbe9e7,stroke:#9e2a1d,color:#1d2433,stroke-width:2px
+    classDef input fill:#ffffff,stroke:#9fb0c9,color:#1d2433
+    classDef decide fill:#f7f2e4,stroke:#1d2433,color:#1d2433,stroke-width:2px
+    classDef outcome fill:#ffffff,stroke:#4a5060,color:#1d2433
+    class W,O,D,QA,QC,M,G1,H,G2 sie
+    class T,E,CHK,OUT code
+    class DEC decide
+    class PAY,HOLD,ASK outcome
+    class APP person
+    class V,C,P,B input
+    style IN fill:#fbfaf6,stroke:#c9d3e2,color:#4a5060
+    style READ fill:#fbfaf6,stroke:#c9d3e2,color:#4a5060
+    style UND fill:#fbfaf6,stroke:#c9d3e2,color:#4a5060
+    style MATCH fill:#fbfaf6,stroke:#c9d3e2,color:#4a5060
+    style MSG fill:#fbfaf6,stroke:#c9d3e2,color:#4a5060
 ```
-voice note ──whisper-large-v3-turbo (hi + en)──┐
-WhatsApp chat ─────────────────────────────────┤  Qwen3.8-27B + strict JSON Schema → agreed terms (with quotes)
-challan photo ──LightOnOCR-3-4B────────────────┤  Qwen3.8-27B + JSON Schema        → what arrived
-invoice PDF ──docling → plain-code table parse ┘  (Qwen fallback if the table/sums don't check out)
-                 │
-     every item ─┴─ bge-m3 + fuzzy → Qwen3-Reranker-4B → pack-size / alias checks → matched | ask | no match
-                 │
-          plain Python: agreed vs received vs billed, history, credit days, freight, GST → pay | hold + debit note | ask
-                 │
- English draft → Qwen3Guard-Gen-4B → Hy-MT2-1.8B (Hindi) → every number checked → back-translated and
- checked role by role → Qwen3Guard again → approval screen → payment voucher, debit note, Tally XML draft
-```
+
+**Blue boxes** run on Superlinked SIE. **Cream boxes** are plain Python. **The red box** is the person who approves.
 Following Superlinked's own advice: plain code does the lookups and sums, small models do the reading, the 27B model handles Hinglish understanding, and **a person makes the final call**. Models never decide money. They read, and the code checks what they read against the source text.
 
 **Safety rails:**
