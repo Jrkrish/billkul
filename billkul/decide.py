@@ -43,6 +43,10 @@ def last_rates(supplier_id: str, sku: str, before: dt.date, window_days: int) ->
     return sorted(rows, key=lambda r: r["date"], reverse=True)
 
 
+def _is_voice(agr: dict) -> bool:
+    return str(agr.get("source") or "").lower().endswith((".ogg", ".opus", ".wav", ".mp3", ".m4a"))
+
+
 def _sku_name(sku: str) -> str:
     return next(r["name"] for r in catalog() if r["sku"] == sku)
 
@@ -117,6 +121,37 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 gst = float(payload.get("gst_rate") or 0) / 100
                 extra_claims.append({"item": f"{text} (rejected: not in catalogue)", "claim_taxable": amt, "gst_rate": gst * 100,
                                      "claim_gst": round(amt * gst, 2), "claim_total": round(amt * (1 + gst), 2)})
+    # fix (live WhatsApp run, 2 Dec 2026): a deal line that matched no catalogue item used to vanish, so the owner was
+    # asked "was it ordered?" without ever seeing the agreed rate (speech-to-text had turned "ten bag" into "पेन्बेग",
+    # and the extra word sank the match). Now the owner is shown the deal line and pairs it with a bill item.
+    pairing_open: set[str] = set()
+    for kind, text, payload in unmatched:
+        if kind != "agreed":
+            continue
+        roman = payload.get("item_text_roman")
+        terms = [f"{payload['qty']:g} {payload.get('unit') or ''}".strip() if payload.get("qty") is not None else "",
+                 f"Rs {payload['rate']:g}" if payload.get("rate") is not None else ""]
+        said = f"'{text}'" + (f" ({roman})" if roman and roman != text else "") + \
+               (f" at {', '.join(t for t in terms if t)}" if any(terms) else "")
+        orphans = [s for s, L in lines.items() if L.get("billed") and not L.get("agreed")]
+        if not orphans:
+            check("deal_item_on_bill", True, f"The deal mentions {said}; it matched no catalogue item and no bill line is left to pair it with",
+                  {"agreed": payload.get("evidence")})
+            continue
+        names = [lines[s]["name"] for s in orphans]
+        if len(orphans) == 1:
+            a = ask(f"pair:{text}", f"The deal mentions {said}, which matched no catalogue item. Is it the {names[0]} on the bill?",
+                    "yes_no", ["yes", "no"])
+            pick = orphans[0] if a == "yes" else None
+        else:
+            a = ask(f"pair:{text}", f"The deal mentions {said}, which matched no catalogue item. Which bill item is it?",
+                    "choose", names + ["none"])
+            pick = orphans[names.index(a)] if a in names else None
+        if a in (None, ""):
+            pairing_open.update(orphans)
+        elif pick:
+            payload["match"] = {**payload["match"], "verdict": "paired_by_owner", "sku": pick, "name": lines[pick]["name"]}
+            lines[pick]["agreed"] = payload
     # ---- per-SKU money checks
     tol = R["tolerances"]
     claim_lines, payable_taxable = [], 0.0
@@ -125,6 +160,9 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
         ev = {"agreed": (a or {}).get("evidence"), "received": (r_ or {}).get("evidence"), "billed": (b or {}).get("desc")}
         if not b:
             check("billed", True, f"{L['name']}: agreed/received but not on this bill", ev)
+            continue
+        if sku in pairing_open:  # one question at a time: first which deal line this bill item belongs to
+            check("deal_paired", False, f"{L['name']}: waiting for the owner to pair it with a deal line", ev)
             continue
         not_ordered = False
         if not a:
@@ -157,6 +195,26 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 agreed_rate = float(b["rate"])
             check("rate_agreed", ans == "accept", f"rate not agreed in advance; billed Rs {b['rate']:g}" + (f" -> owner: {ans}" if ans else ""), ev)
             not_ordered = not_ordered or ans == "reject"
+        # fix (live WhatsApp run 2, 2 Dec 2026): speech-to-text heard "255 wala rate" as "250". The quantity is checked
+        # against the challan, but a spoken rate has no second source. So a rate heard in a voice note that matches none
+        # of this supplier's recent rates for the item is confirmed by the OWNER (asking the supplier invites the higher
+        # billed rate). Limits: a mishearing that lands on a past rate or on the billed rate, or an item with no history, still passes.
+        if a and basis == "stated" and agreed_rate is not None and _is_voice(agr):
+            past = last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"])
+            distinct = sorted({float(p["rate"]) for p in past})
+            # the supplier's own bill showing the heard rate is a second source, so no question then (case02: 440 -> 430)
+            if distinct and float(agreed_rate) not in distinct and abs(float(agreed_rate) - float(b["rate"])) > 0.005:
+                heard = float(agreed_rate)
+                opts = "; ".join(f"Rs {float(p['rate']):g} on {p['date']} ({p['invoice_no']})" for p in past)
+                ans = ask(f"voice_rate:{sku}",
+                          f"The voice note sounds like Rs {heard:g} for {L['name']} (heard: \"{a.get('evidence', '')}\"), but "
+                          f"{sup['name']}'s recent bills for it were {opts}. Play the voice note: which rate was agreed?",
+                          "pick_rate", [f"{r:g}" for r in sorted({heard, *distinct})])
+                if ans is not None:
+                    agreed_rate = float(ans)
+                check("voice_rate", ans is not None,
+                      f"rate heard in the voice note Rs {heard:g} is not a recent rate ({opts})" +
+                      (f" -> owner confirmed Rs {float(ans):g}" if ans is not None else ""), ev)
         if a and len(a.get("offers") or []) > 1:
             notes.append(f"{L['name']}: rates discussed {a['offers']} -> final ₹{a['rate']:g}")
         billed_qty, billed_rate = float(b["qty"]), float(b["rate"])
@@ -204,13 +262,16 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
 
     # ---- terms: credit days and freight
     agreed_days = agr.get("credit_days")
+    days_word, days_ev = "agreed", agr.get("evidence")
     if agreed_days is None:
         agreed_days = int(sup["default_credit_days"])
         notes.append(f"Credit days not stated in the deal; using {sup['name']}'s usual {agreed_days} days")
+        # fix (2 Dec 2026): the deal quote was shown as evidence for days it never stated
+        days_word, days_ev = "usual terms on file", f"usual terms on file: {agreed_days} days"
     bill_days = inv.get("credit_days")
     if bill_days is not None:
         check("credit_days", bill_days >= agreed_days - R["tolerances"]["credit_days_shorter"],
-              f"Bill says {bill_days} days, agreed {agreed_days} days", {"agreed": agr.get("evidence"), "billed": f"{bill_days} days"})
+              f"Bill says {bill_days} days, {days_word} {agreed_days} days", {"agreed": days_ev, "billed": f"{bill_days} days"})
     # Freight from ONE source: the parsed freight field if set, else freight-like charge lines (never both).
     FREIGHT_WORDS = ("FREIGHT", "TRANSPORT", "BHADA", "CARTAGE", "DELIVERY CHARGE")
     is_freight = [c for c in charges if any(w in str(c.get("desc", "")).upper() for w in FREIGHT_WORDS)]
@@ -268,7 +329,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
     out["payment_voucher"] = {
         "pay_to": sup["name"], "invoice": inv.get("invoice_no"),
         "amount": round(invoice_total - claim_total, 2), "withheld": claim_total,
-        "due_date": due.isoformat(), "credit_days_used": agreed_days,
+        "due_date": due.isoformat(), "credit_days_used": agreed_days, "credit_days_source": "agreed" if days_word == "agreed" else "usual",
         "status": "draft_waiting_for_answers" if questions else "draft_waiting_for_approval",
     }
     return out

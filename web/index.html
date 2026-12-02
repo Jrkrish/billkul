@@ -162,6 +162,7 @@ async function api(path, opts){
 }
 
 function statusOf(c, approval){
+  if(c.whatsapp==="closed") return ["Closed, nothing sent","s-done"];
   if(approval) return approval==="approve" ? ["Approved","s-done"] : ["Rejected","s-done"];
   if(c.status==="pay") return ["Pay","s-pay"];
   if(c.status==="hold_and_claim") return [`Hold ${rs(c.withheld)}`,"s-hold"];
@@ -188,11 +189,11 @@ async function loadList(quiet){
     listSig = sig;
     list.setAttribute("aria-busy","false");
     if(!cases.length && !inbox.length){ list.innerHTML = `<li class="state">No checked bills yet. Run <code>uv run python -m billkul.pipeline cases/case01</code> and reload.</li>`; $("#counts").textContent = ""; return; }
-    const open = cases.filter(c=>!c.approval).length;
+    const open = cases.filter(c=>!c.approval && c.whatsapp!=="closed").length;
     $("#counts").textContent = `${open} of ${cases.length} waiting for you`;
     list.innerHTML = inboxHtml(inbox) + cases.map(c => {
       const [label, cls] = statusOf(c, c.approval);
-      const kinds = (c.whatsapp ? "LIVE on WhatsApp · " : "Sample papers · ") + c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
+      const kinds = (c.whatsapp ? `LIVE on WhatsApp${c.arrived ? ", " + c.arrived : ""} · ` : "Sample papers · ") + c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
       return `<li><button type="button" class="row" data-c="${c.case}" aria-current="${current===c.case}">
         <span class="sup">${esc(c.supplier)}</span><span class="amt">${rs(c.total)}</span>
         <span class="sub">${esc(c.invoice)}</span><span class="st ${cls}"><span class="mk" aria-hidden="true"></span>${label}</span>
@@ -216,8 +217,8 @@ function verdictHtml(r){
   } else if(d.status==="pay") stamp = `<span class="stamp bluet">Pay</span>`;
   else if(d.status==="hold_and_claim") stamp = `<span class="stamp red">Hold</span>`;
   else stamp = `<span class="stamp" style="color:var(--amber)">Ask</span>`;
-  if(d.status==="pay") line = `Pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the agreed ${pv.credit_days_used} days.`;
-  else if(d.status==="hold_and_claim") line = `Hold <b class="red">${rs(pv.withheld)}</b> and pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the agreed ${pv.credit_days_used} days.`;
+  if(d.status==="pay") line = `Pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the ${pv.credit_days_source==="usual"?"usual":"agreed"} ${pv.credit_days_used} days.`;
+  else if(d.status==="hold_and_claim") line = `Hold <b class="red">${rs(pv.withheld)}</b> and pay <b class="bluet">${rs(pv.amount)}</b> by ${esc(day(pv.due_date))}, the ${pv.credit_days_source==="usual"?"usual":"agreed"} ${pv.credit_days_used} days.`;
   else line = `Nothing is paid until ${d.questions.length===1?"this question is":"these questions are"} answered.`;
   return `<div class="verdict">${stamp}<div><p>${line}</p><p class="total">Bill total ${rs(d.invoice.total)}</p></div></div>`;
 }
@@ -322,7 +323,7 @@ function approvalHtml(r){
       <button type="button" class="btn" id="reject">Reject this bill</button></div>
     ${d.questions.length?`<p class="hint">Answer the question${d.questions.length>1?"s":""} above first.</p>`:""}
     ${translating?`<p class="hint">Waiting for the checked message before approval.</p>`:""}
-    <p class="quote" style="margin-top:8px">Approving writes the payment voucher${d.debit_note?", the debit note and a Tally import file":""}.${r.whatsapp ? ((r.reply||{}).status==="waiting_for_approval" ? ` It also sends the Hindi message above to ${esc(d.supplier.name)} on WhatsApp.` : ` The message did not pass every check, so nothing will be sent on WhatsApp.`) : " Nothing is paid or sent from here."}</p>
+    <p class="quote" style="margin-top:8px">Approving writes the payment voucher${d.debit_note?", the debit note and a Tally import file":""}.${r.whatsapp ? ((r.reply||{}).status==="waiting_for_approval" ? ` It also sends the Hindi message above to ${esc(d.supplier.name)} on WhatsApp.` : (translating ? ` Once the message has passed every check, approving also sends it to ${esc(d.supplier.name)} on WhatsApp.` : ` The message did not pass every check, so nothing will be sent on WhatsApp.`)) : " Nothing is paid or sent from here."}</p>
     ${Object.keys(d.answers_used||{}).length?`<p class="quote">Your answers so far: ${Object.entries(d.answers_used).map(([k,v])=>`${esc(k.split(":").slice(1).join(":")||k)} = ${esc(v)}`).join("; ")}. <button type="button" class="btn quiet" id="reset">Undo</button></p>`:""}
   </section>`;
 }
@@ -358,7 +359,7 @@ function render(r){
   const kinds = Object.values(r.reads).map(x=>KIND[x.kind]||x.kind).join(", ");
   $("#sheet").innerHTML = `<article class="sheet" aria-labelledby="sup">
     <h1 id="sup">${esc(d.supplier.name)}</h1>
-    <p class="meta">${r.whatsapp ? `<b class="bluet">Came in live on WhatsApp.</b> ` : `Sample papers from the cases folder (not from WhatsApp). `}Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
+    <p class="meta">${r.whatsapp && r.whatsapp.state==="closed" ? `<b class="red">Closed, nothing sent:</b> ${esc(((r.whatsapp.messages||[]).filter(m=>m.dir==="note").pop()||{}).note||"")}. ` : ""}${r.whatsapp ? `<b class="bluet">Came in live on WhatsApp.</b> ` : `Sample papers from the cases folder (not from WhatsApp). `}Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
     ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
   wire(r);
 }
@@ -377,8 +378,12 @@ function wire(r){
     catch(e){ sheetError(e.message, () => openCase(r.case)); }
   });
   const act = async (action) => {
+    ["#approve","#reject","#rejectYes"].forEach(id => { const b = $(id); if(b) b.disabled = true; });
+    if($("#approve") && action==="approve") $("#approve").textContent = "Approving…";
+    window._acting = true; clearTimeout(window._poll);  /* no refresh may redraw an unlocked button mid-approval */
     try{ render(await api(`/api/case/${r.case}/approve`, {method:"POST", body: JSON.stringify({action, note: ($("#note")||{}).value||""})})); loadList(); $("#ah") && $("#ah").scrollIntoView({block:"center"}); }
     catch(e){ sheetError(e.message, () => openCase(r.case)); }
+    finally{ window._acting = false; }
   };
   $("#approve") && ($("#approve").onclick = () => act("approve"));
   if($("#reject")){
@@ -393,7 +398,7 @@ function wire(r){
   clearTimeout(window._poll);
   const sig = JSON.stringify([r.decision, r.reply, r.approval, r.whatsapp]);
   if((r.reply||{}).status==="translating" || (r.whatsapp && !r.approval)) window._poll = setTimeout(async () => {
-    if(current!==r.case) return;
+    if(current!==r.case || window._acting) return;
     try{
       const n = await api(`/api/case/${r.case}`);
       const typing = document.activeElement && document.activeElement.tagName==="INPUT" && document.activeElement.value;

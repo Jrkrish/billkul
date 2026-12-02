@@ -32,10 +32,12 @@ def draft_english(d: dict, buyer: str = "Sharma Kirana Stores") -> str | None:
     sup = d["supplier"]["name"]
     inv = d["invoice"]["no"]
     greet = f"Namaste {sup.split()[0]} ji,"
+    # fix (2 Dec 2026): say "as agreed" only when the deal stated the credit days; otherwise they are the usual terms
+    days_how = "As usual" if (d.get("payment_voucher") or {}).get("credit_days_source") == "usual" else "As agreed"
     if d["status"] == "pay":
         pv = d["payment_voucher"]
         return (f"{greet} we received the goods and your bill {inv}. Everything matches what we agreed. "
-                f"As agreed, we have {pv['credit_days_used']} days credit, so payment of {_money(pv['amount'])} will be made "
+                f"{days_how}, we have {pv['credit_days_used']} days credit, so payment of {_money(pv['amount'])} will be made "
                 f"by {pv['due_date']}. Thank you. - {buyer}")
     if d["status"] == "hold_and_claim":
         dn = d["debit_note"]
@@ -52,7 +54,7 @@ def draft_english(d: dict, buyer: str = "Sharma Kirana Stores") -> str | None:
                 parts.append(f"{ln['item']}: {_money(ln['claim_total'])}")
         pv = d["payment_voucher"]
         return (f"{greet} we checked your bill {inv}. " + ". ".join(parts) + ". "
-                f"Please send a credit note for {_money(dn['total'])}. As agreed, we have {pv['credit_days_used']} days credit, "
+                f"Please send a credit note for {_money(dn['total'])}. {days_how}, we have {pv['credit_days_used']} days credit, "
                 f"so we will pay the remaining {_money(pv['amount'])} by {pv['due_date']}. Thank you. - {buyer}")
     if d["status"] == "needs_answer":
         sup_qs = [q for q in d["questions"] if q.get("audience") == "supplier"]

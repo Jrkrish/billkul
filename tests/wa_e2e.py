@@ -212,10 +212,16 @@ def main() -> None:
         print(f"  ok  decision now {d['status']}: pay {d['payment_voucher']['amount']}, hold {d['payment_voucher']['withheld']}; reply {res['reply']['status']}")
         n_before = len(texts_to(SUPPLIER))
         # 5. owner approves on the screen -> final Hindi message to the supplier
-        sent = whatsapp.on_approved(case, res)
-        print("  ok  on approve:", sent["status"], sent.get("note") or "")
+        # two approvals at the same moment (live run 3 sent the message twice): exactly one may send
+        outs = []
+        ts = [threading.Thread(target=lambda: outs.append(whatsapp.on_approved(case, res))) for _ in range(2)]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        sent = next((o for o in outs if o["status"] == "sent"), outs[0])
+        print("  ok  on approve (two at once):", sorted(o["status"] for o in outs))
         if res["reply"]["status"] == "waiting_for_approval":
-            assert sent["status"] == "sent" and len(texts_to(SUPPLIER)) == n_before + 1
+            assert sorted(o["status"] for o in outs) == ["already_sent", "sent"], outs
+            assert len(texts_to(SUPPLIER)) == n_before + 1, "two simultaneous approvals sent twice"
+            print("  ok  two approvals at once sent the message only once")
             print("  ok  final message:", texts_to(SUPPLIER)[-1][:160])
         else:
             assert sent["status"] == "not_sent"

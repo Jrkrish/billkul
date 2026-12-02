@@ -235,9 +235,9 @@
       {
         "check": "credit_days",
         "ok": true,
-        "detail": "Bill says 30 days, agreed 30 days",
+        "detail": "Bill says 30 days, usual terms on file 30 days",
         "evidence": {
-          "agreed": "",
+          "agreed": "usual terms on file: 30 days",
           "billed": "30 days"
         },
         "amount": 0.0
@@ -278,14 +278,15 @@
       "withheld": 100.0,
       "due_date": "2026-12-30",
       "credit_days_used": 30,
+      "credit_days_source": "usual",
       "status": "draft_waiting_for_approval"
     }
   },
   "reply": {
     "to": "Gupta Traders",
     "language": "hi",
-    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1051. Tata Salt Iodised 1kg: the bill charges Rs 265 per unit but we agreed Rs 255. The difference is Rs 100 including GST. Please send a credit note for Rs 100. As agreed, we have 30 days credit, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Kirana Stores",
-    "text_hi": "नमस्ते गुप्ता जी, हमने आपका बिल GT/2026/1051 जांचा। टाटा सॉल्ट आयोडाइज्ड 1 किग्रा: बिल में लगाया गया है Rs 265 प्रति यूनिट, पर हमारी बात तय हुई थी Rs 255। इसमें GST समेत अंतर Rs 100 है। कृपया Rs 100 का क्रेडिट नोट भेजें। जैसा तय हुआ था, हमारे पास 30 दिन का क्रेडिट है, इसलिए हम बाकी Rs 2,550 को 2026-12-30 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर",
+    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1051. Tata Salt Iodised 1kg: the bill charges Rs 265 per unit but we agreed Rs 255. The difference is Rs 100 including GST. Please send a credit note for Rs 100. As usual, we have 30 days credit, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Kirana Stores",
+    "text_hi": "नमस्ते गुप्ता जी, हमने आपका बिल GT/2026/1051 जांचा। टाटा सॉल्ट आयोडाइज्ड 1 किग्रा: बिल में लगाया गया है Rs 265 प्रति यूनिट लेकिन हमारी बात तय हुई थी Rs 255। इसमें GST सहित अंतर Rs 100 है। कृपया Rs 100 का क्रेडिट नोट भेजें। जैसा कि हमेशा होता है, हमारे पास 30 दिन का क्रेडिट है, इसलिए हम बाकी Rs 2,550 को 2026-12-30 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर",
     "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
@@ -304,7 +305,7 @@
     "numbers_ok": true,
     "missing_numbers": [],
     "script_ok": true,
-    "back_translation": "Hello Mr. Gupta, we have checked your bill GT/2026/1051. Tata Salt Iodized 1 kg: The bill shows Rs 265 per unit, but our agreement was Rs 255. The difference, including GST, is Rs 100. Please send us a credit note for Rs 100. As per our agreement, we have a 30-day credit period, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Grocery Store",
+    "back_translation": "Hello Mr. Gupta, we have checked your bill GT/2026/1051. Tata Salt Iodized 1 kg: The bill shows Rs 265 per unit, but our agreement was Rs 255. The difference including GST is Rs 100. Please send us a credit note for Rs 100. As usual, we have a 30-day credit period, so we will pay the remaining Rs 2,550 by 2026-12-30. Thank you. - Sharma Grocery Store",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",

@@ -76,3 +76,29 @@ e30ebf4d0dbd8cfdba6b75e4cad3739972bec7758da578fd89ee108655b3d2cb *eval/setC/case
 fb943122d3d2cac46684e4286068611e04758e1fc7cc2b9a3735a181cff990b2 *billkul/readers.py
 0ac5573fdcf164b1db22a0924648269c6eb35d1c17387970007bd3551b5c0da3 *eval/baselines.py
 2283d90089a58e97e491ab799fe1d7e8fa4579fd0727a804ad1453f526b8f7e2 *eval/run_eval.py
+# 2026-12-02T10:24:06+05:30: decide.py and whatsapp.py changed AFTER set C was scored (fix from the live WhatsApp run of 2 Dec, where speech-to-text heard 'ten bag' as 'पेन्बेग' and the deal line matched no catalogue item):
+#   decide.py: a deal line that matches no catalogue item is no longer dropped; the owner is shown its terms and asked which bill item it is. Credit-days evidence says 'usual terms on file' when the deal states none.
+#   whatsapp.py: Hindi receipt verb agrees with the slot (फोटो मिल गई).
+#   Set C re-run with these changes: all 16 deals give the same decision and withheld amount for Billkul and all three baselines (results_rerun_2dec.json). Set C headline numbers stay the pre-fix ones.
+8dd3bda8128987d6857b12d6f6864e47d09d78bbc1d3ff1c7b897deff4115bc1 *billkul/decide.py
+d5c3945f50abd1129551027982235e030e546260a4f379404f50fd9214c4e4cc *billkul/whatsapp.py
+02b9155b928df48635ea704eb15e7a5fcef1cdf4a21947f5ba87b90c085623ce *eval/setC/results_rerun_2dec.json
+# 2026-12-02T10:25:17+05:30: whatsapp.py: a case set to 'closed' no longer swallows the supplier's next voice note as chatter (needed to start run 2 within 2 hours of run 1). Not used by set C.
+d39cbbefa4338a87763c98e0655e152ee5b6ac742981969174b69b63706d528c *billkul/whatsapp.py
+# 2026-12-02T11:22:52+05:30: after live run 2 (speech-to-text heard the rate 255 as 250):
+#   decide.py: a rate heard in a VOICE note that matches neither a recent bill from that supplier for the item nor the new bill is confirmed by the owner (pick_rate). Voucher records whether credit days were agreed or the usual terms.
+#   reply.py: the money message says 'As usual' instead of 'As agreed' when the deal did not state the credit days. web/index.html shows the same.
+#   Checks: set C re-run, 0 decision changes for all four methods, 10/10 Hindi messages pass (results_rerun_2dec.json overwritten with this run). reply_check: demo 9/9, A 21/22, B 12/13 (unchanged). 9 demo deals: same decisions. WhatsApp loop test: PASS.
+7890da09168d6558301647ed8249e0c56446bd856b6853bdbd06ec55337f3b90 *billkul/decide.py
+f6ddf8ac124c2f023319320b229c914eef9416f73f7280fefc2b8bd02217a94e *billkul/reply.py
+75d3a2e7746c928d14e5119b61d47e9c8015b5920e3cb0747995d4e3475c137d *web/index.html
+adbb8f34534aace11f5a9d8c6193ce97e20bcc72de615a4700953bbeb78c0406 *eval/setC/results_rerun_2dec.json
+# 2026-12-02T17:47:11+05:30: after live run 3 (the approved money message went out twice, 4 s apart):
+#   whatsapp.py: the 'already sent' check and the send happen under one lock. server.py: one decision per bill (second approve -> 409); live bills listed first with arrival time; closed runs marked. web/index.html: buttons lock on click and the 3 s refresh pauses while a decision is saved; wording while the message is still being checked.
+#   tests/wa_e2e.py: two simultaneous approvals must send once (PASS, Meta and Twilio modes). Decision code unchanged by these, so set C is unaffected.
+70f11482de5e85ce17465da137beb9386bc5815fbd38cb0684f3e9f98b18d242 *billkul/whatsapp.py
+2b9f4cf3c9457c84f1c5d6c27a30617e19c2ec0df480bb598c403ac02cc44566 *billkul/server.py
+9fbbc680b1107e8b3fe7c3db05729a709bfa46cd7700800c01650d1e1d31a729 *web/index.html
+713ee55937726b3152958e65cb6c257f5008b490091cacad49e1a54e404a01ad *tests/wa_e2e.py
+# 2026-12-02T17:50:24+05:30: demo cases/case03/out/result.json rebuilt with the current code (same decision, hold 100; message now says 'As usual' for credit days the deal did not state; passed every check).
+b7d1c371f301024dda5f6e4e16608a8ed9fd226c95758846480323764e3734d0 *cases/case03/out/result.json

@@ -48,6 +48,7 @@ RUNS = ROOT / "runs"
 BUYER = "Sharma Kirana Stores"
 OPEN_STATES = ("collecting", "checking", "waiting_supplier", "ready")
 SLOT_HI = {"agreement": "सौदे का वॉइस नोट या मैसेज", "challan": "डिलीवरी चालान की फोटो", "invoice": "बिल (PDF)"}
+GOT_HI = {"agreement": "मिल गया", "challan": "मिल गई", "invoice": "मिल गया"}  # फोटो is feminine
 SLOT_EN = {"agreement": "the deal (voice note or text)", "challan": "the delivery challan photo", "invoice": "the bill PDF"}
 AUDIO_EXT = {"audio/ogg": "ogg", "audio/opus": "ogg", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/aac": "m4a",
              "audio/x-m4a": "m4a", "audio/wav": "wav", "audio/x-wav": "wav"}
@@ -312,7 +313,7 @@ def handle(msg: dict) -> None:
 
     recent = _latest_case(supplier_id)
     if (msg["type"] in ("text", "audio") and who != "owner" and (case is None or st.get("state") != "collecting")
-            and recent and _state(recent).get("state") not in ("collecting",) and _minutes_since_last(recent) < CHATTER_MINUTES):
+            and recent and _state(recent).get("state") not in ("collecting", "closed") and _minutes_since_last(recent) < CHATTER_MINUTES):
         _log(recent, {**entry, "text": (msg.get("text") or {}).get("body"),
                       "note": "came after the bill was checked; kept in the log, no new bill"})
         return
@@ -354,7 +355,7 @@ def _after_paper(case: Path, sender: str, from_owner: bool, got: str) -> None:
                 (f"Still waiting for {', '.join(SLOT_EN[m] for m in missing)}." if missing else "All three papers are in. Checking the bill now."))
         send_text(sender, text, case, "ack", "Reply to the shop owner on WhatsApp.")
     else:
-        text = (f"धन्यवाद, {SLOT_HI[got]} मिल गया। " +
+        text = (f"धन्यवाद, {SLOT_HI[got]} {GOT_HI[got]}। " +
                 (f"अभी बाकी: {', '.join(SLOT_HI[m] for m in missing)}।" if missing else "सब कागज़ मिल गए। हम बिल जाँच कर जवाब देंगे।"))
         send_text(sender, text, case, "ack", "Reply to our supplier on WhatsApp.")
     if not missing:
@@ -508,12 +509,16 @@ def on_approved(case: Path, result: dict) -> dict | None:
         rec = {"dir": "out", "at": _now(), "to": "supplier", "kind": "final", "status": "not_sent", "note": "the message did not pass the checks"}
         _log(case, rec)
         return rec
-    if any(m.get("kind") == "final" and m.get("status") == "sent" and m.get("text") == rep["text_hi"] for m in st.get("messages", [])):
-        return {"status": "already_sent", "note": "this exact message was already sent; not sent twice"}
-    rec = send_text(phone, rep["text_hi"], case, "final")
-    if rec["status"] == "sent":
-        _set(case, state="done")
-    return rec
+    # fix (live run 3, 2 Dec 2026): two Approve clicks 4 s apart both passed this check before either send was logged,
+    # and the message went out twice. The check and the send now happen under one lock.
+    with _lock:
+        st = _state(case)
+        if any(m.get("kind") == "final" and m.get("status") == "sent" and m.get("text") == rep["text_hi"] for m in st.get("messages", [])):
+            return {"status": "already_sent", "note": "this exact message was already sent; not sent twice"}
+        rec = send_text(phone, rep["text_hi"], case, "final")
+        if rec["status"] == "sent":
+            _set(case, state="done")
+        return rec
 
 
 def _status_update(s: dict) -> None:

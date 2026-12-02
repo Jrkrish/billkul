@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import mimetypes
 import re
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -41,6 +42,9 @@ def _load(case: Path) -> dict:
     return r
 
 
+APPROVE_LOCK = threading.Lock()
+
+
 def _summary(case: Path) -> dict:
     r = _load(case)
     d = r["decision"]
@@ -48,7 +52,16 @@ def _summary(case: Path) -> dict:
             "total": d["invoice"]["total"], "pay": d["payment_voucher"]["amount"], "withheld": d["payment_voucher"]["withheld"],
             "open_questions": len(d["questions"]), "formats": r.get("formats", []),
             "approval": (r["approval"] or {}).get("action"), "handwritten": case.name.endswith(("h", "h2")),
-            "whatsapp": (r["whatsapp"] or {}).get("state")}
+            "whatsapp": (r["whatsapp"] or {}).get("state"), "arrived": _arrived(case.name)}
+
+
+def _arrived(name: str) -> str | None:
+    """'wa_gupta_20261202_114542' -> '2 Dec 11:45' (when the first paper came in on WhatsApp)."""
+    m = re.match(r"^wa_.+_(\d{8})_(\d{4})\d{2}$", name)
+    if not m:
+        return None
+    d, t = m.groups()
+    return f"{int(d[6:8])} {('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())[int(d[4:6]) - 1]} {t[:2]}:{t[2:]}"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -81,7 +94,9 @@ class Handler(BaseHTTPRequestHandler):
                               "error": st.get("error"), "have": whatsapp.slots(c)})
             return self._json(items)
         if path == "/api/cases":
-            cases = sorted(p for p in CASES.iterdir() if p.is_dir() and (p / "out" / "result.json").exists())
+            done = [p for p in CASES.iterdir() if p.is_dir() and (p / "out" / "result.json").exists()]
+            # live WhatsApp bills first, newest on top; then the sample papers
+            cases = sorted((p for p in done if p.name.startswith("wa_")), reverse=True) +                 sorted(p for p in done if not p.name.startswith("wa_"))
             return self._json([_summary(c) for c in cases])
         m = re.match(r"^/api/case/([a-z0-9_]+)$", path)
         if m and (case := _case(m.group(1))):
@@ -114,7 +129,13 @@ class Handler(BaseHTTPRequestHandler):
             (out / "approval.json").unlink(missing_ok=True)
             redecide(case, {}, background_reply=True)
             return self._json(_load(case))
-        # approve / reject
+        # approve / reject: one decision per bill (fix, live run 3: a second click approved and sent again)
+        with APPROVE_LOCK:
+            if (out / "approval.json").exists():
+                return self._json({"error": "This bill is already decided. Use 'Undo answers and decision' to decide again."}, 409)
+            return self._decide(case, out, body)
+
+    def _decide(self, case: Path, out: Path, body: dict):
         r = _load(case)
         d = r["decision"]
         action = body.get("action")
