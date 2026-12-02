@@ -52,7 +52,7 @@ def catalog() -> list[dict]:
 
 @lru_cache(maxsize=1)
 def rules() -> dict:
-    return yaml.safe_load(open(SEED / "rules.yaml", encoding="utf-8"))
+    return yaml.safe_load((SEED / "rules.yaml").read_text(encoding="utf-8"))
 
 
 def _embed(texts: list[str]) -> np.ndarray:

@@ -53,11 +53,19 @@ def ogg_mark_end(data: bytes) -> bytes:
     return data[:i] + bytes(page)
 
 
-def _whisper(data: bytes, fmt: str, language: str) -> dict:
+# Whisper prompt (SIE `instruction`): shop words only, never a deal's numbers. Probe on the 4 live clips, 2 Dec 2026:
+# it fixed every misheard product name and kept the clean note clean, but fixed 0 of 3 wrong numbers. Fixed here
+# before voice set D was scored; whether Billkul uses it is decided by that measurement.
+ASR_PROMPT = "किराना ऑर्डर: टाटा नमक, मैगी, पारले जी, सर्फ। दस बैग, बीस पेटी, पचास कार्टन। वाला रेट, पिछली बार वाला रेट।"
+
+
+def _whisper(data: bytes, fmt: str, language: str, prompt: str | None = None) -> dict:
     opts = {"timestamp_granularities": ["segment"], "language": language}
-    return sie.cached("asr", MODELS["asr"], {"audio": sie.digest(data), "opts": opts},
+    key = {"audio": sie.digest(data), "opts": opts, **({"prompt": prompt} if prompt else {})}
+    kw = {"instruction": prompt} if prompt else {}
+    return sie.cached("asr", MODELS["asr"], key,
                       lambda: sie.client().extract(MODELS["asr"], Item(id="voice", audio={"data": data, "format": fmt}),
-                                                   options=opts, provision_timeout_s=sie.WAIT_S))
+                                                   options=opts, provision_timeout_s=sie.WAIT_S, **kw))
 
 
 def _segments(reply: dict) -> tuple[str, list[dict]]:
@@ -68,15 +76,15 @@ def _segments(reply: dict) -> tuple[str, list[dict]]:
     return text.strip(), segs
 
 
-def read_voice(path: Path) -> dict:
+def read_voice(path: Path, prompt: str | None = None) -> dict:
     """Transcribe twice: Hindi hint (Devanagari, best for numbers/terms) and English hint (Roman Hinglish,
     best for brand names). Measured 30 Nov: hint 'hi' WER 15.7% vs 21.5% without a hint (FLEURS, 20 clips)."""
     data = path.read_bytes()
     fmt = AUDIO_FORMATS.get(path.suffix.lower(), "wav")
     if fmt == "ogg":
         data = ogg_mark_end(data)
-    hi_text, hi_segs = _segments(_whisper(data, fmt, "hi"))
-    en_text, _ = _segments(_whisper(data, fmt, "en"))
+    hi_text, hi_segs = _segments(_whisper(data, fmt, "hi", prompt))
+    en_text, _ = _segments(_whisper(data, fmt, "en", prompt))
     return {"kind": "voice", "source": path.name, "text": hi_text, "text_roman": en_text, "segments": hi_segs}
 
 

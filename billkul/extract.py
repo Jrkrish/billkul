@@ -13,7 +13,7 @@ import json
 import re
 import unicodedata
 
-from . import sie
+from . import numbers, sie
 
 LLM = "Qwen/Qwen3.8-27B-FP8"
 
@@ -111,17 +111,40 @@ def extract_agreement(read: dict, supplier_name: str | None = None) -> dict:
         task += (f" The supplier is {supplier_name} (known from the chat contact), so a person-like word that is not "
                  "the supplier is probably part of a product name.")
     rec = _llm_json(task, source, AGREEMENT_SCHEMA)
-    src_nums = numbers_in(source)
+    check_agreement_numbers(rec, source)
+    rec["evidence_found"] = evidence_ok(rec.get("evidence", ""), source)
+    rec["source"] = read["source"]
+    return rec
+
+
+def check_agreement_numbers(rec: dict, source: str) -> dict:
+    """fix (2 Dec 2026, after reading set C): the model turned spoken number words into wrong digits ("pachees" 25
+    -> 50, "tees" 30 -> 3, "bees" 20 -> 2). Code now reads the numbers (billkul/numbers.py):
+    - a qty the code can't find in the source is replaced by the one count written next to a unit (peti, carton,
+      bori...) in the line's own quote, when the quote is really in the source and that count is unambiguous;
+    - any qty or rate still not found in the source is recorded per line (`number_issues`), and the decision
+      step asks the owner instead of using it."""
     issues = []
     for ln in rec["lines"]:
         ln["evidence_found"] = evidence_ok(ln.get("evidence", ""), source)
+        ln["number_issues"] = []
+        q = ln.get("qty")
+        if q is not None and not numbers.present(q, source):
+            first = re.split(r"\.\.\.|…", ln.get("evidence") or "")[0]
+            counts = numbers.counts_by_unit(first) if ln["evidence_found"] else []
+            if len(counts) == 1:
+                ln["qty_model"], ln["qty"], ln["qty_fixed_by_code"] = q, counts[0], True
+            elif not counts:
+                # no count next to a unit in the line's own words: the model's number is not a stated term (set C c10:
+                # it invented "1"). Dropped, not used and not asked: the challan gives the quantity received.
+                ln["qty_model"], ln["qty"], ln["qty_dropped_not_stated"] = q, None, True
         for field in ("qty", "rate"):
             v = ln.get(field)
-            if v is not None and float(v) not in src_nums and not _hindi_number_present(v, source):
-                issues.append(f"{field} {v} for '{ln['item_text']}' not found in the source text")
-    rec["evidence_found"] = evidence_ok(rec.get("evidence", ""), source)
+            if v is not None and not numbers.present(v, source):
+                msg = f"{field} {v:g} for '{ln['item_text']}' not found in the source text"
+                ln["number_issues"].append(field)
+                issues.append(msg)
     rec["issues"] = issues
-    rec["source"] = read["source"]
     return rec
 
 

@@ -1,0 +1,29 @@
+{
+  "about": "Voice set D: 24 Hinglish deal lines recorded by one speaker (the developer, not a fluent Hindi speaker) as real WhatsApp voice notes. Written and hashed in eval/FROZEN.txt BEFORE recording. N = natural lines, T = deliberately tricky numbers (adversarial half: 15/50, 14/40, 16/60, 55/50, ten/das, English vs Hindi number words, a rate next to a past rate). Each line has a bill scenario so the full decision is scored: the challan always shows the spoken qty; the bill shows the spoken qty and either the spoken rate (pay) or a higher rate (hold).",
+  "lines": [
+    {"id": "N01", "say": "Gupta ji, Maggi barah wala bees peti bhej dijiye, chaar sau pandrah wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-MAG-12", "qty": 20, "rate": 415, "bill_rate": 425},
+    {"id": "N02", "say": "Gupta ji, Tata Tea Gold paanch peti bhejna, rate paanch sau bees.", "supplier": "SUP-GUPTA", "sku": "SKU-TTG-1K", "qty": 5, "rate": 520, "bill_rate": 520},
+    {"id": "N03", "say": "Mehta ji, Fortune tel pandrah litre wala barah tin, rate ikkees sau pachaas.", "supplier": "SUP-MEHTA", "sku": "SKU-FOR-15L", "qty": 12, "rate": 2150, "bill_rate": 2190},
+    {"id": "N04", "say": "Agrawal ji, Surf Excel ek kilo pandrah peti, gyarah sau assi ka rate.", "supplier": "SUP-AGRAWAL", "sku": "SKU-SRF-1K", "qty": 15, "rate": 1180, "bill_rate": 1180},
+    {"id": "N05", "say": "Gupta ji, Aashirvaad aata das kilo wala tees katta, chaar sau pachpan rate.", "supplier": "SUP-GUPTA", "sku": "SKU-AAS-10K", "qty": 30, "rate": 455, "bill_rate": 465},
+    {"id": "N06", "say": "Gupta ji, Parle-G bada pachchees carton, chaar sau adtees wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-PGB-800", "qty": 25, "rate": 438, "bill_rate": 438},
+    {"id": "N07", "say": "Gupta ji, Lifebuoy sabun das peti, chhah sau chaalis rate.", "supplier": "SUP-GUPTA", "sku": "SKU-LFB-125", "qty": 10, "rate": 640, "bill_rate": 660},
+    {"id": "N08", "say": "Khan bhai, cheeni pachaas kilo wali chhah bori, do hazaar pachaas rate.", "supplier": "SUP-KHAN", "sku": "SKU-SGR-50K", "qty": 6, "rate": 2050, "bill_rate": 2050},
+    {"id": "N09", "say": "Gupta ji, Red Label chai ek kilo aath peti, chaar sau assi rate.", "supplier": "SUP-GUPTA", "sku": "SKU-RLB-1K", "qty": 8, "rate": 480, "bill_rate": 490},
+    {"id": "N10", "say": "Gupta ji, Haldiram bhujia barah carton, gyarah sau pachaas rate.", "supplier": "SUP-GUPTA", "sku": "SKU-HLD-500", "qty": 12, "rate": 1150, "bill_rate": 1150},
+    {"id": "N11", "say": "Gupta ji, Amul ghee ek litre chaar peti, rate baasath sau.", "supplier": "SUP-GUPTA", "sku": "SKU-AML-1L", "qty": 4, "rate": 6200, "bill_rate": 6300},
+    {"id": "N12", "say": "Gupta ji, Dairy Milk saat carton, attharah sau wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-CDM-55", "qty": 7, "rate": 1800, "bill_rate": 1800},
+    {"id": "T01", "say": "Gupta ji, Tata namak das bori, two fifty five rate.", "supplier": "SUP-GUPTA", "sku": "SKU-TSL-1K", "qty": 10, "rate": 255, "bill_rate": 265},
+    {"id": "T02", "say": "Gupta ji, Tata namak das bori, do sau pachpan wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-TSL-1K", "qty": 10, "rate": 255, "bill_rate": 265},
+    {"id": "T03", "say": "Gupta ji, Maggi barah wala pandrah peti, chaar sau attharah rate.", "supplier": "SUP-GUPTA", "sku": "SKU-MAG-12", "qty": 15, "rate": 418, "bill_rate": 418},
+    {"id": "T04", "say": "Gupta ji, Maggi barah wala pachaas peti, chaar sau attharah rate.", "supplier": "SUP-GUPTA", "sku": "SKU-MAG-12", "qty": 50, "rate": 418, "bill_rate": 425},
+    {"id": "T05", "say": "Gupta ji, Kurkure chaudah carton, chaar sau chaalis rate.", "supplier": "SUP-GUPTA", "sku": "SKU-KUR-90", "qty": 14, "rate": 440, "bill_rate": 440},
+    {"id": "T06", "say": "Gupta ji, Kurkure chaalis carton, chaar sau chaalis rate.", "supplier": "SUP-GUPTA", "sku": "SKU-KUR-90", "qty": 40, "rate": 440, "bill_rate": 450},
+    {"id": "T07", "say": "Gupta ji, Lux sabun solah peti, saat sau bees rate.", "supplier": "SUP-GUPTA", "sku": "SKU-LUX-150", "qty": 16, "rate": 720, "bill_rate": 720},
+    {"id": "T08", "say": "Gupta ji, Lux sabun saath peti, saat sau bees rate.", "supplier": "SUP-GUPTA", "sku": "SKU-LUX-150", "qty": 60, "rate": 720, "bill_rate": 740},
+    {"id": "T09", "say": "Gupta ji, Wheel powder ten peti, eight sixty rate.", "supplier": "SUP-GUPTA", "sku": "SKU-WHL-1K", "qty": 10, "rate": 860, "bill_rate": 860},
+    {"id": "T10", "say": "Gupta ji, Colgate do sau gram pachpan peti, terah sau pachaas rate.", "supplier": "SUP-GUPTA", "sku": "SKU-CLG-200", "qty": 55, "rate": 1350, "bill_rate": 1380},
+    {"id": "T11", "say": "Mehta ji, Saffola Gold ek litre nau peti, unnees sau nabbe rate.", "supplier": "SUP-MEHTA", "sku": "SKU-SAF-1L", "qty": 9, "rate": 1990, "bill_rate": 1990},
+    {"id": "T12", "say": "Mehta ji, Fortune tel pandrah litre wala barah tin, ikkees sau nabbe rate.", "supplier": "SUP-MEHTA", "sku": "SKU-FOR-15L", "qty": 12, "rate": 2190, "bill_rate": 2230}
+  ]
+}

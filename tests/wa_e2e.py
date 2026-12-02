@@ -35,6 +35,7 @@ os.environ.update({"WA_API_BASE": f"http://127.0.0.1:{FAKE}", "WA_GRAPH_VERSION"
 TWILIO = os.environ.get("PROVIDER") == "twilio"
 PUBLIC = "https://example-tunnel.trycloudflare.com"
 os.environ["WA_PROVIDER"] = "twilio" if TWILIO else "meta"  # never inherit the real whatsapp.env choice
+os.environ["WA_CAPTURE_DIR"] = ""  # never inherit test-recording mode from whatsapp.env
 if TWILIO:
     os.environ.update({"WA_PROVIDER": "twilio", "TWILIO_ACCOUNT_SID": "ACtest", "TWILIO_AUTH_TOKEN": "tw-secret",
                        "TWILIO_WHATSAPP_FROM": "+14155238886", "WA_PUBLIC_URL": PUBLIC, "TWILIO_API_BASE": f"http://127.0.0.1:{FAKE}"})

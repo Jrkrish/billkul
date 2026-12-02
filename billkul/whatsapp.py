@@ -288,6 +288,26 @@ def _supplier_for_owner(msg: dict) -> str | None:
     return _state(cases[-1])["supplier_id"] if cases else None
 
 
+def _capture(sender: str, msg: dict, entry: dict) -> None:
+    """Test-recording mode (WA_CAPTURE_DIR set): a voice note from a known number is saved, numbered in arrival
+    order, through the same Meta download path as a live deal. No bill is opened. Used to record voice set D."""
+    folder = Path(cfg()["WA_CAPTURE_DIR"])
+    folder.mkdir(parents=True, exist_ok=True)
+    with _lock:
+        n = len(list(folder.glob("*.ogg"))) + 1
+        try:
+            data, mime = download_media(msg["audio"]["id"])
+        except Exception as e:  # noqa: BLE001
+            _log(None, {**entry, "note": f"capture download failed: {type(e).__name__}"})
+            return
+        name = f"{n:02d}.ogg"
+        (folder / name).write_bytes(data)
+        with (folder / "arrivals.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"n": n, "file": name, "wa_id": msg.get("id"), "at": entry["at"], "mime": mime,
+                                 "bytes": len(data)}) + "\n")
+    send_text(sender, f"Billkul test mode: recording {n} saved.", None, "ack", "Reply to the developer recording a test set.")
+
+
 def handle(msg: dict) -> None:
     sender = _digits(msg.get("from", ""))
     who = contacts().get(sender)
@@ -296,6 +316,8 @@ def handle(msg: dict) -> None:
     if not who:
         _log(None, {**entry, "note": "number not in WA_CONTACTS; ignored"})
         return
+    if cfg().get("WA_CAPTURE_DIR") and msg.get("type") == "audio":
+        return _capture(sender, msg, entry)
     if who == "owner" and msg.get("type") == "text":  # "ok", "thanks": never a new bill; keep it in the latest log
         _log(_latest_case(), {**entry, "text": (msg.get("text") or {}).get("body", ""), "note": "owner text, kept in the log"})
         return

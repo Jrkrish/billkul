@@ -102,3 +102,48 @@ adbb8f34534aace11f5a9d8c6193ce97e20bcc72de615a4700953bbeb78c0406 *eval/setC/resu
 713ee55937726b3152958e65cb6c257f5008b490091cacad49e1a54e404a01ad *tests/wa_e2e.py
 # 2026-12-02T17:50:24+05:30: demo cases/case03/out/result.json rebuilt with the current code (same decision, hold 100; message now says 'As usual' for credit days the deal did not state; passed every check).
 b7d1c371f301024dda5f6e4e16608a8ed9fd226c95758846480323764e3734d0 *cases/case03/out/result.json
+# 2026-12-02T21:11:35+05:30: voice set D labels written BEFORE any recording (24 lines, 12 natural + 12 deliberately tricky; one speaker). Code at this point is commit 454d1f0.
+3bc663c209108c5d77d236e1303f135e0f13428a879cf2f1f79744191a389e21 *eval/voiceD/lines.json
+# 2026-12-02T21:33:16+05:30: AFTER the voice set D labels were hashed, BEFORE any recording was scored:
+#   new billkul/numbers.py: plain-code reader for Hinglish/Hindi number words (Roman + Devanagari, sau/hazaar, saadhe/dedh/dhai, English 'two fifty five'). Reason: on set C, Qwen3.8 turned number words into wrong digits (pachees 25->50, tees 30->3, bees 20->2, das 10->1, chhe 6->3).
+#   extract.py: a deal qty not readable in the source is replaced by the single count written next to a unit in the line's own quote, dropped if the quote has no count, otherwise flagged; decide.py asks the owner for any flagged qty/rate (the quote check now gates).
+#   whatsapp.py: WA_CAPTURE_DIR test-recording mode (saves voice notes, opens no bill).
+#   Re-runs (cached model calls, so only this code changed): A 26/26 decisions, 19/19 exact, terms 130->132/136; B 16/16, 12/12, terms 98->101/106; C 14/16, 9/11 (unchanged), terms 88->93/100; Rs 0 overpaid on all. 9 demo deals unchanged. tests/test_offline.py (8 tests) and wa_e2e (Meta + Twilio) PASS.
+bf44412b48af060e786fd253405d81ab69a5fafd68bbe9f8ef46e89a0a87040e *billkul/numbers.py
+43f8457811fe6422e21660f0970211cb5c71286bf60a5e53eee28774ebc5de28 *billkul/extract.py
+2043139dc8333e6540e77e876a228855e9773937281b7af7905d416164f85c34 *billkul/decide.py
+440387995d81e20a69052a9c8e826c29d05435839c1b68188c0f9a48fdb4c5f3 *billkul/whatsapp.py
+ac7e6cf0abeb010eee4d40342b4564405ba87f168e15f33706a0e009f46dd655 *billkul/match.py
+dd92fd1cacda7ddbac37a9e05b5263e88271133df6d764e350adbc506ed94212 *tests/test_offline.py
+18e3a27dda04f18cdd21442de6e09108737317fd94fca8e75ee01b566f16c428 *tests/wa_e2e.py
+c804d8e8938ea1e9baf65621b853c34a56f9f519ff8d20a26765c9b9cbffa919 *eval/results_numbers_2dec.json
+d29f8f96f071fcc88c14282810adb93267a307110911c9528652e838022c1569 *eval/setB/results_numbers_2dec.json
+ba250dbabebd0ec82ba0bab7f8f545f54f0918f9c92db4f6cc691cb535b22383 *eval/setC/results_numbers_2dec.json
+# 2026-12-02T21:37:39+05:30: voice set D scorer and the Whisper prompt fixed BEFORE any recording arrived (readers.ASR_PROMPT; read_voice(prompt=None) default unchanged).
+66b350ff149224d9234d03cb8b482db2ebfc0572e63c88da917d56e4bf45a044 *eval/voice_eval.py
+95444a78cc8cbe7f845c8aaa9d73261edaf490b30ddf87f881e8f8beae5b096d *billkul/readers.py
+# 2026-12-02T22:15:14+05:30: voice set D recordings received (24 WhatsApp voice notes, 21:46-22:13), hashed before scoring:
+48a636d58122724d07825c0a65fc679b41f9d7d35de861e9e2723b9d7b6fdc08 *eval/voiceD/audio/01.ogg
+f31fed930217ddba2d693b6263cafd943b6da5b61bc5ca08abcd10a9c7b71523 *eval/voiceD/audio/02.ogg
+bfa6103976d50c1b6d2f2f233fc430b04cf120479937873c0e496d68ce98edcc *eval/voiceD/audio/03.ogg
+972d1e717a6334ead46dd732894eb6ca208117f2f88154c4504ea2ee944803f6 *eval/voiceD/audio/04.ogg
+51f7f923a498a894d6cf7436353f02cb43542e64f37a7c8d166972310f0a8f39 *eval/voiceD/audio/05.ogg
+9ca3e625a962ddacaebc6330d37b4cde2fd3393e31bb430c4331f1e35ac4009f *eval/voiceD/audio/06.ogg
+56b7f3ec23185abe5fa7fb1e60ea8195cfcd4e587d59b76f127374708c185236 *eval/voiceD/audio/07.ogg
+38bd4d241499f42411b9c14e41db580b9d08465ad451bb602dc9fae3e79f86b7 *eval/voiceD/audio/08.ogg
+03af2b4cb0de99476d84dfbd9c3c1ecba53a7c0ad52c28f0185cfd6f4beaaa11 *eval/voiceD/audio/09.ogg
+e87c366b0cfad071336604daf17da478402be9e35bee472f5c6d7cfc8695d78a *eval/voiceD/audio/10.ogg
+afdcc3426a53b4f24425247526bb8d788237978d38d71b317d12921fc9a59669 *eval/voiceD/audio/11.ogg
+284978f401de34791f725706a339c5fce0120a3f99637559e7351bfcd109fb47 *eval/voiceD/audio/12.ogg
+98f72f7aa13751d0ca76edaa39acd6ac9916603404fe34492b4c03f2218f223c *eval/voiceD/audio/13.ogg
+81d5bb4800b401b3c72abcc20229e876118268d8dd8be462815486cfa23d968b *eval/voiceD/audio/14.ogg
+560fc8e7748e0f5ed3fa3dddb21cd886e50f0dcf618af05692cb8d412efb0b1c *eval/voiceD/audio/15.ogg
+1e03f4003ee469aa7d5accd04f8f8a9c78b285c3f4674c924d1a865f8044f589 *eval/voiceD/audio/16.ogg
+64382c39f3229b3b5b4556a44538a397779aed5e0045f24d22f735ed2acfcdf0 *eval/voiceD/audio/17.ogg
+cc6d6749137cdbbabeec7002c6bf5331f11f906bd65e1706110b3c7330e95503 *eval/voiceD/audio/18.ogg
+6dcf744e3894c9072620c630322e36656befb764a587b572dcfe5e9fa5057cca *eval/voiceD/audio/19.ogg
+74e784de6fce3d1993ca99f985c80636c5a7178ad73d08fa0ead29a489a583b8 *eval/voiceD/audio/20.ogg
+a0a051bb693b3aac1f7e5dcb4eda13201b2ce26e6eeff39d35272db597f0c9f9 *eval/voiceD/audio/21.ogg
+b3703c7b31d0239f08f8ec7d9cab9209db9953a2faf25e95a52cc23ab7e0e388 *eval/voiceD/audio/22.ogg
+4d202e611adfcf8d1a93ab41d340d3a6b01f3ffb04f08c60d198db5a5c5de53a *eval/voiceD/audio/23.ogg
+a1c0dd7402962356a12cf0894a7ed3a456275727b47684304950b32895c113c7 *eval/voiceD/audio/24.ogg

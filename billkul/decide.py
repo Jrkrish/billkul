@@ -30,11 +30,13 @@ def _date(s: str | None) -> dt.date | None:
 
 
 def suppliers() -> dict[str, dict]:
-    return {r["supplier_id"]: r for r in csv.DictReader(open(SEED / "suppliers.csv", encoding="utf-8"))}
+    with open(SEED / "suppliers.csv", encoding="utf-8") as fh:
+        return {r["supplier_id"]: r for r in csv.DictReader(fh)}
 
 
 def history() -> list[dict]:
-    return list(csv.DictReader(open(SEED / "purchase_history.csv", encoding="utf-8")))
+    with open(SEED / "purchase_history.csv", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
 
 
 def last_rates(supplier_id: str, sku: str, before: dt.date, window_days: int) -> list[dict]:
@@ -165,6 +167,19 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
             check("deal_paired", False, f"{L['name']}: waiting for the owner to pair it with a deal line", ev)
             continue
         not_ordered = False
+        # fix (2 Dec 2026): a qty or rate the model returned that code cannot read in the deal's own words is not used;
+        # the owner is asked for it (extract.check_agreement_numbers). Before this, the check was recorded but ignored.
+        if a and a.get("number_issues"):
+            a = dict(a)
+            for field in a["number_issues"]:
+                said = a.get("evidence") or a.get("item_text")
+                ans = ask(f"deal_{field}:{sku}",
+                          f"The deal for {L['name']}: Billkul read {field} {a.get(field):g}, but that number is not in the words "
+                          f"of the deal (\"{said}\"). What {field} was agreed?", "number", [])
+                check(f"deal_{field}_read", ans is not None,
+                      f"{L['name']}: {field} {a.get(field):g} not found in the deal's words" + (f" -> owner: {ans}" if ans is not None else ""), ev)
+                a[field] = float(ans) if ans is not None else a.get(field)
+            L["agreed"] = a
         if not a:
             ans = ask(f"ordered:{sku}", f"{L['name']} is on the bill but not in the agreement. Was it ordered?", "yes_no", ["yes", "no"])
             check("ordered", ans == "yes", f"{L['name']} billed but no agreement found" + (f" -> owner says {ans}" if ans else ""), ev)

@@ -125,7 +125,7 @@ Following Superlinked's own advice: plain code does the lookups and sums, small 
 - The guard model checks the English draft and the Hindi text, in response mode, strictly: "Controversial" counts as unsafe.
 - The translation is checked for every number, and for numbers swapped between roles (this caught "we *accepted* ₹420" instead of "we *agreed* ₹420").
 - The Hindi may contain only Devanagari and plain English letters: Qwen3.8 sometimes slipped in a Punjabi vowel sign or a Cyrillic letter, which no number check catches. The fixed glossary phrases are restored if a vowel sign is dropped, and "including GST" must not come back as "excluding".
-- The model must quote its evidence, and every quote and number it returns is checked against the source text and saved with the result. These checks are recorded but do not yet block a decision on their own (corrected on 2 Dec 2026; an earlier version of this README said they did).
+- **Numbers are read by code, not taken from the model.** `billkul/numbers.py` reads Hindi and Hinglish number words in Roman and Devanagari ("do sau pachpan", "ikkees sau nabbe", "दो सौ पचपन", "two fifty five"). A deal quantity the model got wrong is replaced by the count written next to a unit in its own quote; a number that still isn't in the deal's words is not used, and the owner is asked. (Until 2 Dec these checks were recorded but ignored, and an earlier version of this README wrongly said they blocked decisions.)
 - A deal line that matches no catalogue item is never dropped: the owner sees its terms and says which bill item it is.
 - A rate heard in a voice note that matches no recent bill and not the new bill is confirmed by the owner, who can play the note (speech-to-text once heard 255 as 250).
 - WhatsApp: every incoming call must carry Meta's signature; unknown numbers are ignored; a message about money is sent only after approval, and once (since the 2 Dec fix: before it, a double click sent it twice).
@@ -154,6 +154,28 @@ Measured with an independent, synthetic test set. The method protects against gr
 **Billkul's two misses on set C** (c01 Maggi, c14 Parle-G): it was only about 50% sure that an item name on the bill or slip was the catalogue item, so it **asked a person to confirm the item** instead of holding. The claim it had computed was exactly right (₹84.00 and ₹141.60), but the scorer counts "ask" as wrong when the answer is "hold", and so do we. No money would have moved without a person.
 
 **Hindi messages on set C:** all **10 messages Billkul drafted** passed every check (c01 and c14 produced none, because Billkul asked instead of holding). Four chats on set C mix in Devanagari lines.
+
+**What changed after set C was scored (2 Dec), measured again on all three sets.** Reading set C's mistakes showed Qwen3.8 turning spoken number words into wrong digits: "pachees" (25) became 50, "tees" (30) became 3, "bees" (20) became 2. The decisions survived, because the money uses the challan's count, but the deal terms were wrong. With numbers read by code (model calls reused from cache, so only the code changed):
+
+| Set | Decisions right | Exact amount | Deal terms right | Overpaid |
+| --- | --- | --- | --- | --- |
+| A | 26/26 | 19/19 | 130 → **132**/136 | ₹0 |
+| B | 16/16 | 12/12 | 98 → **101**/106 | ₹0 |
+| C | 14/16 (same) | 9/11 (same) | 88 → **93**/100 | ₹0 |
+
+This is measured on sets already seen, so it is a check that nothing broke, not a fresh claim. The headline numbers above stay the frozen ones. A first version of this change dropped set C to 11/16; two of those were bugs in the new reader (fixed) and one was the model inventing a quantity the deal never stated (now dropped, not asked).
+
+**Voice set D: real WhatsApp voice notes (24, one speaker).** The hold-out sets are text chats, so speech was never measured. The developer recorded 24 deal lines as WhatsApp voice notes; the labels, the scorer and every setting were hashed in `eval/FROZEN.txt` before recording. Half the lines are deliberately tricky (15/50, 14/40, 16/60, English vs Hindi number words). Each note decides a bill built from its label.
+
+| | Before 2 Dec fixes | Numbers read by code | + Whisper word prompt |
+| --- | --- | --- | --- |
+| Quantity heard right | 11/24 | 11/24 | 8/24 |
+| Rate heard right | 7/24 | 7/24 | 5/24 |
+| Decided right, no question | 9/24 | 8/24 | 4/24 |
+| Asked first (safe) | 7/24 | 10/24 | 15/24 |
+| **Decided wrong without asking** | **8/24** | **6/24** | **5/24** |
+
+Plainly: **speech-to-text is the weakest link.** Whisper heard the sounds of the numbers but spelled them as spoken in this speaker's accent ("चार सव पन्रा" for chaar sau pandrah, 415; "अत्तारा सा" for attharah sau, 1,800), and the model then turned those spellings into wrong digits (1,800 → 800, 6,200 → 2,700). Product names and units were heard correctly, which points away from background noise. A word prompt for Whisper fixed product names in a probe on the live clips but made numbers worse here, so Billkul does not use it. Limits: one speaker who is not a fluent Hindi speaker, 24 notes, half adversarial. Per-note table: `eval/voiceD/RESULTS.md`. The recordings themselves stay private.
 
 **Earlier hold-out, set B (16 deals, run after the set A fixes; before the Hindi-message changes of 1 Dec):**
 
@@ -232,7 +254,7 @@ What going live found, and what changed:
 - **The money message said "as agreed, 30 days' credit"** when the deal never mentioned days (they came from the supplier's usual terms). It now says "as usual".
 - **Twilio** is built in as a second provider (`WA_PROVIDER=twilio`), but its free "Try out WhatsApp" trial was not usable: inbound media sits in Twilio's shared account (HTTP 401/403 on download) and only template messages may be sent (error 21654).
 
-`tests/wa_e2e.py` replays the whole loop against local fakes of Meta's and Twilio's APIs (16 checks each: signatures, unknown numbers, repeat deliveries, the question loop, a vague answer that is asked again, approval, two approvals at the same moment, no double send). Setup: `docs/WHATSAPP_SETUP.md`.
+`tests/test_offline.py` pins the number reader and the three live faults (dropped deal line, misheard voice rate, double send) with hand-made deals and a fake catalogue matcher; it needs no SIE key or network and runs on GitHub Actions on every push. `tests/wa_e2e.py` replays the whole loop against local fakes of Meta's and Twilio's APIs (16 checks each: signatures, unknown numbers, repeat deliveries, the question loop, a vague answer that is asked again, approval, two approvals at the same moment, no double send). Setup: `docs/WHATSAPP_SETUP.md`.
 
 ## Run it
 Needs [uv](https://docs.astral.sh/uv/) and an SIE Serverless key ([console.superlinked.com](https://console.superlinked.com)).
@@ -258,19 +280,23 @@ The first call to a cold model can take a few minutes; `uv run python -m scripts
 | `billkul/match.py` | catalogue matching with confidence and "no match" |
 | `billkul/decide.py` | the call, in plain Python; answerable questions |
 | `billkul/reply.py` | guarded Hindi message with number and role checks |
+| `billkul/numbers.py` | Hindi/Hinglish number words read by code (Roman, Devanagari, English) |
 | `billkul/whatsapp.py` | WhatsApp in and out (Meta Cloud API or Twilio): webhook, media, one bill per supplier, the supplier question loop |
 | `billkul/server.py`, `web/index.html` | approval screen (standard library only), with the WhatsApp inbox and conversation |
 | `billkul/tally.py` | debit note → TallyPrime import XML (draft format; test on a copy company) |
 | `data/seed/` | catalogue (40 items with Hindi and invoice-style names), suppliers, purchase history, rules |
 | `cases/` | 5 demo deals + 4 with real handwritten challans |
 | `eval/` | baselines, the independent test sets A, B and C, scorer, `FROZEN.txt` (hashes taken before each test set existed) |
+| `tests/test_offline.py` | offline regression tests (no key, no network), run by GitHub Actions |
 | `tests/wa_e2e.py` | WhatsApp loop against fake Meta and Twilio APIs |
+| `eval/voice_eval.py`, `eval/voiceD/` | voice set D: labels, scorer and results (recordings kept private) |
 | `scripts/` | warm-up, Meta webhook re-point, Hindi message check over all deals, case and eval rendering |
 | `docs/WHATSAPP_SETUP.md` | connecting a Meta app or Twilio |
 
 ## Honest limits
 - Synthetic suppliers, catalogue, bills and most challans. Voice notes and 4 challans are real but role-played.
 - Handwritten Hindi script, noisy phone-call audio and long multi-party threads are not tested yet.
+- **Spoken money numbers are unreliable.** On 24 real voice notes (one speaker), Whisper got the rate right on 7 and Billkul still decided wrong without asking on 6; see voice set D.
 - A rate heard in a voice note has no second source. Billkul asks the owner when the heard rate matches neither a recent bill from that supplier nor the new bill. A mishearing that lands on one of those rates, or on an item with no purchase history, still passes, and then the owner's approval of the transcript is the only check. The hold-out sets use text chats only, so voice-number errors are not measured.
 - Live WhatsApp has run one deal (four times, on 1 and 2 Dec), from one phone (the developer's, playing the supplier), on Meta's test number, which can message at most 5 registered phones. Speech-to-text got a quantity or rate wrong in 3 of the 4 voice notes; that is the weakest link found so far. The laptop needs a tunnel for the webhook.
 - The Meta business is not verified and has no payment method, so Billkul can only reply inside WhatsApp's 24-hour window after the supplier writes. A money message approved more than 24 hours later would need a template and is not sent.

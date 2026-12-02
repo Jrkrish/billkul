@@ -12,3 +12,5 @@ whatsapp.env
 
 # live WhatsApp cases hold real voice notes and phone numbers: kept private
 cases/wa_*/
+# voice set D recordings: the developer's voice, private until he decides
+eval/voiceD/audio/
