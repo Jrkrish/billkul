@@ -9,3 +9,6 @@ cases/*/out/*
 
 PROGRESS.md
 whatsapp.env
+
+# live WhatsApp cases hold real voice notes and phone numbers: kept private
+cases/wa_*/
