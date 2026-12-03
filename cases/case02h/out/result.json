@@ -28,7 +28,7 @@
       "kind": "photo",
       "source": "challan.jpg",
       "text": "Gupta Traders\nChallan No: 521\nTo: Sharma Kirana\nParle G Bada - 25 carton\nDt: 29/11/26\nSign Ramesh",
-      "markdown": "Gupta Traders\n\nChallan No: 521\n\nTo: Sharma Kirana  \nParle G Bada - 25 carton\n\nDt: 29/11/26\n\nSign Ramesh"
+      "markdown": "Gupta Traders\n\nChallan No: 521\n\nTo: Sharma Kirana  \nParle G Bada - 25 carton  \nDt: 29/11/26  \nSign Ramesh"
     },
     "invoice": {
       "kind": "pdf",
@@ -52,16 +52,17 @@
             440,
             430
           ],
-          "evidence": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
-          "evidence_found": true
+          "evidence": "25 कार्टुन चाहिए आपने 440 बोलता ना तोड़ा कम करिये चालिये 430 फाइनल",
+          "evidence_found": true,
+          "number_issues": []
         }
       ],
       "credit_days": 15,
       "freight_by": "not_mentioned",
       "gst": "extra",
-      "evidence": "उदार 15 दिन का चलेगा जी एस्टी अलग",
-      "evidence_found": true,
+      "evidence": "उदार 15 दिन का चलेगा जी एसटी अलग",
       "issues": [],
+      "evidence_found": true,
       "source": "agreement.wav"
     },
     "challan": {
@@ -134,8 +135,9 @@
             440,
             430
           ],
-          "evidence": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "evidence": "25 कार्टुन चाहिए आपने 440 बोलता ना तोड़ा कम करिये चालिये 430 फाइनल",
           "evidence_found": true,
+          "number_issues": [],
           "match": {
             "verdict": "matched",
             "sku": "SKU-PGB-800",
@@ -144,7 +146,54 @@
             "why": [
               "name/alias/invoice code matches",
               "size word matches"
-            ]
+            ],
+            "query": "Parle Bada Wala (पार ली बड़ा वाला)",
+            "candidates": [
+              {
+                "sku": "SKU-PGB-800",
+                "name": "Parle-G Biscuits 800g",
+                "retrieval": 0.707,
+                "reranker": 0.989,
+                "final": 1.239,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "size word matches"
+                ]
+              },
+              {
+                "sku": "SKU-MON-75",
+                "name": "Parle Monaco Biscuits 75g",
+                "retrieval": 0.445,
+                "reranker": 0.324,
+                "final": 0.324,
+                "why": []
+              },
+              {
+                "sku": "SKU-PGS-100",
+                "name": "Parle-G Biscuits 100g",
+                "retrieval": 0.536,
+                "reranker": 0.502,
+                "final": 0.202,
+                "why": [
+                  "size word conflicts"
+                ]
+              },
+              {
+                "sku": "SKU-MAG-12",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+                "retrieval": 0.441,
+                "reranker": 0.001,
+                "final": 0.001,
+                "why": []
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.915,
+            "reranker": 0.989
           }
         },
         "received": {
@@ -161,7 +210,54 @@
             "why": [
               "name/alias/invoice code matches",
               "size word matches"
-            ]
+            ],
+            "query": "Parle G Bada",
+            "candidates": [
+              {
+                "sku": "SKU-PGB-800",
+                "name": "Parle-G Biscuits 800g",
+                "retrieval": 0.947,
+                "reranker": 0.999,
+                "final": 1.249,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "size word matches"
+                ]
+              },
+              {
+                "sku": "SKU-MON-75",
+                "name": "Parle Monaco Biscuits 75g",
+                "retrieval": 0.497,
+                "reranker": 0.801,
+                "final": 0.801,
+                "why": []
+              },
+              {
+                "sku": "SKU-PGS-100",
+                "name": "Parle-G Biscuits 100g",
+                "retrieval": 0.734,
+                "reranker": 0.996,
+                "final": 0.696,
+                "why": [
+                  "size word conflicts"
+                ]
+              },
+              {
+                "sku": "SKU-SGR-50K",
+                "name": "Sugar (M-30) 50kg bag",
+                "retrieval": 0.574,
+                "reranker": 0.001,
+                "final": 0.001,
+                "why": []
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.448,
+            "reranker": 0.999
           }
         },
         "billed": {
@@ -181,7 +277,58 @@
             "why": [
               "name/alias/invoice code matches",
               "pack size 800g matches"
-            ]
+            ],
+            "query": "PARLE G 800G",
+            "candidates": [
+              {
+                "sku": "SKU-PGB-800",
+                "name": "Parle-G Biscuits 800g",
+                "retrieval": 1.0,
+                "reranker": 1.0,
+                "final": 1.25,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "pack size 800g matches"
+                ]
+              },
+              {
+                "sku": "SKU-PGS-100",
+                "name": "Parle-G Biscuits 100g",
+                "retrieval": 0.85,
+                "reranker": 0.981,
+                "final": 0.581,
+                "why": [
+                  "pack size 800g conflicts with 100g"
+                ]
+              },
+              {
+                "sku": "SKU-MON-75",
+                "name": "Parle Monaco Biscuits 75g",
+                "retrieval": 0.608,
+                "reranker": 0.15,
+                "final": -0.25,
+                "why": [
+                  "pack size 800g conflicts with 75g"
+                ]
+              },
+              {
+                "sku": "SKU-VIM-BAR",
+                "name": "Vim Dishwash Bar 155g",
+                "retrieval": 0.529,
+                "reranker": 0.0,
+                "final": -0.4,
+                "why": [
+                  "pack size 800g conflicts with 155g"
+                ]
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.668,
+            "reranker": 1.0
           }
         },
         "units": {
@@ -212,7 +359,7 @@
         "ok": true,
         "detail": "Parle-G Biscuits 800g: billed 25, received 25",
         "evidence": {
-          "agreed": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "agreed": "25 कार्टुन चाहिए आपने 440 बोलता ना तोड़ा कम करिये चालिये 430 फाइनल",
           "received": "Parle G Bada - 25 carton",
           "billed": "PARLE G 800G"
         },
@@ -223,7 +370,7 @@
         "ok": true,
         "detail": "Parle-G Biscuits 800g: billed ₹430 vs agreed ₹430",
         "evidence": {
-          "agreed": "25 कार्टुन चाहिए आपने 440 बोलाताना तोड़ा कम करिये चालिये 430 फाइनल",
+          "agreed": "25 कार्टुन चाहिए आपने 440 बोलता ना तोड़ा कम करिये चालिये 430 फाइनल",
           "received": "Parle G Bada - 25 carton",
           "billed": "PARLE G 800G"
         },
@@ -234,7 +381,7 @@
         "ok": true,
         "detail": "Bill says 15 days, agreed 15 days",
         "evidence": {
-          "agreed": "उदार 15 दिन का चलेगा जी एस्टी अलग",
+          "agreed": "उदार 15 दिन का चलेगा जी एसटी अलग",
           "billed": "15 days"
         },
         "amount": 0.0
@@ -253,6 +400,7 @@
       "withheld": 0.0,
       "due_date": "2026-12-14",
       "credit_days_used": 15,
+      "credit_days_source": "agreed",
       "status": "draft_waiting_for_approval"
     }
   },
@@ -283,5 +431,155 @@
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 1.6
+  "seconds": 57.2,
+  "trace": {
+    "calls": [
+      {
+        "step": "read invoice",
+        "op": "pdf",
+        "model": "docling",
+        "start_ms": 55,
+        "ms": 4311,
+        "credits": 40.0,
+        "cached": false
+      },
+      {
+        "step": "read agreement",
+        "op": "asr",
+        "model": "openai/whisper-large-v3-turbo",
+        "start_ms": 59,
+        "ms": 23679,
+        "credits": 78.0,
+        "cached": false
+      },
+      {
+        "step": "read challan",
+        "op": "ocr",
+        "model": "lightonai/LightOnOCR-3-4B",
+        "start_ms": 521,
+        "ms": 19057,
+        "credits": 40.0,
+        "cached": false
+      },
+      {
+        "step": "read agreement",
+        "op": "asr",
+        "model": "openai/whisper-large-v3-turbo",
+        "start_ms": 23749,
+        "ms": 15761,
+        "credits": 78.0,
+        "cached": false
+      },
+      {
+        "step": "extract challan",
+        "op": "chat",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 39559,
+        "ms": 4249,
+        "credits": 48.0,
+        "cached": false
+      },
+      {
+        "step": "extract agreement",
+        "op": "chat",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 39559,
+        "ms": 5991,
+        "credits": 114.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 45565,
+        "ms": 1727,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 47341,
+        "ms": 563,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 47906,
+        "ms": 487,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 48422,
+        "ms": 710,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 49137,
+        "ms": 618,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 49770,
+        "ms": 797,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "start_ms": 50574,
+        "ms": 922,
+        "credits": 4.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "mt",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 51500,
+        "ms": 3174,
+        "credits": 72.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "start_ms": 54679,
+        "ms": 599,
+        "credits": 4.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "mt_back",
+        "model": "tencent/Hy-MT2-1.8B",
+        "start_ms": 55282,
+        "ms": 1891,
+        "credits": 120.0,
+        "cached": false
+      }
+    ],
+    "decide_ms": 5010,
+    "run_ms": 57177
+  }
 }

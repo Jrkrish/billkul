@@ -89,6 +89,8 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
     def put(kind: str, text: str, alt: str | None, payload: dict):
         m = (matcher or match)(text, alt)
         payload["match"] = {k: m[k] for k in ("verdict", "sku", "name", "confidence", "why")}
+        # proof for the screen (not used by any decision): top candidates with every score, and the margin
+        payload["match"].update({k: m[k] for k in ("query", "candidates", "thresholds", "margin", "reranker") if k in m})
         if m["verdict"] == "no_match":
             unmatched.append((kind, text, payload))
             return

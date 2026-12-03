@@ -27,7 +27,8 @@ from billkul.extract import check_agreement_numbers, extract_agreement  # noqa: 
 from billkul.readers import ASR_PROMPT, read_voice  # noqa: E402
 from billkul import sie  # noqa: E402
 
-D = ROOT / "eval" / "voiceD"
+SET = __import__("os").environ.get("VOICE_SET", "D").upper()
+D = ROOT / "eval" / f"voice{SET}"
 LABELS = json.loads((D / "lines.json").read_text(encoding="utf-8"))["lines"]
 CAT = {r["sku"]: r for r in csv.DictReader(open(ROOT / "data" / "seed" / "catalog.csv", encoding="utf-8"))}
 SUP = {r["supplier_id"]: r for r in csv.DictReader(open(ROOT / "data" / "seed" / "suppliers.csv", encoding="utf-8"))}
@@ -70,8 +71,9 @@ def as_before(ag: dict) -> dict:
     """Undo today's number code: the model's own qty, no flagged numbers (commit 454d1f0 behaviour)."""
     ag = copy.deepcopy(ag)
     for ln in ag["lines"]:
-        if "qty_model" in ln:
-            ln["qty"] = ln["qty_model"]
+        for f in ("qty", "rate"):
+            if f"{f}_model" in ln:
+                ln[f] = ln[f"{f}_model"]
         ln["number_issues"] = []
     return ag
 
@@ -119,7 +121,7 @@ def main() -> None:
     score = {v: {"all": tally(v), "natural": tally(v, "N"), "tricky": tally(v, "T")} for v in ("before", "after", "prompt")}
     (D / "results.json").write_text(json.dumps({"score": score, "rows": rows, "meter": sie.meter_summary() if hasattr(sie, "meter_summary") else None},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
-    md = ["# Voice set D: real WhatsApp voice notes, one speaker", "",
+    md = [f"# Voice set {SET}: real WhatsApp voice notes, one speaker", "",
           f"{len(rows)} notes scored. Labels were hashed in eval/FROZEN.txt before recording. Speaker: the developer, not a fluent Hindi speaker.", "",
           "| | before (2 Dec morning) | after (numbers read by code) | after + Whisper prompt |", "| --- | --- | --- | --- |"]
     for label, key in (("Quantity heard right", "qty_ok"), ("Rate heard right", "rate_ok"), ("Decided right, no question", "right"),

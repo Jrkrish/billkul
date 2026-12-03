@@ -1,0 +1,17 @@
+{
+  "about": "Voice set E: the fair test of the sound-based number reader, which was built and tuned on voice set D. Written and hashed in eval/FROZEN.txt BEFORE recording, after the reader was finished. Same speaker as D (the developer, not a fluent Hindi speaker), so it measures this speaker's accent only. Products, numbers and word order mostly differ from D (E12 repeats D's sugar rate with a new quantity); some lines put the rate first. Each line has a bill scenario like set D.",
+  "lines": [
+    {"id": "E01", "say": "Gupta ji, rate saat sau pachaas, Tata Tea Gold teen peti bhejo.", "supplier": "SUP-GUPTA", "sku": "SKU-TTG-1K", "qty": 3, "rate": 750, "bill_rate": 760},
+    {"id": "E02", "say": "Gupta ji, Rin powder pachees peti, nau sau assi wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-RIN-1K", "qty": 25, "rate": 980, "bill_rate": 980},
+    {"id": "E03", "say": "Gupta ji, Dettol sabun chhah peti, rate aath sau tees.", "supplier": "SUP-GUPTA", "sku": "SKU-DET-125", "qty": 6, "rate": 830, "bill_rate": 850},
+    {"id": "E04", "say": "Gupta ji, Bournvita aath peti bhej dena, rate solah sau bees.", "supplier": "SUP-GUPTA", "sku": "SKU-BRV-500", "qty": 8, "rate": 1620, "bill_rate": 1620},
+    {"id": "E05", "say": "Gupta ji, Good Day kaju chaalis carton, teen sau saath rate.", "supplier": "SUP-GUPTA", "sku": "SKU-BRT-GD", "qty": 40, "rate": 360, "bill_rate": 372},
+    {"id": "E06", "say": "Gupta ji, Vim bar pandrah peti, rate chhah sau pachpan.", "supplier": "SUP-GUPTA", "sku": "SKU-VIM-BAR", "qty": 15, "rate": 655, "bill_rate": 655},
+    {"id": "E07", "say": "Gupta ji, Nescafe do peti, rate tees sau chaalis.", "supplier": "SUP-GUPTA", "sku": "SKU-NES-50", "qty": 2, "rate": 3040, "bill_rate": 3140},
+    {"id": "E08", "say": "Gupta ji, Lay's chips bees carton, paanch sau das rate.", "supplier": "SUP-GUPTA", "sku": "SKU-LAY-50", "qty": 20, "rate": 510, "bill_rate": 510},
+    {"id": "E09", "say": "Mehta ji, Dhara sarson tel nau peti, rate unnees sau pachaas.", "supplier": "SUP-MEHTA", "sku": "SKU-DHR-1L", "qty": 9, "rate": 1950, "bill_rate": 1990},
+    {"id": "E10", "say": "Gupta ji, Maggi barah wala tees peti, chaar sau baais rate.", "supplier": "SUP-GUPTA", "sku": "SKU-MAG-12", "qty": 30, "rate": 422, "bill_rate": 425},
+    {"id": "E11", "say": "Agrawal ji, Surf Excel ek kilo bees peti, rate gyarah sau nabbe.", "supplier": "SUP-AGRAWAL", "sku": "SKU-SRF-1K", "qty": 20, "rate": 1190, "bill_rate": 1190},
+    {"id": "E12", "say": "Khan bhai, cheeni pachaas kilo wali das bori, rate do hazaar pachaas.", "supplier": "SUP-KHAN", "sku": "SKU-SGR-50K", "qty": 10, "rate": 2050, "bill_rate": 2100}
+  ]
+}

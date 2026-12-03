@@ -71,9 +71,11 @@ def _catalog_vectors() -> tuple[np.ndarray, list[int]]:
             names.append(n)
             owner.append(i)
     tok = sie.current_tag.set("setup_catalogue_index")  # one-time cost, metered apart from per-deal cost
+    stok = sie.current_step.set("catalogue index (one time)")
     try:
         return _embed(names), owner
     finally:
+        sie.current_step.reset(stok)
         sie.current_tag.reset(tok)
 
 
@@ -185,7 +187,9 @@ def match(query: str, also: str | None = None) -> dict:
     """query: item text as written/said. also: an alternative spelling (e.g. the Roman version).
     Verdict: matched (sure), ask (a person confirms), no_match (not in the catalogue)."""
     q = query if not also or also == query else f"{also} ({query})"
-    cands = [i for i, _ in retrieve(q)]
+    found = retrieve(q)
+    first = dict(found)  # retrieval score per catalogue row (bge-m3 cosine blended with fuzzy name match)
+    cands = [i for i, _ in found]
     ranked = rerank(q, cands)
     scored = []
     for i, p in ranked:
@@ -202,7 +206,10 @@ def match(query: str, also: str | None = None) -> dict:
     else:
         verdict = "ask"
     sku = catalog()[top_i]
-    return {"query": q, "verdict": verdict, "sku": sku["sku"] if verdict != "no_match" else None,
+    shown = [{"sku": catalog()[i]["sku"], "name": catalog()[i]["name"], "retrieval": round(first.get(i, 0.0), 3),
+              "reranker": round(p, 3), "final": round(s, 3), "why": w} for i, p, s, w in scored[:4]]
+    return {"query": q, "verdict": verdict, "candidates": shown,
+            "thresholds": {"accept": th["accept_score"], "ask": th["ask_score"], "margin": 0.10}, "sku": sku["sku"] if verdict != "no_match" else None,
             "name": sku["name"] if verdict != "no_match" else None,
             # fix (after eval set A, e20): a near tie with the runner-up must not display as 100% sure
             "confidence": round(min(1.0, max(0.0, top_s)) * min(1.0, 0.5 + (top_s - second_s) / 0.6), 3),

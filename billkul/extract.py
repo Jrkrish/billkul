@@ -111,13 +111,41 @@ def extract_agreement(read: dict, supplier_name: str | None = None) -> dict:
         task += (f" The supplier is {supplier_name} (known from the chat contact), so a person-like word that is not "
                  "the supplier is probably part of a product name.")
     rec = _llm_json(task, source, AGREEMENT_SCHEMA)
-    check_agreement_numbers(rec, source)
+    check_agreement_numbers(rec, source, voice_text=read["text"] if read.get("kind") == "voice" else None)
     rec["evidence_found"] = evidence_ok(rec.get("evidence", ""), source)
     rec["source"] = read["source"]
     return rec
 
 
-def check_agreement_numbers(rec: dict, source: str) -> dict:
+def _unique(cands: list[set[float]]) -> float | None:
+    return next(iter(cands[0])) if len(cands) == 1 and len(cands[0]) == 1 else None
+
+
+def _voice_numbers(rec: dict, voice_text: str) -> None:
+    """fix (voice set D, 2 Dec 2026): Whisper hears the sounds of spoken numbers but spells them as said ("अत्तारा सा"
+    for attharah sau, 1800), and the model then reads those spellings wrongly (800). For a voice note with one item,
+    a number code reads cleanly by sound (one phrase, one value, joined to "रेट" or a unit) replaces the model's;
+    a model number that is not among the sound readings at all is flagged, and the owner is asked."""
+    lines = rec["lines"]
+    if len(lines) != 1:
+        return
+    ln = lines[0]
+    for field, finder in (("rate", numbers.rate_candidates), ("qty", numbers.qty_candidates)):
+        cands = finder(voice_text)
+        code = _unique(cands)
+        v = ln.get(field)
+        if code is None and cands and v is not None and not any(abs(float(v) - c) < 0.001 for s in cands for c in s):
+            # code hears the phrase as e.g. 720 or 6020; the model's 20 is neither (set D T08): ask
+            ln["number_issues"].append(field)
+            ln[f"{field}_sound_options"] = sorted({c for s in cands for c in s})
+            continue
+        if code is not None and (v is None or abs(float(v) - code) > 0.001):
+            ln.setdefault(f"{field}_model", v)
+            ln[field], ln[f"{field}_fixed_by_sound"] = code, True
+            ln.pop("qty_dropped_not_stated", None) if field == "qty" else None
+
+
+def check_agreement_numbers(rec: dict, source: str, voice_text: str | None = None) -> dict:
     """fix (2 Dec 2026, after reading set C): the model turned spoken number words into wrong digits ("pachees" 25
     -> 50, "tees" 30 -> 3, "bees" 20 -> 2). Code now reads the numbers (billkul/numbers.py):
     - a qty the code can't find in the source is replaced by the one count written next to a unit (peti, carton,
@@ -138,9 +166,17 @@ def check_agreement_numbers(rec: dict, source: str) -> dict:
                 # no count next to a unit in the line's own words: the model's number is not a stated term (set C c10:
                 # it invented "1"). Dropped, not used and not asked: the challan gives the quantity received.
                 ln["qty_model"], ln["qty"], ln["qty_dropped_not_stated"] = q, None, True
+    if voice_text:
+        _voice_numbers(rec, voice_text)
+    for ln in rec["lines"]:
         for field in ("qty", "rate"):
             v = ln.get(field)
-            if v is not None and not numbers.present(v, source):
+            if ln.get(f"{field}_fixed_by_sound"):
+                continue
+            if field in ln["number_issues"]:
+                issues.append(f"{field} {v:g} for '{ln['item_text']}' is not one of the readings by sound")
+                continue
+            if v is not None and not numbers.present(v, source) and not (voice_text and numbers.sound_present(v, voice_text)):
                 msg = f"{field} {v:g} for '{ln['item_text']}' not found in the source text"
                 ln["number_issues"].append(field)
                 issues.append(msg)

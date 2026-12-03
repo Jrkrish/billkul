@@ -147,3 +147,24 @@ a0a051bb693b3aac1f7e5dcb4eda13201b2ce26e6eeff39d35272db597f0c9f9 *eval/voiceD/au
 b3703c7b31d0239f08f8ec7d9cab9209db9953a2faf25e95a52cc23ab7e0e388 *eval/voiceD/audio/22.ogg
 4d202e611adfcf8d1a93ab41d340d3a6b01f3ffb04f08c60d198db5a5c5de53a *eval/voiceD/audio/23.ogg
 a1c0dd7402962356a12cf0894a7ed3a456275727b47684304950b32895c113c7 *eval/voiceD/audio/24.ogg
+# 2026-12-02T23:05:54+05:30: after tuning on voice set D (dev): sound-based number reader for voice notes (numbers.sound_phrases/rate_candidates/qty_candidates; extract._voice_numbers). Set D dev re-score: decided wrong without asking 8 -> 0 of 24, right without a question 9 -> 15, asked 7 -> 9 (results_sound_dev.json; tuned on D, not a fair claim). Collision check: on all 71 existing deal texts (sets A/B/C chats, demo and live transcripts) the sound reader reads no number the exact reader does not. 9 demo deals unchanged; 8 offline tests pass.
+# Voice set E labels (12 lines, fair test of that reader) written and hashed BEFORE recording; scorer takes VOICE_SET=E:
+6257b445ce9b92b1962657d122f2bbdf3c4d85f50fb3e8b79134102cfde1a65f *billkul/numbers.py
+590c8eba7a19bd67e52d22cd68922bfb7571e4fa3b84371733b0827cd83a90d5 *billkul/extract.py
+7468fa4b245846c8b87fc59f8ff56789a23710c6bf20a7c8051255ec1ee186d9 *eval/voice_eval.py
+05681e3ab2b1e98aceb1afc9d3ff2a5369c2720562d9a37cc2b912e874b36021 *eval/voiceE/lines.json
+73f73bed4ad120f8345e2028a2c4f74694c114bb22879c35c6249b92a4ffa77e *eval/voiceD/results_sound_dev.json
+
+# 3 Dec 2026 ~15:30: display-only proof panel (no decision logic changed; extract.py, numbers.py, voice_eval.py untouched and still match the hashes above, so set E stays a fair test).
+#   sie.py: each SIE call is appended to a per-bill trace (step, model, start, ms, credits, cached). pipeline.py: steps named, context copied into worker threads, trace saved in result.json.
+#   match.py: returns the top 4 candidates with retrieval, reranker and final scores plus thresholds. decide.py: copies those into each line's match record for the screen only.
+#   server.py: /api/status (WhatsApp ready, capture mode), per-bill calls and credits, voice-number proof re-computed from the saved transcript with numbers.py. web/index.html: totals strip, badges, 'How Billkul checked this' panel.
+#   Demo re-run live (cache off): case02, 02h, 03h, 04, 05 same decisions, results kept with traces. case03 differed only because a fresh run drops the saved owner answer (255). case01, 01h, 01h2: same transcript, temperature 0, but Qwen3.8 wrote the item in Devanagari ('मागी का बरावाला बॉक्स'), the reranker fell 0.979 -> 0.769, so Billkul asked to confirm the item (safe direction). Those 4 restored from git; fresh copies kept in the scratchpad (variance_case01).
+0a558237237df0fe317ad1bce3555820f6ce4928396167dbc67fbad8f31fe128 *billkul/sie.py
+935fb45eebc78776a333a9cffae07b39dd94b43377e864458ea1c48df367602e *billkul/pipeline.py
+65762f742635229970b068612b40836f37ad5b03f127c96e55ba36d93e716518 *billkul/match.py
+f64e69c6ce1ef630f05c434adaab4e04e51d3712f21d4d82a5ddfd15b1705989 *billkul/decide.py
+1ea0c6db13009ed6d3f170f8368d615bc71039a5ae7afc94feb7e71c617807a1 *billkul/server.py
+7f7561e50335df56169064dcc8eb6aecdff7c1a6207cd7f346605d25bb1987b7 *web/index.html
+# 3 Dec ~16:10: totals strip counts each supplier+invoice once (same bill appeared on several rows). Set C re-scored from cache after the live demo re-run refreshed the catalogue index: 14/16, 9/11, ₹0 overpaid, terms 93/100, unchanged (eval/setC/*_rerun_3dec.*; frozen files restored).
+1892537d854ec6b8a16b4c19f15884ad5017b8ae3b236a672ff4c8d90bfc266d *web/index.html

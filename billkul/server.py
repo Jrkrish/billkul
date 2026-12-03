@@ -15,7 +15,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import whatsapp
+from . import numbers, whatsapp
 from .pipeline import redecide, write_json
 from .tally import debit_note_xml
 
@@ -39,7 +39,27 @@ def _load(case: Path) -> dict:
     r["media"] = sorted(f.name for f in case.iterdir() if MEDIA_OK.match(f.name))
     wa = case / "wa.json"
     r["whatsapp"] = json.loads(wa.read_text(encoding="utf-8")) if wa.exists() else None
+    r["voice_proof"] = _voice_proof(r)
     return r
+
+
+def _voice_proof(r: dict) -> dict | None:
+    """For the screen only: how the money numbers in a voice note were read (plain code, no model call).
+    Same functions extract.py uses, re-run on the saved transcript."""
+    ra = (r.get("reads") or {}).get("agreement") or {}
+    if ra.get("kind") != "voice":
+        return None
+    text = ra.get("text") or ""
+    lines = (r.get("extracted") or {}).get("agreement", {}).get("lines") or []
+    ln = lines[0] if len(lines) == 1 else {}
+    out = {"heard": text, "heard_roman": ra.get("text_roman"), "fields": []}
+    for field, finder in (("qty", numbers.qty_candidates), ("rate", numbers.rate_candidates)):
+        cands = [sorted(s) for s in finder(text)]
+        out["fields"].append({"field": field, "by_sound": cands, "model": ln.get(f"{field}_model", ln.get(field)),
+                              "used": ln.get(field), "fixed_by_sound": bool(ln.get(f"{field}_fixed_by_sound")),
+                              "asked": field in (ln.get("number_issues") or []),
+                              "options": ln.get(f"{field}_sound_options")})
+    return out
 
 
 APPROVE_LOCK = threading.Lock()
@@ -52,7 +72,18 @@ def _summary(case: Path) -> dict:
             "total": d["invoice"]["total"], "pay": d["payment_voucher"]["amount"], "withheld": d["payment_voucher"]["withheld"],
             "open_questions": len(d["questions"]), "formats": r.get("formats", []),
             "approval": (r["approval"] or {}).get("action"), "handwritten": case.name.endswith(("h", "h2")),
-            "whatsapp": (r["whatsapp"] or {}).get("state"), "arrived": _arrived(case.name)}
+            "whatsapp": (r["whatsapp"] or {}).get("state"), "arrived": _arrived(case.name),
+            **_cost(r)}
+
+
+def _cost(r: dict) -> dict:
+    """SIE calls and credits for one bill, from its trace (bills checked before the trace existed have none)."""
+    t = r.get("trace") or {}
+    calls = [c for c in (t.get("calls") or []) + (t.get("reply_calls") or []) if "one time" not in c.get("step", "")]
+    if not calls:
+        return {"sie_calls": None, "credits": None, "models": None, "seconds": r.get("seconds")}
+    return {"sie_calls": len(calls), "credits": round(sum(c.get("credits") or 0 for c in calls), 1),
+            "models": len({c["model"] for c in calls}), "seconds": r.get("seconds")}
 
 
 def _arrived(name: str) -> str | None:
@@ -93,8 +124,12 @@ class Handler(BaseHTTPRequestHandler):
                 items.append({"case": c.name, "supplier": sup.get("name"), "state": st.get("state"), "created": st.get("created"),
                               "error": st.get("error"), "have": whatsapp.slots(c)})
             return self._json(items)
+        if path == "/api/status":  # header badges; never includes a token, number or URL
+            c = whatsapp.cfg()
+            return self._json({"provider": whatsapp.provider(), "whatsapp_ready": whatsapp.configured(),
+                               "capture": bool(c.get("WA_CAPTURE_DIR"))})
         if path == "/api/cases":
-            done = [p for p in CASES.iterdir() if p.is_dir() and (p / "out" / "result.json").exists()]
+            done =[p for p in CASES.iterdir() if p.is_dir() and (p / "out" / "result.json").exists()]
             # live WhatsApp bills first, newest on top; then the sample papers
             cases = sorted((p for p in done if p.name.startswith("wa_")), reverse=True) +                 sorted(p for p in done if not p.name.startswith("wa_"))
             return self._json([_summary(c) for c in cases])

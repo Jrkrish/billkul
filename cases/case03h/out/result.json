@@ -27,8 +27,8 @@
     "challan": {
       "kind": "photo",
       "source": "challan.jpg",
-      "text": "Gupta Traders\nChallan no: 526\nTo: Sharma Kishana\nTata namak 1kg - 10 bori\nDt 30/11/26\nSign: Ramesh",
-      "markdown": "Gupta Traders  \nChallan no: 526  \nTo: Sharma Kishana  \nTata namak 1kg - 10 bori  \nDt 30/11/26  \nSign: Ramesh"
+      "text": "Gupta Traders\nChallan no: 526\nTo: Sharma Kisan\nTata namak 1kg - 10 bori\nDt 30/11/26\nSign: Ramesh",
+      "markdown": "Gupta Traders\n\nChallan no: 526\n\nTo: Sharma Kisan\n\nTata namak 1kg - 10 bori\n\nDt 30/11/26\n\nSign: Ramesh"
     },
     "invoice": {
       "kind": "pdf",
@@ -49,16 +49,17 @@
           "rate": null,
           "rate_basis": "same_as_last_time",
           "offers": [],
-          "evidence": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
-          "evidence_found": true
+          "evidence": "ताटा नमक दस पूरि बेज देन रेट वही जो पिछली बार",
+          "evidence_found": true,
+          "number_issues": []
         }
       ],
       "credit_days": null,
       "freight_by": "not_mentioned",
       "gst": "not_mentioned",
-      "evidence": "",
-      "evidence_found": false,
+      "evidence": "No mention of credit days, freight, or GST in the text.",
       "issues": [],
+      "evidence_found": false,
       "source": "agreement.wav"
     },
     "challan": {
@@ -128,8 +129,9 @@
           "rate": null,
           "rate_basis": "same_as_last_time",
           "offers": [],
-          "evidence": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "evidence": "ताटा नमक दस पूरि बेज देन रेट वही जो पिछली बार",
           "evidence_found": true,
+          "number_issues": [],
           "match": {
             "verdict": "matched",
             "sku": "SKU-TSL-1K",
@@ -137,7 +139,53 @@
             "confidence": 0.842,
             "why": [
               "name/alias/invoice code matches"
-            ]
+            ],
+            "query": "Tata Namak (ताटा नमक)",
+            "candidates": [
+              {
+                "sku": "SKU-TSL-1K",
+                "name": "Tata Salt Iodised 1kg",
+                "retrieval": 0.711,
+                "reranker": 0.999,
+                "final": 1.149,
+                "why": [
+                  "name/alias/invoice code matches"
+                ]
+              },
+              {
+                "sku": "SKU-TSL-LS",
+                "name": "Tata Salt Lite 1kg",
+                "retrieval": 0.63,
+                "reranker": 0.994,
+                "final": 0.944,
+                "why": [
+                  "variant 'lite' not mentioned"
+                ]
+              },
+              {
+                "sku": "SKU-TDL-1K",
+                "name": "Toor Dal 1kg (Tata Sampann)",
+                "retrieval": 0.556,
+                "reranker": 0.0,
+                "final": 0.0,
+                "why": []
+              },
+              {
+                "sku": "SKU-MAG-12",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+                "retrieval": 0.41,
+                "reranker": 0.0,
+                "final": 0.0,
+                "why": []
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.205,
+            "reranker": 0.999
           }
         },
         "received": {
@@ -154,7 +202,60 @@
             "why": [
               "name/alias/invoice code matches",
               "pack size 1kg matches"
-            ]
+            ],
+            "query": "Tata namak 1kg",
+            "candidates": [
+              {
+                "sku": "SKU-TSL-1K",
+                "name": "Tata Salt Iodised 1kg",
+                "retrieval": 0.882,
+                "reranker": 1.0,
+                "final": 1.25,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "pack size 1kg matches"
+                ]
+              },
+              {
+                "sku": "SKU-TSL-LS",
+                "name": "Tata Salt Lite 1kg",
+                "retrieval": 0.713,
+                "reranker": 0.997,
+                "final": 1.047,
+                "why": [
+                  "pack size 1kg matches",
+                  "variant 'lite' not mentioned"
+                ]
+              },
+              {
+                "sku": "SKU-TTG-1K",
+                "name": "Tata Tea Gold 1kg",
+                "retrieval": 0.726,
+                "reranker": 0.966,
+                "final": 1.016,
+                "why": [
+                  "pack size 1kg matches",
+                  "variant 'gold' not mentioned"
+                ]
+              },
+              {
+                "sku": "SKU-TDL-1K",
+                "name": "Toor Dal 1kg (Tata Sampann)",
+                "retrieval": 0.681,
+                "reranker": 0.336,
+                "final": 0.436,
+                "why": [
+                  "pack size 1kg matches"
+                ]
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.203,
+            "reranker": 1.0
           }
         },
         "billed": {
@@ -174,7 +275,60 @@
             "why": [
               "name/alias/invoice code matches",
               "pack size 1kg matches"
-            ]
+            ],
+            "query": "TATA SALT 1KG",
+            "candidates": [
+              {
+                "sku": "SKU-TSL-1K",
+                "name": "Tata Salt Iodised 1kg",
+                "retrieval": 1.0,
+                "reranker": 1.0,
+                "final": 1.25,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "pack size 1kg matches"
+                ]
+              },
+              {
+                "sku": "SKU-TSL-LS",
+                "name": "Tata Salt Lite 1kg",
+                "retrieval": 0.955,
+                "reranker": 0.998,
+                "final": 1.048,
+                "why": [
+                  "pack size 1kg matches",
+                  "variant 'lite' not mentioned"
+                ]
+              },
+              {
+                "sku": "SKU-TTG-1K",
+                "name": "Tata Tea Gold 1kg",
+                "retrieval": 0.822,
+                "reranker": 0.065,
+                "final": 0.115,
+                "why": [
+                  "pack size 1kg matches",
+                  "variant 'gold' not mentioned"
+                ]
+              },
+              {
+                "sku": "SKU-TDL-1K",
+                "name": "Toor Dal 1kg (Tata Sampann)",
+                "retrieval": 0.749,
+                "reranker": 0.008,
+                "final": 0.108,
+                "why": [
+                  "pack size 1kg matches"
+                ]
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.202,
+            "reranker": 1.0
           }
         },
         "units": {
@@ -205,7 +359,7 @@
         "ok": false,
         "detail": "ambiguous: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988)",
         "evidence": {
-          "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "agreed": "ताटा नमक दस पूरि बेज देन रेट वही जो पिछली बार",
           "received": "Tata namak 1kg - 10 bori",
           "billed": "TATA SALT 1KG"
         },
@@ -216,7 +370,7 @@
         "ok": true,
         "detail": "Tata Salt Iodised 1kg: billed 10, received 10",
         "evidence": {
-          "agreed": "ताटा नमक दस पुरी बेज देना रेट वही जो पिछली बार",
+          "agreed": "ताटा नमक दस पूरि बेज देन रेट वही जो पिछली बार",
           "received": "Tata namak 1kg - 10 bori",
           "billed": "TATA SALT 1KG"
         },
@@ -225,9 +379,9 @@
       {
         "check": "credit_days",
         "ok": true,
-        "detail": "Bill says 30 days, agreed 30 days",
+        "detail": "Bill says 30 days, usual terms on file 30 days",
         "evidence": {
-          "agreed": "",
+          "agreed": "usual terms on file: 30 days",
           "billed": "30 days"
         },
         "amount": 0.0
@@ -257,6 +411,7 @@
       "withheld": 0.0,
       "due_date": "2026-12-30",
       "credit_days_used": 30,
+      "credit_days_source": "usual",
       "status": "draft_waiting_for_answers"
     }
   },
@@ -264,7 +419,7 @@
     "to": "Gupta Traders",
     "language": "hi",
     "text_en": "Namaste Gupta ji, for Tata Salt Iodised 1kg on bill GT/2026/1051, you said the rate is the same as last time. Last time we had two different rates, Rs 255 and Rs 265. Which rate applies? - Sharma Kirana Stores",
-    "text_hi": "नमस्ते गुप्ता जी, टाटा सॉल्ट आयोडाइज्ड 1kg के लिए बिल GT/2026/1051 में आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारी दो अलग-अलग दरें थीं, रु 255 और रु 265। कौन सी दर लागू होगी? - शर्मा किराना स्टोर",
+    "text_hi": "नमस्ते गुप्ता जी, टाटा सॉल्ट आयोडाइज्ड 1kg के लिए बिल GT/2026/1051 में, आपने कहा कि दर पिछली बार जैसी ही है। पिछली बार हमारी दो अलग-अलग दरें थीं, रु 255 और रु 265। कौन सी दर लागू होगी? - शर्मा किराना स्टोर",
     "translation_model": "Qwen/Qwen3.8-27B-FP8",
     "translation_attempts": [
       {
@@ -281,11 +436,161 @@
     "numbers_ok": true,
     "missing_numbers": [],
     "script_ok": true,
-    "back_translation": "Hello Mr. Gupta, regarding the Tata Salt Iodized 1kg, you mentioned in bill GT/2026/1051 that the price is the same as last time. Last time, we had two different prices: Rs 255 and Rs 265. Which price will apply? - Sharma Grocery Store",
+    "back_translation": "Hello Mr. Gupta, regarding the bill GT/2026/1051 for 1kg Tata Salt Iodized, you said the price is the same as last time. Last time we had two different prices: Rs 255 and Rs 265. Which price will apply? - Sharma Kiraana Store",
     "meaning_ok": true,
     "lost_number_roles": [],
     "status": "waiting_for_approval",
     "fallback": null
   },
-  "seconds": 0.6
+  "seconds": 41.4,
+  "trace": {
+    "calls": [
+      {
+        "step": "read invoice",
+        "op": "pdf",
+        "model": "docling",
+        "start_ms": 45,
+        "ms": 3550,
+        "credits": 40.0,
+        "cached": false
+      },
+      {
+        "step": "read agreement",
+        "op": "asr",
+        "model": "openai/whisper-large-v3-turbo",
+        "start_ms": 52,
+        "ms": 12605,
+        "credits": 44.0,
+        "cached": false
+      },
+      {
+        "step": "read challan",
+        "op": "ocr",
+        "model": "lightonai/LightOnOCR-3-4B",
+        "start_ms": 566,
+        "ms": 15188,
+        "credits": 40.0,
+        "cached": false
+      },
+      {
+        "step": "read agreement",
+        "op": "asr",
+        "model": "openai/whisper-large-v3-turbo",
+        "start_ms": 12664,
+        "ms": 13949,
+        "credits": 44.0,
+        "cached": false
+      },
+      {
+        "step": "extract agreement",
+        "op": "chat",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 26662,
+        "ms": 4867,
+        "credits": 86.0,
+        "cached": false
+      },
+      {
+        "step": "extract challan",
+        "op": "chat",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 26665,
+        "ms": 3428,
+        "credits": 50.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 31541,
+        "ms": 1424,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 33006,
+        "ms": 570,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 33583,
+        "ms": 508,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 34126,
+        "ms": 533,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "encode",
+        "model": "BAAI/bge-m3",
+        "start_ms": 34665,
+        "ms": 581,
+        "credits": 1.0,
+        "cached": false
+      },
+      {
+        "step": "match + decide",
+        "op": "score",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "start_ms": 35279,
+        "ms": 555,
+        "credits": 8.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "start_ms": 35840,
+        "ms": 604,
+        "credits": 4.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "mt",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "start_ms": 36448,
+        "ms": 2863,
+        "credits": 66.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "start_ms": 39316,
+        "ms": 518,
+        "credits": 6.0,
+        "cached": false
+      },
+      {
+        "step": "reply",
+        "op": "mt_back",
+        "model": "tencent/Hy-MT2-1.8B",
+        "start_ms": 39840,
+        "ms": 1568,
+        "credits": 110.0,
+        "cached": false
+      }
+    ],
+    "decide_ms": 4300,
+    "run_ms": 41418
+  }
 }

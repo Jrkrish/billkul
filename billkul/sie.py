@@ -73,6 +73,30 @@ def _credits(obj: Any) -> float:
     return 0.0
 
 
+# ---- per-bill trace: every SIE call made while checking one bill (step, model, time, credits, cached).
+# The pipeline sets current_trace to a fresh dict per bill and copies the context into its worker threads.
+current_trace: contextvars.ContextVar[dict | None] = contextvars.ContextVar("billkul_trace", default=None)
+current_step: contextvars.ContextVar[str] = contextvars.ContextVar("billkul_step", default="")
+
+
+def new_trace() -> dict:
+    return {"t0": time.perf_counter(), "calls": []}
+
+
+def _trace(op: str, model: str, value: Any, ms: int | None, start: float, was_cached: bool) -> None:
+    tr = current_trace.get()
+    if tr is None:
+        return
+    with _lock:
+        tr["calls"].append({"step": current_step.get() or op, "op": op, "model": model,
+                            "start_ms": round((start - tr["t0"]) * 1000), "ms": ms,
+                            "credits": round(_credits(value), 1), "cached": was_cached})
+
+
+def trace_out(tr: dict | None) -> list[dict]:
+    return sorted(tr["calls"], key=lambda c: c["start_ms"]) if tr else []
+
+
 def _meter(op: str, model: str, value: Any) -> None:
     tag = current_tag.get()
     with _lock:
@@ -93,6 +117,7 @@ def cached(op: str, model: str, key_payload: dict, fn: Callable[[], Any], retrie
     if os.environ.get("BILLKUL_CACHE", "on") != "off" and f.exists():
         value = json.loads(f.read_text(encoding="utf-8"))
         _meter(op, model, value)
+        _trace(op, model, value, None, time.perf_counter(), True)
         return value
     client()  # fail fast on a missing key, without retries
     last: Exception | None = None
@@ -114,6 +139,7 @@ def cached(op: str, model: str, key_payload: dict, fn: Callable[[], Any], retrie
                 fh.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "op": op, "model": model,
                                      "ms": ms, "usage": usage}) + "\n")
         _meter(op, model, value)
+        _trace(op, model, value, ms, t0, False)
         return value
     raise RuntimeError(f"SIE {op} {model} failed after {retries + 1} tries: {last}")
 

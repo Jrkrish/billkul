@@ -100,7 +100,48 @@ details summary{color:var(--blue);margin-top:8px} details .quote{margin-top:6px}
 footer{padding:14px 26px 30px;color:var(--ink-2);font-size:13px;max-width:1180px}
 dialog{border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);padding:20px;max-width:420px}
 dialog::backdrop{background:rgba(0,0,0,.35)}
-@media (max-width:1100px){.papers{grid-template-columns:1fr}}
+/* day-book totals strip */
+.daybook{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--rule-strong);background:var(--paper)}
+.daybook div{padding:10px 18px 12px;border-right:1px solid var(--rule)} .daybook div:last-child{border-right:0}
+.daybook .k{display:block;font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.daybook .v{display:block;font-size:21px;font-weight:600;line-height:1.25;white-space:nowrap}
+.daybook .s{display:block;font-size:12px;color:var(--ink-2)}
+/* how Billkul checked this */
+.proof{margin-top:28px;border:1px solid var(--rule-strong);background:var(--paper-2)}
+.proof>summary{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 16px;color:var(--ink);margin:0}
+.proof>summary::-webkit-details-marker{display:none}
+.proof>summary b{font-size:16px} .proof>summary .quote{flex:1;min-width:240px}
+.proof>summary::after{content:"Show";color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.proof[open]>summary::after{content:"Hide"}
+.proof .inner{padding:4px 16px 18px;border-top:1px solid var(--rule)}
+.proof h3{font-size:14px;font-weight:600;margin:18px 0 8px}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin:12px 0 4px;list-style:none;padding:0}
+.flow li{flex:1;min-width:120px;padding:8px 10px 8px 14px;border:1px solid var(--rule-strong);margin-right:-1px;background:var(--paper);position:relative}
+.flow li b{display:block;font-size:13px} .flow li span{display:block;font-size:12px;color:var(--ink-2)}
+.flow li.code{background:var(--paper-2)} .flow li.person{border-color:var(--blue)}
+.flow li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--rule-strong))}
+.wf{width:100%;border-collapse:collapse;font-size:13px}
+.wf th{text-align:left;font-weight:600;color:var(--ink-2);padding:4px 6px;border-bottom:2px solid var(--rule-strong)}
+.wf td{padding:5px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.wf .num{text-align:right;white-space:nowrap} .wf .model{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.track{position:relative;height:12px;min-width:160px;background:repeating-linear-gradient(90deg,transparent 0 24.6%,var(--rule) 24.6% 25%)}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px;background:var(--c,var(--blue))}
+.bar.cached{background:repeating-linear-gradient(135deg,var(--c,var(--blue)) 0 3px,transparent 3px 6px);border:1px solid var(--c,var(--blue));min-width:6px}
+.st-read{--c:#1f4e8c} .st-extract{--c:#7a4f00} .st-match{--c:#2f6b3a} .st-reply{--c:#9e2a1d} .st-index{--c:#6b6f7a}
+:root[data-theme="night"] .st-read{--c:#93b8ff} :root[data-theme="night"] .st-extract{--c:#f2c66d} :root[data-theme="night"] .st-match{--c:#8fd19e} :root[data-theme="night"] .st-reply{--c:#ff9e92}
+.cands{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:6px}
+.cands td,.cands th{padding:4px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.cands th{color:var(--ink-2);font-weight:600}
+.meter{display:inline-block;width:70px;height:7px;background:var(--rule);vertical-align:middle;margin-right:6px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.cands tr.win td{font-weight:600} .cands .why{color:var(--ink-2);font-size:12px;font-weight:400}
+.mq{margin:14px 0 4px;font-size:13px} .mq .src{color:var(--ink-2)}
+.vn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vn .card{background:var(--paper);border:1px solid var(--rule-strong);padding:10px 12px;font-size:14px}
+.vn .card b.big{font-size:20px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;font-size:13px} .badges .pill{padding:2px 10px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid currentColor;border-radius:10px;white-space:nowrap}
+@media (max-width:1100px){.papers{grid-template-columns:1fr}.daybook{grid-template-columns:repeat(3,minmax(0,1fr))}.daybook div:nth-child(3){border-right:0}.daybook div:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
 @media (max-width:820px){
   .layout{grid-template-columns:1fr} .register{border-right:0;border-bottom:1px solid var(--rule-strong)}
   main{padding:12px} .sheet{padding:16px 14px 18px 16px}
@@ -110,6 +151,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .rec td:first-child{display:block;text-align:left} .rec td:first-child::before{content:none}
   .checks li{grid-template-columns:22px 1fr}
   .checks li .num{grid-column:2}
+  .daybook{grid-template-columns:repeat(2,minmax(0,1fr))} .daybook div{padding:8px 12px;border-bottom:1px solid var(--rule)}
+  .daybook div:nth-child(3){border-right:1px solid var(--rule)} .daybook div:nth-child(2n){border-right:0}
+  .daybook .v{font-size:18px}
+  .wf .trackcell,.wf .trackhead{display:none} .vn{grid-template-columns:1fr}
+  .cands .rr{display:none} .flow li{min-width:45%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -120,9 +166,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <span class="brand">Billkul</span>
   <span class="tag">Billkul theek? Check before you pay.</span>
   <span class="grow"></span>
+  <span id="badges" class="badges"></span>
   <span class="counts" id="counts" aria-live="polite"></span>
   <button class="btn" id="theme" type="button" aria-pressed="false">Night</button>
 </header>
+<section class="daybook" id="daybook" aria-label="Today's totals" aria-live="polite"></section>
 <div class="layout">
   <nav class="register" aria-label="Supplier bills to check">
     <h2>Bills to check</h2>
@@ -148,6 +196,7 @@ const day = iso => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocale
 const hasHi = s => /[ऀ-ॿ]/.test(s||"");
 const KIND = {voice:"voice note", chat:"WhatsApp chat", photo:"challan photo", pdf:"invoice PDF"};
 let current = null;
+let proofOpen = false;  /* the proof drawer stays as the viewer left it across refreshes */
 
 /* theme toggle (day paper is the default identity; night is fully supported) */
 function setTheme(t){ document.documentElement.dataset.theme = t; const b = $("#theme"); b.textContent = t==="night" ? "Day" : "Night"; b.setAttribute("aria-pressed", t==="night"); try{ localStorage.setItem("billkul-theme", t); }catch(e){} }
@@ -191,6 +240,7 @@ async function loadList(quiet){
     if(!cases.length && !inbox.length){ list.innerHTML = `<li class="state">No checked bills yet. Run <code>uv run python -m billkul.pipeline cases/case01</code> and reload.</li>`; $("#counts").textContent = ""; return; }
     const open = cases.filter(c=>!c.approval && c.whatsapp!=="closed").length;
     $("#counts").textContent = `${open} of ${cases.length} waiting for you`;
+    daybook(cases);
     list.innerHTML = inboxHtml(inbox) + cases.map(c => {
       const [label, cls] = statusOf(c, c.approval);
       const kinds = (c.whatsapp ? `LIVE on WhatsApp${c.arrived ? ", " + c.arrived : ""} · ` : "Sample papers · ") + c.formats.map(f=>KIND[f]||f).join(", ") + (c.handwritten ? ", handwritten" : "");
@@ -206,6 +256,111 @@ async function loadList(quiet){
     list.innerHTML = `<li class="state">Could not load the bills: ${esc(e.message)} <button class="btn" type="button" id="retryList">Try again</button></li>`;
     $("#retryList").onclick = loadList;
   }
+}
+
+/* ---------- day-book totals: what every bill on the list adds up to ---------- */
+function daybook(cases){
+  const live = cases.filter(c=>c.whatsapp).length;
+  const openC = cases.filter(c=>!c.approval && c.whatsapp!=="closed");
+  /* the same invoice can appear more than once (a re-run, or the same papers typed and handwritten): count it once,
+     taking the newest row for it (the list puts newer live rows first) */
+  const seen = new Set(), uniq = cases.filter(c => { const k = c.supplier + "|" + c.invoice; if(seen.has(k)) return false; seen.add(k); return true; });
+  const held = uniq.filter(c=>c.whatsapp!=="closed" && c.approval!=="reject").reduce((s,c)=>s+(c.withheld||0),0);
+  const cleared = uniq.filter(c=>c.approval==="approve").reduce((s,c)=>s+(c.pay||0),0);
+  const asks = cases.reduce((s,c)=>s+(!c.approval && c.whatsapp!=="closed" ? c.open_questions||0 : 0),0);
+  const traced = cases.filter(c=>c.credits!=null);
+  const avgCr = traced.length ? traced.reduce((s,c)=>s+c.credits,0)/traced.length : null;
+  const avgCalls = traced.length ? traced.reduce((s,c)=>s+c.sie_calls,0)/traced.length : null;
+  const tile = (k,v,s) => `<div><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`;
+  $("#daybook").innerHTML =
+    tile("Bills checked", cases.length, `${live} came in live on WhatsApp`) +
+    tile("Waiting for you", openC.length, asks ? `${asks} question${asks>1?"s":""} open` : "no questions open") +
+    tile("Held back", `<span class="red">${rs(held)}</span>`, `${uniq.length} different bills; not paid until the credit note`) +
+    tile("Cleared to pay", `<span class="bluet">${rs(cleared)}</span>`, "only after a person approved") +
+    tile("Model calls per bill", avgCalls==null ? "–" : avgCalls.toFixed(0), traced.length ? `on Superlinked SIE, ${traced.length} bill${traced.length>1?"s":""} traced` : "no traced bills yet") +
+    tile("Cost per bill", avgCr==null ? "–" : `$${(avgCr*0.00001).toFixed(4)}`, avgCr==null ? "" : `${Math.round(avgCr)} SIE credits (1 credit = $0.00001)`);
+}
+
+/* ---------- how Billkul checked this: every model call, every score ---------- */
+/* decide() also runs the item matching (model calls); the plain-Python share is the rest of that step's time */
+const pyMs = t => t.decide_ms==null ? null : Math.max(0, t.decide_ms - (t.calls||[]).filter(c=>c.step.startsWith("match")).reduce((s,c)=>s+(c.ms||0),0));
+const STEPCLS = s => s.startsWith("read") ? "st-read" : s.startsWith("extract") ? "st-extract" : s.startsWith("match") ? "st-match" : s.includes("one time") ? "st-index" : "st-reply";
+const OPWORD = {asr:"speech to text", ocr:"photo to text", pdf:"PDF to text", chat:"fields to JSON", encode:"embed", score:"rerank", mt:"translate to Hindi", mt_back:"translate back", guard:"safety guard"};
+function flowHtml(r, calls){
+  const n = p => calls.filter(c=>c.step.startsWith(p)).length;
+  const models = p => [...new Set(calls.filter(c=>c.step.startsWith(p)).map(c=>c.model.split("/").pop()))].join(", ") || "plain Python";
+  const d = r.decision;
+  const steps = [
+    ["Read", `${n("read")} call${n("read")===1?"":"s"}: ${models("read")}`, "st-read", ""],
+    ["Extract", `${n("extract")} calls: ${models("extract")}`, "st-extract", ""],
+    ["Match items", `${calls.filter(c=>c.step.startsWith("match")).length} calls: ${models("match")}`, "st-match", ""],
+    ["Decide", `plain Python${pyMs(r.trace||{})!=null ? `, about ${pyMs(r.trace)} ms` : ""}: ${d.checks.length} checks`, "", "code"],
+    ["Hindi reply", `${n("reply")} calls: ${models("reply")}`, "st-reply", ""],
+    ["You approve", d.questions.length ? `${d.questions.length} question${d.questions.length>1?"s":""} first` : "money waits for you", "", "person"],
+  ];
+  return `<ol class="flow" aria-label="Steps">${steps.map(([b,s,cls,k])=>`<li class="${cls} ${k}"><b>${b}</b><span>${esc(s)}</span></li>`).join("")}</ol>`;
+}
+function traceHtml(r){
+  const t = r.trace || {};
+  const calls = (t.calls||[]).concat((t.reply_calls||[]).map(c=>({...c, step: c.step})));
+  if(!calls.length) return `<p class="quote">This bill was checked before Billkul kept a record of each model call. Bills checked from now on show every call here.</p>`;
+  const end = Math.max(1, ...calls.map(c => c.start_ms + (c.ms||0)));
+  const cr = calls.filter(c=>!c.step.includes("one time")).reduce((s,c)=>s+(c.credits||0),0);
+  const fresh = calls.filter(c=>!c.cached).length;
+  const rows = calls.map(c => {
+    const left = (c.start_ms/end*100).toFixed(2), w = c.ms ? Math.max(0.6, c.ms/end*100).toFixed(2) : 0;
+    const bar = c.cached ? `<span class="bar cached" style="left:${left}%" title="answered from Billkul's cache"></span>` : `<span class="bar" style="left:${left}%;width:${w}%"></span>`;
+    return `<tr class="${STEPCLS(c.step)}"><td>${esc(c.step)}<div class="quote">${esc(OPWORD[c.op]||c.op)}</div></td><td class="model">${esc(c.model)}</td>
+      <td class="trackcell"><div class="track">${bar}</div></td><td class="num">${c.cached ? "cache" : c.ms.toLocaleString("en-IN")+" ms"}</td><td class="num">${(c.credits||0).toLocaleString("en-IN")}</td></tr>`;
+  }).join("");
+  const models = new Set(calls.map(c=>c.model)).size;
+  return `<p class="quote">${calls.length} calls to ${models} models on Superlinked SIE${fresh<calls.length ? ` (${calls.length-fresh} answered from Billkul's cache, shown hatched, with their original credits)` : ""}, ${cr.toLocaleString("en-IN")} credits ($${(cr*0.00001).toFixed(4)}) for this bill. The rules and every rupee: plain Python, about ${pyMs(t) ?? "?"} ms. Whole check: ${((t.run_ms||0)/1000).toFixed(1)} s, with the three papers read at the same time.</p>
+    <table class="wf"><thead><tr><th>Step</th><th>Model</th><th class="trackhead">Time</th><th class="num">Took</th><th class="num">Credits</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function matchProofHtml(r){
+  const blocks = [];
+  for(const L of r.decision.lines){
+    for(const [k, src] of [["agreed","the deal"],["received","the challan"],["billed","the bill"]]){
+      const m = L[k] && L[k].match; if(!m || !m.candidates) continue;
+      const th = m.thresholds || {};
+      const verdict = m.verdict==="matched" ? `<span class="pill bluet">matched</span>` : m.verdict==="ask" ? `<span class="pill" style="color:var(--amber)">asks you</span>` : `<span class="pill red">no match</span>`;
+      const rows = m.candidates.map((c,i)=>`<tr class="${i===0 && m.verdict!=="no_match"?"win":""}"><td>${esc(c.name)}${c.why&&c.why.length?`<div class="why">${esc(c.why.join("; "))}</div>`:""}</td>
+        <td class="rr"><span class="meter"><i style="width:${Math.max(0,Math.min(1,c.retrieval))*100}%"></i></span>${c.retrieval.toFixed(2)}</td>
+        <td><span class="meter"><i style="width:${Math.max(0,Math.min(1,c.reranker))*100}%"></i></span>${c.reranker.toFixed(2)}</td>
+        <td><span class="meter"><i style="width:${Math.max(0,Math.min(1,c.final))*100}%"></i></span>${c.final.toFixed(2)}</td></tr>`).join("");
+      blocks.push(`<p class="mq"><span class="src">From ${src}:</span> “<span class="${hasHi(m.query)?"hi":""}">${esc(m.query||"")}</span>” ${verdict}
+        <span class="quote">lead over the next item ${(m.margin??0).toFixed(2)} (needs ${th.margin ?? 0.1}); score needs ${th.accept ?? "?"} to match without asking</span></p>
+        <table class="cands"><thead><tr><th>Catalogue item</th><th class="rr">bge-m3 + spelling</th><th>Qwen3 reranker</th><th>after code checks</th></tr></thead><tbody>${rows}</tbody></table>`);
+    }
+  }
+  return blocks.length ? blocks.join("") : `<p class="quote">Scores for each candidate item are kept for bills checked from now on.</p>`;
+}
+function voiceProofHtml(r){
+  const v = r.voice_proof; if(!v) return "";
+  const W = {qty:"Quantity", rate:"Rate"};
+  const cards = v.fields.map(f => {
+    const heard = f.by_sound.length ? f.by_sound.map(s=>s.map(x=>f.field==="rate"?rs(x):x).join(" or ")).join(" · ") : "no number phrase found";
+    const val = x => x==null ? "none" : (f.field==="rate" ? rs(x) : x);
+    const what = f.asked ? `<span class="pill" style="color:var(--amber)">asked you</span> the model said ${val(f.model)}, which the sounds don't support`
+      : f.fixed_by_sound ? `<span class="pill bluet">corrected by sound</span> the model said ${val(f.model)}`
+      : (f.by_sound.length ? `<span class="pill bluet">agrees</span> model and sound reading match` : `<span class="pill">model only</span> checked against the words instead`);
+    return `<div class="card"><b>${W[f.field]}</b>: <b class="big">${val(f.used)}</b><div class="quote">Read by sound from the transcript: ${esc(heard)}</div><div style="margin-top:6px">${what}</div></div>`;
+  }).join("");
+  return `<h3>Money numbers in the voice note</h3>
+    <p class="quote">Whisper spells spoken numbers as they sound (“अत्तारा सा” for 1,800). Plain code reads them by sound, never by a model, and keeps every value a sound could mean. One clear reading replaces the model's number; a number the sounds don't support is asked.</p>
+    <blockquote lang="hi">${esc(v.heard)}</blockquote><div class="vn">${cards}</div>`;
+}
+function proofHtml(r){
+  const t = r.trace || {};
+  const calls = (t.calls||[]).concat(t.reply_calls||[]);
+  const cr = calls.filter(c=>!c.step.includes("one time")).reduce((s,c)=>s+(c.credits||0),0);
+  const sum = calls.length ? `${calls.length} model calls on Superlinked SIE, ${Math.round(cr)} credits. Every rupee computed in plain Python.` : "Each step, model and score behind this decision.";
+  return `<details class="proof" id="proof"><summary><b>How Billkul checked this</b><span class="quote">${sum}</span></summary><div class="inner">
+    ${flowHtml(r, calls)}
+    <h3>Every model call</h3>${traceHtml(r)}
+    ${voiceProofHtml(r)}
+    <h3>How each item was matched to the catalogue</h3>${matchProofHtml(r)}
+  </div></details>`;
 }
 
 /* ---------- sheet sections ---------- */
@@ -360,7 +515,9 @@ function render(r){
   $("#sheet").innerHTML = `<article class="sheet" aria-labelledby="sup">
     <h1 id="sup">${esc(d.supplier.name)}</h1>
     <p class="meta">${r.whatsapp && r.whatsapp.state==="closed" ? `<b class="red">Closed, nothing sent:</b> ${esc(((r.whatsapp.messages||[]).filter(m=>m.dir==="note").pop()||{}).note||"")}. ` : ""}${r.whatsapp ? `<b class="bluet">Came in live on WhatsApp.</b> ` : `Sample papers from the cases folder (not from WhatsApp). `}Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
-    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
+    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${proofHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
+  const pf = $("#proof");
+  if(pf){ if(proofOpen) pf.open = true; pf.addEventListener("toggle", () => { proofOpen = pf.open; }); }
   wire(r);
 }
 
@@ -414,6 +571,16 @@ async function openCase(c, focus){
   try{ render(await api(`/api/case/${c}`)); if(focus) $("#sheet").focus({preventScroll:false}); }
   catch(e){ sheetError(e.message, () => openCase(c, focus)); }
 }
+
+async function badges(){
+  try{
+    const s = await api("/api/status");
+    const wa = s.whatsapp_ready ? `<span class="pill bluet">WhatsApp live · ${s.provider==="meta" ? "Meta Cloud API" : "Twilio"}</span>` : `<span class="pill">WhatsApp not set up · sample papers only</span>`;
+    const cap = s.capture ? `<span class="pill red" title="Voice notes are saved for the voice test and not checked as bills">Test mode: recording voice notes</span>` : "";
+    $("#badges").innerHTML = wa + `<span class="pill">Models on Superlinked SIE</span>` + cap;
+  }catch(e){ $("#badges").innerHTML = ""; }
+}
+badges(); setInterval(badges, 15000);
 
 loadList().then(cases => { if(cases && cases.length) openCase(cases[0].case, false); });
 setInterval(() => loadList(true), 4000);  /* bills arriving on WhatsApp show up without a reload */
