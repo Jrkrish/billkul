@@ -332,6 +332,9 @@ def handle(msg: dict) -> None:
     # a reply to a question we asked the supplier
     if case and who != "owner" and st.get("state") == "waiting_supplier" and msg["type"] in ("text", "audio"):
         return _answer_from_supplier(case, msg, entry)
+    # a reply to the read-back of a voice deal; checked before a text could be taken as another line of a chat deal
+    if case and who != "owner" and st.get("state") == "collecting" and _readback_open(st) and msg["type"] in ("text", "audio"):
+        return _readback_answer(case, msg, entry)
 
     recent = _latest_case(supplier_id)
     if (msg["type"] in ("text", "audio") and who != "owner" and (case is None or st.get("state") != "collecting")
@@ -381,8 +384,117 @@ def _after_paper(case: Path, sender: str, from_owner: bool, got: str) -> None:
                 (f"अभी बाकी: {', '.join(SLOT_HI[m] for m in missing)}।" if missing else "सब कागज़ मिल गए। हम बिल जाँच कर जवाब देंगे।"))
         send_text(sender, text, case, "ack", "Reply to our supplier on WhatsApp.")
     if not missing:
-        _set(case, state="checking")
+        with _lock:  # an unanswered read-back expires: a later reply goes to the bill's own questions
+            st = _state(case)
+            if st.get("readback") and not st["readback"].get("result"):
+                st["readback"]["expired"] = True
+            st["state"] = "checking"
+            _save(case, st)
         threading.Thread(target=_run_case, args=(case,), daemon=True).start()
+    elif got == "agreement" and readback_on() and not str(have["agreement"]).endswith(".txt"):
+        threading.Thread(target=_send_readback, args=(case,), daemon=True).start()
+
+
+# ---------------------------------------------------------------- read-back of a voice deal (WA_READBACK=1)
+def readback_on() -> bool:
+    return cfg().get("WA_READBACK") == "1"
+
+
+def _readback_open(st: dict) -> bool:
+    rb = st.get("readback") or {}
+    return rb.get("status") == "sent" and not rb.get("result") and not rb.get("expired")
+
+
+def _send_readback(case: Path) -> None:
+    """Read the voice deal now (same reader and extractor as the pipeline) and read the terms back to the supplier.
+    Not sent if the other papers arrived meanwhile: then the bill's own checks take over."""
+    from . import readback
+    from .extract import extract_agreement
+    from .readers import read_voice
+    from .reply import guard
+    st = _state(case)
+    sid = st["supplier_id"]
+    try:
+        rd = read_voice(case / slots(case)["agreement"])
+        rb = readback.compose(extract_agreement(rd, _suppliers()[sid]["name"]))
+    except Exception as e:  # noqa: BLE001
+        _log(case, {"dir": "out", "at": _now(), "kind": "readback", "status": "not_sent", "note": f"could not read the voice note: {type(e).__name__}"})
+        return
+    phone = supplier_phone(sid)
+    if not rb or not phone:
+        _log(case, {"dir": "out", "at": _now(), "kind": "readback", "status": "not_sent",
+                    "note": "read-back is only for a voice deal with one item" if not rb else "no WhatsApp number for this supplier"})
+        return
+    g = guard(rb["text_hi"], "Read the deal terms back to our supplier on WhatsApp and ask them to confirm.")  # outside the lock: it can be slow
+    if not g["ok"]:
+        _log(case, {"dir": "out", "at": _now(), "kind": "readback", "text": rb["text_hi"], "guard": g["verdict"], "status": "blocked_by_guard"})
+        return
+    with _lock:
+        if _state(case).get("state") != "collecting":
+            _log(case, {"dir": "out", "at": _now(), "kind": "readback", "status": "not_sent", "note": "the other papers arrived first"})
+            return
+        rec = send_text(phone, rb["text_hi"], case, "readback")  # guard already passed on this exact text
+        st = _state(case)
+        st["readback"] = {"at": rec["at"], "status": rec["status"], "guard": g["verdict"], "heard": rd["text"], **rb}
+        _save(case, st)
+
+
+def _readback_answer(case: Path, msg: dict, entry: dict) -> None:
+    from . import readback
+    from .readers import read_voice
+    if msg["type"] == "audio":
+        ext = AUDIO_EXT.get((msg["audio"].get("mime_type") or "").split(";")[0].strip().lower(), "ogg")
+        n = sum(1 for f in case.glob("reply_rb_*"))
+        path = _save_media(case, msg, f"reply_rb_{n + 1}.{ext}")
+        rd = read_voice(path)
+        text = f"{rd['text']}\n{rd.get('text_roman', '')}"
+        _log(case, {**entry, "file": path.name, "text": rd["text"], "text_roman": rd.get("text_roman"), "note": "reply to the read-back"})
+    else:
+        text = (msg.get("text") or {}).get("body", "")
+        _log(case, {**entry, "text": text, "note": "reply to the read-back"})
+    with _lock:
+        st = _state(case)
+        res = readback.interpret(st["readback"], readback.parse_reply(text))
+        st["readback"].setdefault("replies", []).append({"at": _now(), "text": text, **res})
+        tries = len(st["readback"]["replies"])
+        if res["status"] != "unclear" or tries >= 2:
+            st["readback"]["result"] = res
+        _save(case, st)
+    sender = _digits(msg["from"])
+    if res["status"] == "confirmed":
+        send_text(sender, "धन्यवाद, सौदा नोट कर लिया।", case, "ack", "Reply to our supplier on WhatsApp.")
+    elif res["status"] in ("disputed", "partly_confirmed"):
+        send_text(sender, "धन्यवाद, आपका जवाब नोट कर लिया। दुकानदार इसे देखकर तय करेंगे।", case, "ack", "Reply to our supplier on WhatsApp.")
+        if (op := owner_phone()):
+            says = ", ".join(f"Rs {v:g}" for v in res["supplier_says"]) or "no"
+            send_text(op, f"Billkul: {_suppliers()[st['supplier_id']]['name']} replied to the read-back of the deal: {says}. "
+                          f"Not used on its own; you decide when the bill is checked.", case, "notify", "Message to the shop owner on WhatsApp.")
+    elif tries < 2:
+        send_text(sender, "माफ़ कीजिए, जवाब साफ़ नहीं हुआ। सही है तो 'हाँ' लिखें, नहीं तो सही संख्या लिखें।", case, "ack",
+                  "Reply to our supplier on WhatsApp.")
+
+
+def _apply_readback(case: Path, r: dict) -> dict:
+    """After the bill is checked: what the supplier confirmed in the read-back answers the bill's open questions,
+    but only values the voice note supports (readback.gate). Goes through answers.json + redecide, like any answer."""
+    from . import readback
+    from .pipeline import redecide
+    st = _state(case)
+    res = (st.get("readback") or {}).get("result")
+    if not res:
+        return r
+    transcript = ((r.get("reads") or {}).get("agreement") or {}).get("text", "")
+    new = readback.gate(r, res, transcript)
+    if not new:
+        return r
+    ans_f = case / "out" / "answers.json"
+    answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
+    answers.update(new)
+    with _lock:
+        st = _state(case)
+        st["readback"]["applied"] = new
+        _save(case, st)
+    return redecide(case, answers)
 
 
 def _status_line(d: dict) -> str:
@@ -406,6 +518,7 @@ def _run_case(case: Path) -> None:
                       case, "notify", "Message to the shop owner on WhatsApp.")
         traceback.print_exc()
         return
+    r = _apply_readback(case, r)
     _set(case, state="ready")
     ask_supplier(case, r)
     d = r["decision"]

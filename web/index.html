@@ -229,10 +229,14 @@ function inboxHtml(items){
     return `<li class="arriving"><span class="sup">${esc(i.supplier)}</span><span class="sub">${esc(have)}</span><span class="sub ${i.state==="error"?"red":""}">${esc(st)}</span></li>`;
   }).join("") + `<li><h2>Bills to check</h2></li>`;
 }
+/* ?since=20261203_1600 hides live WhatsApp bills that arrived before that time (for a clean demo recording; nothing is deleted) */
+const SINCE = new URLSearchParams(location.search).get("since");
+const keepCase = c => !SINCE || !/^wa_/.test(c.case) || (c.case.match(/_(\d{8}_\d{4})\d{2}$/)||[])[1] >= SINCE;
 async function loadList(quiet){
   const list = $("#list");
   try{
-    const [cases, inbox] = await Promise.all([api("/api/cases"), api("/api/inbox").catch(() => [])]);
+    const [allCases, inbox] = await Promise.all([api("/api/cases"), api("/api/inbox").catch(() => [])]);
+    const cases = allCases.filter(keepCase);
     const sig = JSON.stringify([cases, inbox, current]);
     if(quiet && sig===listSig) return cases;
     listSig = sig;
@@ -484,7 +488,18 @@ function approvalHtml(r){
 }
 
 const when = iso => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); };
-const OUTKIND = {ack:"receipt", question:"question", final:"message about the bill", notify:"alert"};
+const OUTKIND = {ack:"receipt", question:"question", final:"message about the bill", notify:"alert", readback:"read-back of the deal"};
+function readbackHtml(w, sup){
+  const rb = w.readback; if(!rb) return "";
+  const res = rb.result, applied = rb.applied || {};
+  let what;
+  if(!res) what = rb.expired ? "No reply before the bill arrived, so the bill's own checks decided." : "Waiting for the supplier's reply.";
+  else if(res.status==="confirmed") what = `${esc(sup)} confirmed it.`;
+  else if(res.status==="unclear") what = "The reply was not clear, so nothing was taken from it.";
+  else what = `${esc(sup)} replied with ${res.supplier_says.length ? res.supplier_says.map(rs).join(", ") : "“no”"}. Not used on its own: a supplier can’t change the agreed terms by replying.`;
+  const used = Object.keys(applied).length ? ` Used for the bill, because the voice note itself supports it: ${Object.entries(applied).map(([k,v])=>`${esc(k.split(":")[0].replace("_"," "))} ${esc(v)}`).join("; ")}.` : "";
+  return `<p class="done"><b>Read back to ${esc(sup)}</b> right after the voice note: “<span class="hi">${esc(rb.text_hi||"")}</span>” ${what}${used}</p>`;
+}
 function sentWord(m){
   if(m.status==="blocked_by_guard") return `<span class="red">held: failed the guard</span>`;
   if(m.status==="send_failed" || m.status==="not_sent") return `<span class="red">not sent</span>`;
@@ -505,7 +520,7 @@ function waHtml(r){
     if(m.note) what += ` <span class="quote">(${esc(m.note)})</span>`;
     return `<li><span class="when">${esc(when(m.at))}</span><span>${who} ${what}</span><span class="ws">${m.dir==="out" ? sentWord(m) : ""}</span></li>`;
   }).join("");
-  return `<section aria-labelledby="wh"><h2 id="wh">On WhatsApp</h2>${answered}<ol class="walog">${rows || `<li><span></span><span class="quote">No messages yet.</span><span></span></li>`}</ol>
+  return `<section aria-labelledby="wh"><h2 id="wh">On WhatsApp</h2>${readbackHtml(w, sup)}${answered}<ol class="walog">${rows || `<li><span></span><span class="quote">No messages yet.</span><span></span></li>`}</ol>
     <p class="quote">Every message Billkul sends passes Qwen3Guard first. Receipts and questions go out at once; a message about money waits for your approval.</p></section>`;
 }
 
@@ -582,7 +597,10 @@ async function badges(){
 }
 badges(); setInterval(badges, 15000);
 
-loadList().then(cases => { if(cases && cases.length) openCase(cases[0].case, false); });
+/* ?case=case04 opens that bill first; ?proof=1 opens the "How Billkul checked this" drawer (demo recording helpers) */
+const QS = new URLSearchParams(location.search);
+if(QS.get("proof")==="1") proofOpen = true;
+loadList().then(cases => { if(cases && cases.length) openCase((cases.find(c=>c.case===QS.get("case"))||cases[0]).case, false); });
 setInterval(() => loadList(true), 4000);  /* bills arriving on WhatsApp show up without a reload */
 </script>
 </body>

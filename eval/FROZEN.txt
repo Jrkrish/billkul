@@ -168,3 +168,14 @@ f64e69c6ce1ef630f05c434adaab4e04e51d3712f21d4d82a5ddfd15b1705989 *billkul/decide
 7f7561e50335df56169064dcc8eb6aecdff7c1a6207cd7f346605d25bb1987b7 *web/index.html
 # 3 Dec ~16:10: totals strip counts each supplier+invoice once (same bill appeared on several rows). Set C re-scored from cache after the live demo re-run refreshed the catalogue index: 14/16, 9/11, ₹0 overpaid, terms 93/100, unchanged (eval/setC/*_rerun_3dec.*; frozen files restored).
 1892537d854ec6b8a16b4c19f15884ad5017b8ae3b236a672ff4c8d90bfc266d *web/index.html
+
+# 3 Dec 2026 ~18:30: read-back of a voice deal (WA_READBACK=1, off by default). New billkul/readback.py; whatsapp.py routes a supplier reply to the open read-back before the chat-deal branch, sends the read-back from a worker (guard outside the lock, state re-checked under it), expires it when all papers are in, and after the bill is checked writes only answers the voice note supports (readback.gate: present or sound_present on the transcript) through answers.json + redecide. A supplier number never sets a value on its own. decide.py, pipeline.py, extract.py, numbers.py untouched (set C cannot move). Tests: tests/test_readback.py (13), wa_e2e PASS with and without READBACK=1. web/index.html: read-back line in the WhatsApp section; ?since/?case/?proof demo helpers.
+30dec4277c8126bc2e768a225c44398fa78ee0b15b9b03a867abe21e185c4050 *billkul/readback.py
+a005148bdf80b1d13eba0102c8a50869d183987f4f096b00a0f95cf56fe1d1e1 *billkul/whatsapp.py
+071a2b54a7f0caa0af89c8739578efb939c64e9f0d44507af1b9234f381b3234 *tests/test_readback.py
+beb5d9b22cb2634fc6b616663b56db1ceb20558ea633b89458984062d11cc5cc *tests/wa_e2e.py
+9613c6134557f04ee2d8158366a9174da66638199cf4d7c56b2ee9d62e401eb4 *web/index.html
+# 3 Dec ~19:00 review fixes to read-back: 'haan, 265' is no longer a yes to 255; Devanagari yes/no words matched as whole words only (हा not inside कहा, जी not inside जीएसटी); the voice_rate question is never answered by a read-back (it stays the owner's; live run 2). 23 offline tests, wa_e2e PASS with and without READBACK=1.
+3e64685b4e63267536c9ed45ee71feaa20aaeac62607f42c47044a624439c86e *billkul/readback.py
+92158d1bd3d3f0aad195d1c5a7b48117a4e3b8258ba73d1d831431cf3b5d23d2 *tests/test_readback.py
+9613c6134557f04ee2d8158366a9174da66638199cf4d7c56b2ee9d62e401eb4 *web/index.html

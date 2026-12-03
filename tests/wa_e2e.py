@@ -36,6 +36,8 @@ TWILIO = os.environ.get("PROVIDER") == "twilio"
 PUBLIC = "https://example-tunnel.trycloudflare.com"
 os.environ["WA_PROVIDER"] = "twilio" if TWILIO else "meta"  # never inherit the real whatsapp.env choice
 os.environ["WA_CAPTURE_DIR"] = ""  # never inherit test-recording mode from whatsapp.env
+READBACK = os.environ.get("READBACK") == "1"  # READBACK=1: also test the read-back of the voice deal
+os.environ["WA_READBACK"] = "1" if READBACK else ""
 if TWILIO:
     os.environ.update({"WA_PROVIDER": "twilio", "TWILIO_ACCOUNT_SID": "ACtest", "TWILIO_AUTH_TOKEN": "tw-secret",
                        "TWILIO_WHATSAPP_FROM": "+14155238886", "WA_PUBLIC_URL": PUBLIC, "TWILIO_API_BASE": f"http://127.0.0.1:{FAKE}"})
@@ -183,6 +185,16 @@ def main() -> None:
         wait(lambda: len(texts_to(SUPPLIER)) >= 1, "supplier gets a Hindi receipt for the voice note")
         case = whatsapp.wa_cases()[0]
         assert (case / "agreement.wav").exists() and len(whatsapp.wa_cases()) == 1
+        if READBACK:
+            # 1b. Billkul reads the deal back; the supplier's "haan" is a read-back answer, not a chat-deal line
+            wait(lambda: any("वॉइस नोट से हमने समझा" in t for t in texts_to(SUPPLIER)), "supplier gets the read-back of the deal")
+            print("      read-back:", [t for t in texts_to(SUPPLIER) if "समझा" in t][-1][:200])
+            post(msg(SUPPLIER, "rb1", "text", body="haan ji sahi hai"))
+            wait(lambda: (whatsapp._state(case).get("readback") or {}).get("result"), "supplier's 'haan' recorded as the read-back answer")
+            rbr = whatsapp._state(case)["readback"]["result"]
+            assert rbr["status"] == "confirmed" and not rbr["supplier_says"], rbr
+            assert not (case / "agreement.txt").exists(), "the 'haan' was taken as a line of a chat deal"
+            print("  ok  read-back confirmed:", rbr["values"])
         # 2. owner forwards the challan photo, caption names the supplier
         post(msg(OWNER, "w2", "image", id="m-challan", mime_type="image/jpeg", caption="gupta ji ka maal aaya"))
         wait(lambda: len(texts_to(OWNER)) >= 1, "owner gets an English receipt for the challan")
