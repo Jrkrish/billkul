@@ -49,6 +49,7 @@ BUYER = "Sharma Kirana Stores"
 OPEN_STATES = ("collecting", "checking", "waiting_supplier", "ready")
 SLOT_HI = {"agreement": "सौदे का वॉइस नोट या मैसेज", "challan": "डिलीवरी चालान की फोटो", "invoice": "बिल (PDF)"}
 GOT_HI = {"agreement": "मिल गया", "challan": "मिल गई", "invoice": "मिल गया"}  # फोटो is feminine
+SLOT_TA = {"agreement": "ஒப்பந்த வாய்ஸ் நோட் அல்லது மெசேஜ்", "challan": "டெலிவரி சலான் போட்டோ", "invoice": "பில் (PDF)"}
 SLOT_EN = {"agreement": "the deal (voice note or text)", "challan": "the delivery challan photo", "invoice": "the bill PDF"}
 AUDIO_EXT = {"audio/ogg": "ogg", "audio/opus": "ogg", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/aac": "m4a",
              "audio/x-m4a": "m4a", "audio/wav": "wav", "audio/x-wav": "wav"}
@@ -101,7 +102,8 @@ def supplier_phone(supplier_id: str) -> str | None:
 
 
 def _suppliers() -> dict[str, dict]:
-    return {r["supplier_id"]: r for r in csv.DictReader(open(ROOT / "data" / "seed" / "suppliers.csv", encoding="utf-8"))}
+    with open(ROOT / "data" / "seed" / "suppliers.csv", encoding="utf-8") as fh:
+        return {r["supplier_id"]: r for r in csv.DictReader(fh)}
 
 
 def _now() -> str:
@@ -293,14 +295,17 @@ def _capture(sender: str, msg: dict, entry: dict) -> None:
     order, through the same Meta download path as a live deal. No bill is opened. Used to record voice set D."""
     folder = Path(cfg()["WA_CAPTURE_DIR"])
     folder.mkdir(parents=True, exist_ok=True)
+    from .readers import sniff_audio
     with _lock:
-        n = len(list(folder.glob("*.ogg"))) + 1
+        log = folder / "arrivals.jsonl"
+        n = (sum(1 for _ in log.open(encoding="utf-8")) if log.exists() else 0) + 1
         try:
             data, mime = download_media(msg["audio"]["id"])
         except Exception as e:  # noqa: BLE001
             _log(None, {**entry, "note": f"capture download failed: {type(e).__name__}"})
             return
-        name = f"{n:02d}.ogg"
+        # fix (3 Dec 2026): voice set E arrived as audio/aac but was saved as .ogg; name the file by what it is
+        name = f"{n:02d}.{sniff_audio(data) or 'ogg'}"
         (folder / name).write_bytes(data)
         with (folder / "arrivals.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"n": n, "file": name, "wa_id": msg.get("id"), "at": entry["at"], "mime": mime,
@@ -379,6 +384,11 @@ def _after_paper(case: Path, sender: str, from_owner: bool, got: str) -> None:
         text = (f"Billkul: got {SLOT_EN[got]} for {sup['name']}. " +
                 (f"Still waiting for {', '.join(SLOT_EN[m] for m in missing)}." if missing else "All three papers are in. Checking the bill now."))
         send_text(sender, text, case, "ack", "Reply to the shop owner on WhatsApp.")
+    elif (sup.get("language") or "hi") == "ta":  # a Tamil-speaking supplier (added 3 Dec 2026)
+        text = (f"நன்றி, {SLOT_TA[got]} கிடைத்தது. " +
+                (f"இன்னும் வர வேண்டியவை: {', '.join(SLOT_TA[m] for m in missing)}." if missing else
+                 "எல்லா ஆவணங்களும் கிடைத்தன. பில்லைச் சரிபார்த்து பதில் அனுப்புகிறோம்."))
+        send_text(sender, text, case, "ack", "Reply to our supplier on WhatsApp.")
     else:
         text = (f"धन्यवाद, {SLOT_HI[got]} {GOT_HI[got]}। " +
                 (f"अभी बाकी: {', '.join(SLOT_HI[m] for m in missing)}।" if missing else "सब कागज़ मिल गए। हम बिल जाँच कर जवाब देंगे।"))
@@ -391,7 +401,8 @@ def _after_paper(case: Path, sender: str, from_owner: bool, got: str) -> None:
             st["state"] = "checking"
             _save(case, st)
         threading.Thread(target=_run_case, args=(case,), daemon=True).start()
-    elif got == "agreement" and readback_on() and not str(have["agreement"]).endswith(".txt"):
+    # read-back's template is Hindi, so it goes only to Hindi-speaking suppliers
+    elif got == "agreement" and readback_on() and (sup.get("language") or "hi") == "hi" and not str(have["agreement"]).endswith(".txt"):
         threading.Thread(target=_send_readback, args=(case,), daemon=True).start()
 
 
@@ -519,8 +530,11 @@ def _run_case(case: Path) -> None:
         traceback.print_exc()
         return
     r = _apply_readback(case, r)
-    _set(case, state="ready")
+    # fix (3 Dec 2026): ask first, then mark ready only if no question went out. Marking "ready" first left a moment
+    # where the bill looked finished before the supplier's question was sent (the end-to-end test caught it).
     ask_supplier(case, r)
+    if _state(case).get("state") != "waiting_supplier":
+        _set(case, state="ready")
     d = r["decision"]
     if (op := owner_phone()):
         send_text(op, f"Billkul: {d['supplier']['name']} bill {d['invoice']['no']} checked. {_status_line(d)} Open the approval screen to approve.",
@@ -612,19 +626,33 @@ def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
         if parsed["value"] is not None:
             st["asked"][qid]["answer"] = parsed["value"]
         _save(case, st)
+    tamil = (_suppliers()[st["supplier_id"]].get("language") or "hi") == "ta"
     if parsed["value"] is None:
+        if tamil:
+            opts = " அல்லது ".join(q["options"]) if q.get("options") else ""
+            send_text(sender, "மன்னிக்கவும், பதில் தெளிவாக இல்லை. " + (f"இவற்றில் ஒரு விலையை எழுதுங்கள்: {opts}." if opts else "விலையை எண்களில் மட்டும் எழுதுங்கள்."),
+                      case, "ack", "Reply to our supplier on WhatsApp.")
+            return
         opts = " या ".join(q["options"]) if q.get("options") else ""
         send_text(sender, "माफ़ कीजिए, जवाब साफ़ नहीं हुआ। " + (f"कृपया इनमें से एक रेट लिखें: {opts}।" if opts else "कृपया रेट सिर्फ़ अंकों में लिखें।"),
                   case, "ack", "Reply to our supplier on WhatsApp.")
         return
-    send_text(sender, f"धन्यवाद, रेट ₹{parsed['value']} नोट कर लिया।", case, "ack", "Reply to our supplier on WhatsApp.")
+    if tamil:
+        send_text(sender, f"நன்றி, விலை ₹{parsed['value']} குறித்துக்கொண்டோம்.", case, "ack", "Reply to our supplier on WhatsApp.")
+    else:
+        send_text(sender, f"धन्यवाद, रेट ₹{parsed['value']} नोट कर लिया।", case, "ack", "Reply to our supplier on WhatsApp.")
     ans_f = case / "out" / "answers.json"
     answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
     answers[qid] = parsed["value"]
     (case / "out" / "approval.json").unlink(missing_ok=True)
     r = redecide(case, answers)  # in the worker thread, so the new message is ready before we ask or notify
-    _set(case, state="ready")
+    with _lock:  # the answered question is closed; ask_supplier below opens the next one if there is one
+        st = _state(case)
+        st["state"] = "checking"
+        _save(case, st)
     ask_supplier(case, r)
+    if _state(case).get("state") != "waiting_supplier":
+        _set(case, state="ready")
     if (op := owner_phone()):
         d = r["decision"]
         send_text(op, f"Billkul: {d['supplier']['name']} answered: Rs {parsed['value']}. Bill {d['invoice']['no']} checked again. {_status_line(d)} Open the approval screen to approve.",

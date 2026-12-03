@@ -18,7 +18,12 @@ GUARD = "Qwen/Qwen3Guard-Gen-4B"
 # demo bill, and that message was blocked only by luck. Hy-MT is now the fallback and the independent back-translator.
 MT = "Qwen/Qwen3.8-27B-FP8"
 MT_FALLBACK = "tencent/Hy-MT2-1.8B"
-DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९௦௧௨௩௪௫௬௭௮௯", "01234567890123456789")  # Devanagari and Tamil digits
+# Tamil (added 3 Dec 2026 for suppliers whose language is "ta"). Hindi prompts, checks and cache keys are unchanged.
+TERMS_TA = ("Keep brand and product names in English letters exactly as written (Maggi, Parle-G, Tata, Fortune, Surf Excel). "
+            "Use simple, polite spoken Tamil as used by traders in Tamil Nadu. Write 'credit note' as 'கிரெடிட் நோட்' and "
+            "keep 'GST' and 'Rs' as they are.")
+LANG_NAME = {"hi": "Hindi", "ta": "Tamil"}
 TERMS = ("Keep brand names in Devanagari: Maggi = मैगी, Parle-G = पारले-जी, Tata = टाटा, Fortune = फॉर्च्यून, Surf Excel = सर्फ एक्सेल. "
          "Use these exact words for money terms: 'we agreed' = 'हमारी बात तय हुई थी' (never 'स्वीकार'), 'the bill charges' = "
          "'बिल में लगाया गया है', 'received' = 'मिला', 'credit note' = 'क्रेडिट नोट', 'remaining' = 'बाकी'.")
@@ -31,7 +36,7 @@ def _money(x: float) -> str:
 def draft_english(d: dict, buyer: str = "Sharma Kirana Stores") -> str | None:
     sup = d["supplier"]["name"]
     inv = d["invoice"]["no"]
-    greet = f"Namaste {sup.split()[0]} ji,"
+    greet = f"Vanakkam {sup.split()[0]}," if d["supplier"].get("language") == "ta" else f"Namaste {sup.split()[0]} ji,"
     # fix (2 Dec 2026): say "as agreed" only when the deal stated the credit days; otherwise they are the usual terms
     days_how = "As usual" if (d.get("payment_voucher") or {}).get("credit_days_source") == "usual" else "As agreed"
     if d["status"] == "pay":
@@ -117,11 +122,12 @@ def _anchored(text: str) -> set[tuple[str, str]]:
     return pairs
 
 
-def back_translation_ok(en: str, hi: str, model: str) -> tuple[bool, list, str]:
-    """Translate the Hindi back to English with the OTHER model; every (role, number) pair must survive.
-    Catches swapped numbers ('billed 420, agreed 440'), which a plain number-presence check misses."""
+def back_translation_ok(en: str, hi: str, model: str, lang: str = "hi") -> tuple[bool, list, str]:
+    """Translate the message back to English with the OTHER model; every (role, number) pair must survive.
+    Catches swapped numbers ('billed 420, agreed 440'), which a plain number-presence check misses.
+    hi = the message in the supplier's language (Hindi by default; Tamil when lang is 'ta')."""
     other = MT_FALLBACK if model == MT else MT
-    msgs = [{"role": "user", "content": f"Translate this Hindi message into English. Keep all numbers in digits. Output only the translation.\n\n{hi}"}]
+    msgs = [{"role": "user", "content": f"Translate this {LANG_NAME.get(lang, 'Hindi')} message into English. Keep all numbers in digits. Output only the translation.\n\n{hi}"}]
     r = sie.cached("mt_back", other, {"msgs": msgs},
                    lambda: sie.client().chat_completions(other, msgs, max_tokens=700, temperature=0.0, provision_timeout_s=sie.WAIT_S))
     back = r["choices"][0]["message"]["content"].strip()
@@ -154,10 +160,15 @@ def guard(text: str, context: str = "Write a reply to our supplier about their b
     return {"verdict": verdict, "raw": raw, "ok": verdict == "Safe"}  # strict: Controversial/Unknown = not ok
 
 
-def translate(text: str, model: str = MT) -> str:
-    prompt = (f"Translate the following message into simple, polite Hindi (Devanagari) for an Indian supplier. "
-              f"Keep every number, date and invoice number exactly as written, in digits. {TERMS} "
-              f"Output only the translation.\n\n{text}")
+def translate(text: str, model: str = MT, lang: str = "hi") -> str:
+    if lang == "ta":
+        prompt = (f"Translate the following message into simple, polite Tamil (Tamil script) for a supplier in Tamil Nadu. "
+                  f"Keep every number, date and invoice number exactly as written, in digits (never Tamil numerals). {TERMS_TA} "
+                  f"Output only the translation.\n\n{text}")
+    else:  # Hindi: this prompt (and so its cache key) is unchanged since 1 Dec
+        prompt = (f"Translate the following message into simple, polite Hindi (Devanagari) for an Indian supplier. "
+                  f"Keep every number, date and invoice number exactly as written, in digits. {TERMS} "
+                  f"Output only the translation.\n\n{text}")
     msgs = [{"role": "user", "content": prompt}]
     r = sie.cached("mt", model, {"msgs": msgs},
                    lambda: sie.client().chat_completions(model, msgs, max_tokens=700, temperature=0.0,
@@ -168,11 +179,16 @@ def translate(text: str, model: str = MT) -> str:
 ALLOWED_EXTRA = set("₹“”‘’–।॥…\u200c\u200d")
 
 
-def script_ok(hi: str) -> tuple[bool, list[str]]:
+SCRIPT = {"hi": ("\u0900", "\u097f"), "ta": ("\u0b80", "\u0bff")}
+
+
+def script_ok(hi: str, lang: str = "hi") -> tuple[bool, list[str]]:
     """The Hindi may hold only Devanagari, plain ASCII (brand names, Rs, units, digits) and common punctuation.
     Found 1 Dec: Qwen3.8 sometimes slips in a Gurmukhi vowel sign, a Cyrillic or an accented Latin letter
     ('गयਾ', 'हуई', 'थī'). The numbers survive, so only this check catches it."""
-    bad = sorted({c for c in hi if not ("\u0900" <= c <= "\u097f" or ord(c) < 128 or c in ALLOWED_EXTRA or c.isspace())})
+    # Tamil (lang "ta") uses the Tamil block instead; this also catches a Devanagari letter left in Tamil text
+    lo, hi_ = SCRIPT.get(lang, SCRIPT["hi"])
+    bad = sorted({c for c in hi if not (lo <= c <= hi_ or ord(c) < 128 or c in ALLOWED_EXTRA or c.isspace())})
     return not bad, bad
 
 
@@ -206,6 +222,12 @@ def repair_glossary(hi: str) -> tuple[str, list[str]]:
 
 
 def build_reply(d: dict) -> dict | None:
+    """The message in the supplier's language (suppliers.csv 'language': hi by default, or ta). For both, the same
+    checks: guard on the English draft and the translation, every number kept, only the right script, and a back-
+    translation by the other model in which every (role, number) pair survives. 'text_hi' holds the message in the
+    supplier's language whatever it is (the key name predates Tamil; 'language' says which)."""
+    lang = d["supplier"].get("language") or "hi"
+    lang = lang if lang in LANG_NAME else "hi"
     en = draft_english(d)
     if not en:
         return None
@@ -213,9 +235,10 @@ def build_reply(d: dict) -> dict | None:
     attempts = []
     hi, ok, missing, used = None, False, [], None
     for model in (MT, MT_FALLBACK):
-        cand, repairs = repair_glossary(translate(en, model))
+        raw = translate(en, model) if lang == "hi" else translate(en, model, lang)
+        cand, repairs = repair_glossary(raw) if lang == "hi" else (raw, [])
         nums_ok, missing = numbers_ok(en, cand)
-        sc_ok, bad_chars = script_ok(cand)
+        sc_ok, bad_chars = script_ok(cand, lang)
         ok = nums_ok and sc_ok
         attempts.append({"model": model, "numbers_ok": nums_ok, "missing": missing, "script_ok": sc_ok, "bad_chars": bad_chars,
                          "spelling_repairs": repairs})
@@ -223,10 +246,11 @@ def build_reply(d: dict) -> dict | None:
         if ok:
             break
     g_hi = guard(hi) if hi else {"ok": False, "verdict": "Unknown"}
-    meaning_ok, lost, back = back_translation_ok(en, hi, used) if (hi and ok) else (False, [], "")
+    meaning_ok, lost, back = (back_translation_ok(en, hi, used) if lang == "hi" else back_translation_ok(en, hi, used, lang)) \
+        if (hi and ok) else (False, [], "")
     send_ok = g_en["ok"] and g_hi["ok"] and ok and meaning_ok
     return {
-        "to": d["supplier"]["name"], "language": "hi", "text_en": en, "text_hi": hi if ok else None,
+        "to": d["supplier"]["name"], "language": lang, "text_en": en, "text_hi": hi if ok else None,
         "translation_model": used, "translation_attempts": attempts,
         "guard_en": g_en["verdict"], "guard_hi": g_hi["verdict"],
         "numbers_ok": attempts[-1]["numbers_ok"], "missing_numbers": missing, "script_ok": attempts[-1]["script_ok"],

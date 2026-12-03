@@ -76,11 +76,46 @@ def _segments(reply: dict) -> tuple[str, list[dict]]:
     return text.strip(), segs
 
 
+def sniff_audio(data: bytes) -> str | None:
+    """The container from the file's own first bytes (a WhatsApp file's name or MIME type can be wrong)."""
+    if data[:4] == b"OggS":
+        return "ogg"
+    if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        return "wav"
+    if data[4:8] == b"ftyp":
+        return "m4a"
+    if data[:3] == b"ID3" or (len(data) > 1 and data[0] == 0xFF and data[1] & 0xE6 == 0xE2):
+        return "mp3"
+    if len(data) > 1 and data[0] == 0xFF and data[1] & 0xF6 == 0xF0:
+        return "aac"  # raw AAC (ADTS), e.g. a phone that sends voice as audio/aac
+    return None
+
+
+def aac_to_m4a(data: bytes) -> bytes:
+    """Raw AAC (ADTS) into an m4a container, audio not re-encoded. Found 3 Dec: voice notes from one phone arrived as
+    audio/aac, which SIE's Whisper rejects ('declared audio format does not match probed container'). Needs ffmpeg
+    (on PATH, or its path in FFMPEG); without it the error says what to do instead."""
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    exe = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
+    if not exe:
+        raise RuntimeError("voice note is raw AAC audio; install ffmpeg (or set FFMPEG) to read it, or send it as a WhatsApp voice note")
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = Path(d) / "in.aac", Path(d) / "out.m4a"
+        src.write_bytes(data)
+        subprocess.run([exe, "-v", "error", "-y", "-f", "aac", "-i", str(src), "-c:a", "copy", str(dst)], check=True, timeout=60)
+        return dst.read_bytes()
+
+
 def read_voice(path: Path, prompt: str | None = None) -> dict:
     """Transcribe twice: Hindi hint (Devanagari, best for numbers/terms) and English hint (Roman Hinglish,
     best for brand names). Measured 30 Nov: hint 'hi' WER 15.7% vs 21.5% without a hint (FLEURS, 20 clips)."""
     data = path.read_bytes()
-    fmt = AUDIO_FORMATS.get(path.suffix.lower(), "wav")
+    fmt = sniff_audio(data) or AUDIO_FORMATS.get(path.suffix.lower(), "wav")  # the bytes win over the file name
+    if fmt == "aac":
+        data, fmt = aac_to_m4a(data), "m4a"
     if fmt == "ogg":
         data = ogg_mark_end(data)
     hi_text, hi_segs = _segments(_whisper(data, fmt, "hi", prompt))

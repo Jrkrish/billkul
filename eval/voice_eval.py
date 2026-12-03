@@ -79,13 +79,19 @@ def as_before(ag: dict) -> dict:
 
 
 def main() -> None:
-    notes = sorted(p for p in (D / "audio").glob("*.ogg"))
+    # set E arrived as AAC audio files (the capture named them .ogg); SIE's Whisper accepts AAC only inside an m4a
+    # container, so each was copied into one with ffmpeg (-c:a copy, no re-encoding) before any scoring
+    m4a = D / "audio" / "m4a"
+    notes = sorted(m4a.glob("*.m4a")) if m4a.exists() else sorted(p for p in (D / "audio").glob("*.ogg"))
     rows = []
     for p in notes:
         n = int(p.stem)
         if n > len(LABELS):
             continue
-        lab = LABELS[n - 1]
+        # set E: recordings arrived out of script order; order.json pairs each recording with its line by the product
+        # and supplier heard (never by the numbers scored). Without the file, recording n is line n (set D).
+        order = json.loads((D / "order.json").read_text(encoding="utf-8"))["by_recording"] if (D / "order.json").exists() else None
+        lab = next(x for x in LABELS if x["id"] == order[str(n)]) if order else LABELS[n - 1]
         name = SUP[lab["supplier"]]["name"]
         exp = decide(papers(lab, truth_agreement(lab, p.name)), lab["supplier"], {})
         if exp["questions"]:  # N03: even heard perfectly, a rate unlike recent bills is confirmed; owner answers the truth

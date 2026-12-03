@@ -186,3 +186,49 @@ d0dd94bf4a9629dc8758ea967449d1a888d0eadb4b5e0f3fdd2d8bd9e7aee7ee *eval/stages.py
 # 3 Dec ~20:30: STAGES.md notes the set B line merge (two bill lines matched to one item overwrite each other in decide.py; b09 asked first, no money moved; known limit, not changed before submission) and the 5 non-catalogue deal/challan mentions.
 9cbbf74c7b5e2b080e6833056ae9e443d05a63625594cdcb9024e6603366f362 *eval/stages.py
 8d81efbb9fef59f89b62b164fb09efcca5539e5b905b5452336b8f6bc56d96fa *eval/STAGES.md
+
+# 3 Dec 2026: voice set E recordings (12 WhatsApp voice notes by the developer, captured in order by billkul.whatsapp._capture), hashed BEFORE scoring. Capture then moved to runs/capture_spare so nothing else can land in eval/voiceE/audio.
+0a6d4ede7ead7a35317e132e3c5f8f0bca29ba99ff020646b607676d40739af8 *eval/voiceE/audio/01.ogg
+39dff0e9ae57764a3bb5202ae0e0996fc204eea3dbebe966d0b1c27f2864d7ce *eval/voiceE/audio/02.ogg
+13c6dcb32b34e52a6c52484ff24e877589886e77c5445ee00ed5efd5cf372d59 *eval/voiceE/audio/03.ogg
+55b89be335643631a9d116884d7eb7f3cea348c02773a105b8f632f94354a052 *eval/voiceE/audio/04.ogg
+618e3d5030292bd1f41c5b94bcf3c5169ba06a7fdc7006b5138e48781a0f6ab5 *eval/voiceE/audio/05.ogg
+d7616c8d24274066a3bfd18d92c54277059076274f73b37811344c00f5dc2ac5 *eval/voiceE/audio/06.ogg
+064e0ebf0ad5a3ef943265d965ee28bf16c0228573a3545b599c3fb82eeb7595 *eval/voiceE/audio/07.ogg
+7c1fc987a8a5ce28487ae7a6aed9cd0bca198a03514d53d8a23e114397feca47 *eval/voiceE/audio/08.ogg
+ff12efee941f6c23f6ba54bad7951a9531c9f8249b363d7261817698e1edce2e *eval/voiceE/audio/09.ogg
+b2925d12fc4b290bdd632f5fb62f266abf99b854115f73d6664dbf09f48b04d6 *eval/voiceE/audio/10.ogg
+0c53043235b07e82e1f5d641f02c31809cb93859dd7c9d73c10a9274d0084d8f *eval/voiceE/audio/11.ogg
+fd6d76982c88228a2d036e82e26c5cd76359aebf55a07d6a407b535e7fcc27ea *eval/voiceE/audio/12.ogg
+e1b4704f2707d3e78d8b9adb69cb0c14af01add50c1af4228e35988944431517 *eval/voiceE/audio/arrivals.jsonl
+# 3 Dec 2026, before scoring set E: the 12 recordings are AAC (audio/aac, ADTS), not Ogg; billkul.whatsapp._capture named every file .ogg. SIE Whisper rejects raw AAC, so each was copied into an m4a container with ffmpeg 9.1 (-f aac -i NN.ogg -c:a copy NN.m4a; audio stream not re-encoded). voice_eval.py now reads eval/voiceE/audio/m4a/*.m4a when that folder exists (set D unaffected). No transcript or result was looked at before this entry.
+a87b31ca55a84f54878c9a93106f0d7aa87edf53e5959163231b5ee693e7c5c1 *eval/voiceE/audio/m4a/01.m4a
+b4abb91271bb4a586966ead2ff14c29bab24ef78b68d3e76544187b74529814e *eval/voiceE/audio/m4a/02.m4a
+d3e1f9a4927c56c8db1d0bbc73518583bd61bac0509edbb8ccfdc847c49b4ac8 *eval/voiceE/audio/m4a/03.m4a
+2fa2f283c56d292a2fc62e319e8128b711bc6d9e617ca127d5ada865c81b8ac5 *eval/voiceE/audio/m4a/04.m4a
+c9d6bb0e36c1b10558bddc0963c434e40f45666bd429720307d9fb85f7390832 *eval/voiceE/audio/m4a/05.m4a
+2280c329aaaaa27348ab9a3acf378369a979b67859808ef841a78287b01a96a1 *eval/voiceE/audio/m4a/06.m4a
+6c04528fa582f6dc9d0a10d7d5ee8227bff58b42b0a35ff4ab97f9755c3018cc *eval/voiceE/audio/m4a/07.m4a
+8f3b47682ee997a882cb6897af16a3a909835de49e6476a6b4bd3df9c077b0fb *eval/voiceE/audio/m4a/08.m4a
+516c5669fee786da08001d01769c840ee9f938995a1812441fed9cfd24a4c4d9 *eval/voiceE/audio/m4a/09.m4a
+44b22282fa3203f815e5515a6c512ea0de96eb0bd73031074b24d41fd1194b67 *eval/voiceE/audio/m4a/10.m4a
+27e6f890c685729ee73f5640c9d15e96fccd1a1a19d0bd1c07242dcb1c75628d *eval/voiceE/audio/m4a/11.m4a
+e96b2c28ca53d3dab9676ccd73738630e1fdd0e50250d26ef860fa6bbeaa1359 *eval/voiceE/audio/m4a/12.m4a
+7468fa4b245846c8b87fc59f8ff56789a23710c6bf20a7c8051255ec1ee186d9 *eval/voice_eval.py
+# correction to the entry above: the voice_eval.py hash above is the file BEFORE the m4a change (the edit had not applied; that run was stopped before scoring anything). The changed file:
+6315113a95593ac42d1a5816c926eba919e50fd42e7c2bd6afac8b96c2174d8a *eval/voice_eval.py
+# 3 Dec 2026: set E's first scoring run paired every recording with the wrong line (recordings arrived out of script order); its numbers are void (kept in eval/voiceE/void_first_run/). Pairing by the product and supplier heard in each recording written to eval/voiceE/order.json; voice_eval.py reads it. Code under test unchanged (numbers.py, extract.py hashes as above). Note: the first run also passed the wrong supplier name to the extractor, so the re-run makes new extraction calls.
+64ad46e5bc2bd00246b11f03c5073a02f89244bdb2bba8ff990842c6e07d798c *eval/voiceE/order.json
+deb2aeb022d7a06743408f71bbcf3fc4f4a4a7e5dfc4d9cc8cc787ae937b64a7 *eval/voice_eval.py
+6257b445ce9b92b1962657d122f2bbdf3c4d85f50fb3e8b79134102cfde1a65f *billkul/numbers.py
+590c8eba7a19bd67e52d22cd68922bfb7571e4fa3b84371733b0827cd83a90d5 *billkul/extract.py
+# 3 Dec 2026: voice set E scored with the pairing above (fair test of the sound reader; code hashes unchanged): decided wrong without asking 4/12 (2 Dec morning code) -> 0/12 (numbers read by sound) -> 1/12 (+ Whisper prompt); rate heard right 3 -> 8/12; quantity 7 -> 8/12; decided right with no question 2 -> 5/12; asked first 6 -> 7/12.
+a33df9a4ca189704363b8a8f1552f2086192a7618028d36d906b945cdeaf9549 *eval/voiceE/results.json
+5aa28f3dd0b0a1af5850e0fde091789424fa72d107b1eeb771cb1c055661f78b *eval/voiceE/RESULTS.md
+# 3 Dec 2026 evening, logged before commit: readers.py (audio container read from the bytes; AAC repackaged to m4a with ffmpeg; Ogg/WAV/m4a files read exactly as before, so set D and the cache are unaffected; used by the set E re-score), reply.py (Tamil branch for suppliers with language ta; Hindi replies proven identical on 52 deals), whatsapp.py (Tamil receipts, read-back only for Hindi suppliers, capture names files by format, ask-then-ready ordering fix), suppliers.csv (+SUP-MURUGAN, ta). Tamil on set C: 8/10 drafted messages passed every automatic check (eval/tamil/). 28 offline tests; wa_e2e PASS twice with and without READBACK=1.
+48ef873f65058f55b1f2af218b100aab2f38ee146321600ef369a78f804fb556 *billkul/readers.py
+76c6209b249a9e293f8694a6a054e83cfb99625adff00b1723fe02c78cf26a46 *billkul/reply.py
+c80163c19a4cdd7469a4bf1ab7cb0c5f51d95a810b92c4436003cbc424959824 *billkul/whatsapp.py
+433b57e8fc126fde45753e6f0130b580f04e9a2819140b64fdbf6a4201223f6d *data/seed/suppliers.csv
+cf82b487d2fcaee3e9be2c9dcccff1891d730a17b962f3a8a77ed1daa94b9a8d *eval/tamil_replies.py
+dfbf9df42d89d47c031183a0429f56ea4df520c20a6e3f7e9c8c8eeef62869b1 *tests/test_tamil.py
