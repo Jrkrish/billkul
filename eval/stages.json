@@ -1,0 +1,300 @@
+{
+ "stages": [
+  {
+   "set": "A",
+   "label": "dev, 26 deals",
+   "terms": [
+    132,
+    136
+   ],
+   "items": [
+    42,
+    42
+   ],
+   "decisions": [
+    26,
+    26
+   ],
+   "amounts": [
+    19,
+    19
+   ],
+   "overpaid": 0.0,
+   "paid_not_asked": 0,
+   "replies": [
+    21,
+    22
+   ],
+   "credits": 325.7307692307692
+  },
+  {
+   "set": "B",
+   "label": "dev, 16 deals",
+   "terms": [
+    101,
+    106
+   ],
+   "items": [
+    35,
+    37
+   ],
+   "decisions": [
+    16,
+    16
+   ],
+   "amounts": [
+    12,
+    12
+   ],
+   "overpaid": 0.0,
+   "paid_not_asked": 0,
+   "replies": [
+    12,
+    13
+   ],
+   "credits": 425.0625
+  },
+  {
+   "set": "C",
+   "label": "hold-out, 16 deals",
+   "terms": [
+    93,
+    100
+   ],
+   "items": [
+    35,
+    35
+   ],
+   "decisions": [
+    14,
+    16
+   ],
+   "amounts": [
+    9,
+    11
+   ],
+   "overpaid": 0.0,
+   "paid_not_asked": 0,
+   "replies": [
+    10,
+    10
+   ],
+   "credits": 412.9375
+  }
+ ],
+ "layers": {
+  "bge-m3 + spelling, best match": {
+   "agreed": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "C: 'fortune tin' -> SKU-FOR-1L"
+    ]
+   },
+   "received": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "billed": {
+    "n": 110,
+    "auto": 110,
+    "asked": 0,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "all": {
+    "n": 332,
+    "auto": 332,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "C: 'fortune tin' -> SKU-FOR-1L"
+    ]
+   }
+  },
+  "+ Qwen3 reranker, best match": {
+   "agreed": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 2,
+    "wrong_examples": [
+     "A: 'maggi peti' -> SKU-MAG-04",
+     "C: 'patanjali dant kanti' -> SKU-PSD-150"
+    ]
+   },
+   "received": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "billed": {
+    "n": 110,
+    "auto": 110,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K"
+    ]
+   },
+   "all": {
+    "n": 332,
+    "auto": 332,
+    "asked": 0,
+    "wrong": 3,
+    "wrong_examples": [
+     "A: 'maggi peti' -> SKU-MAG-04",
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K",
+     "C: 'patanjali dant kanti' -> SKU-PSD-150"
+    ]
+   }
+  },
+  "Reranker, only if it is at least 0.8 sure": {
+   "agreed": {
+    "n": 111,
+    "auto": 110,
+    "asked": 1,
+    "wrong": 1,
+    "wrong_examples": [
+     "A: 'maggi peti' -> SKU-MAG-04"
+    ]
+   },
+   "received": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "billed": {
+    "n": 110,
+    "auto": 110,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K"
+    ]
+   },
+   "all": {
+    "n": 332,
+    "auto": 331,
+    "asked": 1,
+    "wrong": 2,
+    "wrong_examples": [
+     "A: 'maggi peti' -> SKU-MAG-04",
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K"
+    ]
+   }
+  },
+  "+ code checks (size, pack, brand), best match": {
+   "agreed": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "C: 'patanjali dant kanti' -> SKU-PSD-150"
+    ]
+   },
+   "received": {
+    "n": 111,
+    "auto": 111,
+    "asked": 0,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "billed": {
+    "n": 110,
+    "auto": 110,
+    "asked": 0,
+    "wrong": 1,
+    "wrong_examples": [
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K"
+    ]
+   },
+   "all": {
+    "n": 332,
+    "auto": 332,
+    "asked": 0,
+    "wrong": 2,
+    "wrong_examples": [
+     "B: 'TATA SALT LITE 1KG' -> SKU-TSL-1K",
+     "C: 'patanjali dant kanti' -> SKU-PSD-150"
+    ]
+   }
+  },
+  "Billkul: + asks when the lead is under 0.10": {
+   "agreed": {
+    "n": 111,
+    "auto": 110,
+    "asked": 1,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "received": {
+    "n": 111,
+    "auto": 110,
+    "asked": 1,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "billed": {
+    "n": 110,
+    "auto": 108,
+    "asked": 2,
+    "wrong": 0,
+    "wrong_examples": []
+   },
+   "all": {
+    "n": 332,
+    "auto": 328,
+    "asked": 4,
+    "wrong": 0,
+    "wrong_examples": []
+   }
+  }
+ },
+ "unscored": [
+  {
+   "set": "A",
+   "kind": "billed",
+   "text": "EVEREST GARAM MSL 100G",
+   "truth": [],
+   "cands": null,
+   "verdict": null
+  },
+  {
+   "set": "B",
+   "kind": "billed",
+   "text": "TATA SALT 1KG",
+   "truth": [
+    "SKU-TSL-1K"
+   ],
+   "cands": null,
+   "verdict": null
+  },
+  {
+   "set": "B",
+   "kind": "billed",
+   "text": "SANTOOR SANDAL 100G",
+   "truth": [],
+   "cands": null,
+   "verdict": null
+  },
+  {
+   "set": "C",
+   "kind": "billed",
+   "text": "PTJL DANT KANTI 200G",
+   "truth": [],
+   "cands": null,
+   "verdict": null
+  }
+ ]
+}

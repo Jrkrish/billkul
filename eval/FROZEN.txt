@@ -179,3 +179,10 @@ beb5d9b22cb2634fc6b616663b56db1ceb20558ea633b89458984062d11cc5cc *tests/wa_e2e.p
 3e64685b4e63267536c9ed45ee71feaa20aaeac62607f42c47044a624439c86e *billkul/readback.py
 92158d1bd3d3f0aad195d1c5a7b48117a4e3b8258ba73d1d831431cf3b5d23d2 *tests/test_readback.py
 9613c6134557f04ee2d8158366a9174da66638199cf4d7c56b2ee9d62e401eb4 *web/index.html
+
+# 3 Dec 2026 ~20:00: report-only per-stage evaluation (eval/stages.py -> eval/STAGES.md, eval/stages.json). Sets A and B re-scored from cache (eval/results_stages_3dec.json, eval/setB/results_stages_3dec.json; frozen results restored), set C from eval/setC/results_rerun_3dec.json. No product code or threshold changed. A confidence-threshold sweep was tried first and dropped: it was flat (108/110 at every threshold) and hid the set B lines whose scores were not kept.
+d0dd94bf4a9629dc8758ea967449d1a888d0eadb4b5e0f3fdd2d8bd9e7aee7ee *eval/stages.py
+5dfcc65706eed504f02fe89bc9030b2e6f98a081449c0b9eba5f6eafb16c45b5 *eval/STAGES.md
+# 3 Dec ~20:30: STAGES.md notes the set B line merge (two bill lines matched to one item overwrite each other in decide.py; b09 asked first, no money moved; known limit, not changed before submission) and the 5 non-catalogue deal/challan mentions.
+9cbbf74c7b5e2b080e6833056ae9e443d05a63625594cdcb9024e6603366f362 *eval/stages.py
+8d81efbb9fef59f89b62b164fb09efcca5539e5b905b5452336b8f6bc56d96fa *eval/STAGES.md
