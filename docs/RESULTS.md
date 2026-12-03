@@ -1,0 +1,132 @@
+# Results in full
+
+The README shows the two headline tables (hold-out set C and voice set E). Everything measured is here, in the order it was measured, with what each set may and may not claim.
+
+Measured with an independent, synthetic test set. The method protects against grading our own homework:
+- A separate helper wrote the deals and their true answers from the business rules alone, without seeing any Billkul code or prompts.
+- The baselines and the system code were **hash-frozen before each test set existed** (`eval/FROZEN.txt`).
+- A deal that **asks** a question pays nothing yet, so the "overpaid" row counts only real money lost.
+
+**Newest hold-out, set C (16 deals, code frozen 1 Dec 2026 before the deals were written):**
+
+| | Keyword + fuzzy | One LLM call (Qwen3.8-27B) | One LLM call + catalogue + history | **Billkul** |
+| --- | --- | --- | --- | --- |
+| Decision right (pay / hold / ask) | 31% (5/16) | 75% (12/16) | 75% (12/16) | **88% (14/16)** |
+| Amount to withhold exact (±₹1) | 0% (0/11) | 45% (5/11) | 45% (5/11) | **82% (9/11)** |
+| ₹ that would be **overpaid** | ₹0 | ₹2,678.60 | ₹2,880.60 | **₹0** |
+| Deals **paid when it should have asked** | 0 | 2 | 2 | **0** |
+| ₹ wrongly withheld | ₹0 | ₹94.40 | ₹132.00 | **₹0** |
+| Bill line → right catalogue item or "no match" | 60% (21/35) | — | — | **100% (35/35)** |
+| Deal terms extracted (qty, rate, credit days, freight) | 23% (23/100) | — | — | 88% (88/100) |
+| SIE credits per deal (1 credit = $0.00001) | 57 | 152 | 214 | 413 (582 with the Hindi message) |
+
+**Billkul's two misses on set C** (c01 Maggi, c14 Parle-G): it was only about 50% sure that an item name on the bill or slip was the catalogue item, so it **asked a person to confirm the item** instead of holding. The claim it had computed was exactly right (₹84.00 and ₹141.60), but the scorer counts "ask" as wrong when the answer is "hold", and so do we. No money would have moved without a person.
+
+**Hindi messages on set C:** all **10 messages Billkul drafted** passed every check (c01 and c14 produced none, because Billkul asked instead of holding). Four chats on set C mix in Devanagari lines.
+
+**What changed after set C was scored (2 Dec), measured again on all three sets.** Reading set C's mistakes showed Qwen3.8 turning spoken number words into wrong digits: "pachees" (25) became 50, "tees" (30) became 3, "bees" (20) became 2. The decisions survived, because the money uses the challan's count, but the deal terms were wrong. With numbers read by code (model calls reused from cache, so only the code changed):
+
+| Set | Decisions right | Exact amount | Deal terms right | Overpaid |
+| --- | --- | --- | --- | --- |
+| A | 26/26 | 19/19 | 130 → **132**/136 | ₹0 |
+| B | 16/16 | 12/12 | 98 → **101**/106 | ₹0 |
+| C | 14/16 (same) | 9/11 (same) | 88 → **93**/100 | ₹0 |
+
+This is measured on sets already seen, so it is a check that nothing broke, not a fresh claim. The headline numbers above stay the frozen ones. A first version of this change dropped set C to 11/16; two of those were bugs in the new reader (fixed) and one was the model inventing a quantity the deal never stated (now dropped, not asked).
+
+**Each stage on its own** (re-run 3 Dec 2026 from cache with today's code, so set C here is a re-run, not its first score; A and B were seen while building). Full report: [eval/STAGES.md](../eval/STAGES.md), made by `uv run python eval/stages.py` with no model calls.
+
+| Stage | Done by | A (dev) | B (dev) | C (hold-out) |
+| --- | --- | --- | --- | --- |
+| Deal terms extracted | Qwen3.8-27B + code checks | 132/136 | 101/106 | 93/100 |
+| Bill line to the right item, or "no match" | bge-m3, Qwen3-Reranker-4B + code checks | 42/42 | 35/37 | 35/35 |
+| Decision right | plain Python | 26/26 | 16/16 | 14/16 |
+| Exact amount to hold (±₹1) | plain Python | 19/19 | 12/12 | 9/11 |
+| Hindi reply passed every check, of those drafted | Qwen3.8, Hy-MT2, Qwen3Guard | 21/22 | 12/13 | 10/10 |
+
+**Item matching, one layer at a time.** Every item mention with saved scores (332 across the three sets, mostly dev data: the deal text, the challan and the bill line for each item), replayed one layer at a time on the four candidates Billkul kept:
+
+| Method | Matched without asking | Asked a person | Wrong matches |
+| --- | --- | --- | --- |
+| bge-m3 + spelling, best match | 332 | 0 | 1 |
+| + Qwen3 reranker, best match | 332 | 0 | 3 |
+| Reranker, only if it is at least 0.8 sure | 331 | 1 | 2 |
+| + code checks (size, pack, brand), best match | 332 | 0 | 2 |
+| **Billkul: + asks when the best item leads the next by under 0.10** | 328 | 4 | **0** |
+
+Every layer alone gets almost everything right on this data, and each still makes a wrong match somewhere ("maggi peti" as the 4-pack, "fortune tin" as the 1-litre). The last rule turns those into questions. Items that are not in the catalogue (3 bill lines, 5 deal or challan mentions) are not in the table: Billkul said "no match" or asked for every one. No threshold was changed after seeing this.
+
+![How Billkul checked this: every SIE call for one bill, with its step, model, time and credits](img/trace.png)
+
+**Voice set D: real WhatsApp voice notes (24, one speaker).** The hold-out sets are text chats, so speech was never measured. The developer recorded 24 deal lines as WhatsApp voice notes; the labels, the scorer and every setting were hashed in `eval/FROZEN.txt` before recording. Half the lines are deliberately tricky (15/50, 14/40, 16/60, English vs Hindi number words). Each note decides a bill built from its label.
+
+| | Before 2 Dec fixes | Numbers read by code | + Whisper word prompt |
+| --- | --- | --- | --- |
+| Quantity heard right | 11/24 | 11/24 | 8/24 |
+| Rate heard right | 7/24 | 7/24 | 5/24 |
+| Decided right, no question | 9/24 | 8/24 | 4/24 |
+| Asked first (safe) | 7/24 | 10/24 | 15/24 |
+| **Decided wrong without asking** | **8/24** | **6/24** | **5/24** |
+
+Plainly: **speech-to-text is the weakest link.** Whisper heard the sounds of the numbers but spelled them as spoken in this speaker's accent ("चार सव पन्रा" for chaar sau pandrah, 415; "अत्तारा सा" for attharah sau, 1,800), and the model then turned those spellings into wrong digits (1,800 → 800, 6,200 → 2,700). Product names and units were heard correctly, which points away from background noise. A word prompt for Whisper fixed product names in a probe on the live clips but made numbers worse here, so Billkul does not use it. Limits: one speaker who is not a fluent Hindi speaker, 24 notes, half adversarial. Per-note table: `eval/voiceD/RESULTS.md`. The recordings themselves stay private.
+
+**Then the numbers were read by sound** (see How it works). On the same 24 notes, **built and tuned on them, so this is not a fair claim**: quantity heard right 11 → 20/24, rate heard right 7 → 16/24, decided right with no question 9 → 15/24, asked first 9/24, and **decided wrong without asking 8 → 0/24** (`eval/voiceD/RESULTS_sound_dev.md`). On 71 existing deal texts the sound reader found no number the old reader didn't. The fair test is **voice set E**: 12 new notes with different products, numbers and word order, labels hashed in `eval/FROZEN.txt` after the reader was finished and before recording, recordings hashed before scoring:
+
+| Voice set E (fair test, 12 new notes) | 2 Dec morning code | Numbers read by sound | + Whisper prompt |
+| --- | --- | --- | --- |
+| Quantity heard right | 7/12 | 8/12 | 8/12 |
+| Rate heard right | 3/12 | **8/12** | 7/12 |
+| Decided right, no question | 2/12 | 5/12 | 4/12 |
+| Asked first (safe) | 6/12 | 7/12 | 7/12 |
+| **Decided wrong without asking** | **4/12** | **0/12** | 1/12 |
+
+One speaker, 12 notes: a small sample. Billkul still asked first on 7 of 12. Per-note table and how the run was done: `eval/voiceE/`.
+
+**Earlier hold-out, set B (16 deals, run after the set A fixes; before the Hindi-message changes of 1 Dec):**
+
+| | Keyword + fuzzy | One LLM call (Qwen3.8-27B) | One LLM call + catalogue + history | **Billkul** |
+| --- | --- | --- | --- | --- |
+| Decision right (pay / hold / ask) | 38% (6/16) | 75% (12/16) | 69% (11/16) | **100% (16/16)** |
+| Amount to withhold exact (±₹1) | 17% (2/12) | 42% (5/12) | 50% (6/12) | **100% (12/12)** |
+| ₹ that would be **overpaid** | ₹0 | ₹241.92 | ₹89.50 | **₹0** |
+| Deals **paid when it should have asked** | 0 | 2 | 3 | **0** |
+| ₹ wrongly withheld | ₹0 | ₹44.20 | ₹40.20 | ₹0 |
+| Bill line → right catalogue item or "no match" | 73% (27/37) | — | — | 95% (35/37) |
+| Deal terms extracted (qty, rate, credit days, freight) | 28% (30/106) | — | — | 92% (98/106) |
+| SIE credits per deal (1 credit = $0.00001) | 57 | 163 | 368 | 425 (749 with the Hindi reply) |
+
+Every test deal's agreement is a **WhatsApp text chat**. Voice was measured separately (FLEURS and the 3 real notes, below), so this table is not a voice result.
+
+**Hindi replies on set B:** of the 13 deals that needed a supplier message, **9 passed every check** and **4 were blocked for a person to review** (a blocked reply is never sent). Reading those blocks showed a real flaw: the small translator once turned "difference including GST" into "insurance ... excluding GST". Qwen3.8 now translates, Hy-MT checks it back, and the checks above were added; set C (10 of 10 drafted messages passed) is the first fair measure of that change.
+
+**First run, set A (26 deals, frozen code, before any fix):**
+
+| | Keyword + fuzzy | One LLM call | **Billkul** |
+| --- | --- | --- | --- |
+| Decision right | 46% (12/26) | 81% (21/26) | **88% (23/26)** |
+| Amount exact | 21% (4/19) | 53% (10/19) | **84% (16/19)** |
+| ₹ overpaid / paid when it should have asked | ₹411.60 / 1 | ₹1,505.40 / 3 | **₹0** / 1 (a ₹150 "HAMMALI" charge it missed) |
+| ₹ wrongly withheld | ₹0 | ₹76 | ₹1,252.16 |
+
+**What set A's misses taught us** (all fixed, logged in `eval/FROZEN.txt`, then measured on set B):
+1. Charge rows without a line number (HAMMALI) were dropped by the bill parser.
+2. The ₹0.50 rate tolerance was applied to the check but not to the claim.
+3. "TATATEAGOLD 1KG", a PDF that lost its spaces, matched Tata **Salt** at a displayed 100%. Names are now also compared without spaces, and the shown confidence drops when the runner-up is close.
+4. The model subtracted a "2 carton kam" note from a written "18 carton". Code now restores the number written on the slip line.
+
+After the fixes, set A scores 100%/100%, but that is tuned on A and not a fair claim. Sets B and C are the fair ones.
+
+**Known error on set B:** "TATA SALT LITE 1KG" was matched to regular Tata Salt. The decision was still right, because that deal had to ask anyway. Left unfixed so set B stays a clean hold-out.
+
+**How to read this honestly:**
+- 16 deals per hold-out set is a small sample.
+- The test challans are a handwriting-style font, and the bills come from two templates. Real documents will be harder.
+- The LLM baselines are an open 27B model on SIE, not a frontier model.
+- Billkul costs about 2–3× a single LLM call: 413 SIE credits per deal on set C (about ₹0.35; about ₹0.50 with the Hindi message), plus a one-time catalogue index (1,554 credits on the set C run). The extra cost buys exact amounts and zero overpayment on these tests.
+- Full per-deal tables: `eval/setC/RESULTS.md`, `eval/setB/RESULTS.md`, `eval/setA_frozen/RESULTS.md`, `eval/setA_after_fixes/RESULTS.md`.
+
+Also measured:
+- **Speech:** on 20 Google FLEURS Hindi clips, whisper-large-v3-turbo on SIE scored 21.5% word error rate with no hint and **15.7%** with the `hi` hint (strict scoring).
+- **Real voice notes:** on the 3 real deal notes, every number and term was heard correctly. Brand names were misspelt; matching recovers them.
+- **Handwriting:** on 4 real handwritten challans (Roman Hinglish), the item, quantity and unit were correct 4/4. Handwritten Devanagari is untested.
+
