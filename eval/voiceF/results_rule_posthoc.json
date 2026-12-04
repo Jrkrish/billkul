@@ -1,0 +1,749 @@
+{
+ "score": {
+  "before": {
+   "all": {
+    "n": 12,
+    "qty_ok": 6,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 12,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  },
+  "after": {
+   "all": {
+    "n": 12,
+    "qty_ok": 9,
+    "rate_ok": 1,
+    "right": 0,
+    "asked": 12,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  },
+  "prompt": {
+   "all": {
+    "n": 12,
+    "qty_ok": 8,
+    "rate_ok": 1,
+    "right": 0,
+    "asked": 12,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "n": 1,
+   "id": "F01",
+   "say": "Gupta ji, Wagh Bakri chai paanch peti bhejo, rate teis sau chaalis.",
+   "truth": {
+    "qty": 5,
+    "rate": 2340
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "गुपता जी वाक बक्री चाई पांच पेती बेजो एट तीस सा चालीश",
+    "qty": 5,
+    "rate": 140,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-WAG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 11550.0
+   },
+   "after": {
+    "heard": "गुपता जी वाक बक्री चाई पांच पेती बेजो एट तीस सा चालीश",
+    "qty": 5,
+    "rate": 140,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-WAG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 11550.0
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, वाक, बक्री, चाई, पांच, पेटी, बेजो, एट, तीस, सा, चालीश।",
+    "qty": 5,
+    "rate": 40,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-WAG-1K",
+     "voice_rate:SKU-WAG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 12075.0
+   }
+  },
+  {
+   "n": 2,
+   "id": "F02",
+   "say": "Agrawal ji, rate chaudah sau assi, Pepsodent barah peti.",
+   "truth": {
+    "qty": 12,
+    "rate": 1480
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 566.4
+   },
+   "before": {
+    "heard": "आगर्वाल जी रेट चौदा साहसी एपसेडन्ट बारा पेटी",
+    "qty": 14,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-PSD-150"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "आगर्वाल जी रेट चौदा साहसी एपसेडन्ट बारा पेटी",
+    "qty": 12.0,
+    "rate": 14.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-PSD-150"
+    ],
+    "status": "needs_answer",
+    "withheld": 21324.96
+   },
+   "prompt": {
+    "heard": "आगरवाल जी, रेट, चौदा, सा, हसी, एपसदन्ट, बारा, पेटी।",
+    "qty": 12.0,
+    "rate": 1480.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "pair:Hasee Appasadan"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 3,
+   "id": "F03",
+   "say": "Gupta ji, Parachute nariyal tel athaarah peti, rate barah sau saath.",
+   "truth": {
+    "qty": 18,
+    "rate": 1260
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "गुप्ताजी पाराचूट नारियल तेल अतारा बेटी रेट बरा साथ",
+    "qty": null,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-PAR-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "गुप्ताजी पाराचूट नारियल तेल अतारा बेटी रेट बरा साथ",
+    "qty": 18.0,
+    "rate": 12.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-PAR-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 23587.2
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, पाराचूट, नारियल, टेल, अतारा बेटी, रेट, बारा, सा, आथ।",
+    "qty": 18.0,
+    "rate": 1218.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-PAR-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 793.8
+   }
+  },
+  {
+   "n": 4,
+   "id": "F04",
+   "say": "Gupta ji, Clinic Plus chaalis ladi, chhiyanve wala rate.",
+   "truth": {
+    "qty": 40,
+    "rate": 96
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 141.6
+   },
+   "before": {
+    "heard": "गुपता जी क्लिनेक वेस्फ 40 लडी चीया ये अलारेट",
+    "qty": 40,
+    "rate": null,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-CLN-RD"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "गुपता जी क्लिनेक वेस्फ 40 लडी चीया ये अलारेट",
+    "qty": 40,
+    "rate": null,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-CLN-RD"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "गुपता जी, क्लिनेक वेश्फ, चालीस लडी, चिया वे पाला रेट।",
+    "qty": 40,
+    "rate": null,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "rate_later:SKU-CLN-RD"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 5,
+   "id": "F05",
+   "say": "Agrawal ji, Horlicks saat peti, rate atthais sau sattar.",
+   "truth": {
+    "qty": 7,
+    "rate": 2870
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "अगर्वाल जी हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार",
+    "qty": 1,
+    "rate": 2760,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-HOR-500"
+    ],
+    "status": "needs_answer",
+    "withheld": 908.6
+   },
+   "after": {
+    "heard": "अगर्वाल जी हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार",
+    "qty": null,
+    "rate": 28.0,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-HOR-500"
+    ],
+    "status": "needs_answer",
+    "withheld": 23474.92
+   },
+   "prompt": {
+    "heard": "अगर्वाल जी, हार्लिक्स, साथ, पेटी, रेट, अताइस, साथ, साटार।",
+    "qty": null,
+    "rate": 28.0,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-HOR-500"
+    ],
+    "status": "needs_answer",
+    "withheld": 23474.92
+   }
+  },
+  {
+   "n": 6,
+   "id": "F06",
+   "say": "Gupta ji, Yippee noodles barah wala pachees peti, rate teen sau painsath.",
+   "truth": {
+    "qty": 25,
+    "rate": 365
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 196.0
+   },
+   "before": {
+    "heard": "लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव पैन साथ",
+    "qty": null,
+    "rate": 300.75,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-YIP-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 1995.0
+   },
+   "after": {
+    "heard": "लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव पैन साथ",
+    "qty": null,
+    "rate": 300.75,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-YIP-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 1995.0
+   },
+   "prompt": {
+    "heard": "लूपता जी, इपी नूडल्स, बारा वाला पच्ची स्पेटी, रेट, तीन साव, पैन साथ।",
+    "qty": null,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 0,
+    "outcome": "asked",
+    "questions": [
+     "ordered:SKU-YIP-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 7,
+   "id": "F07",
+   "say": "Jain ji, Monaco biscuit tees carton, chaar sau paintaalis rate.",
+   "truth": {
+    "qty": 30,
+    "rate": 445
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "जेन जी मोनाको बिस्केट थीज कार्टान चार सा पैंतली सेट",
+    "qty": 400,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-MON-75"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "जेन जी मोनाको बिस्केट थीज कार्टान चार सा पैंतली सेट",
+    "qty": 400,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_qty:SKU-MON-75",
+     "deal_rate:SKU-MON-75"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "जैन जी, मोनाको बिस्केट, टीज कार्टन, चार सा, पाइंतली सेट।",
+    "qty": null,
+    "rate": 45,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-MON-75",
+     "voice_rate:SKU-MON-75"
+    ],
+    "status": "needs_answer",
+    "withheld": 14160.0
+   }
+  },
+  {
+   "n": 8,
+   "id": "F08",
+   "say": "Gupta ji, toor dal solah peti, rate satrah sau bees.",
+   "truth": {
+    "qty": 16,
+    "rate": 1720
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 640.0
+   },
+   "before": {
+    "heard": "गुपनर जी तूर डाल 16 पिटी रेट 17 साथ बी",
+    "qty": 16,
+    "rate": 17,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-TDL-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 27888.0
+   },
+   "after": {
+    "heard": "गुपनर जी तूर डाल 16 पिटी रेट 17 साथ बी",
+    "qty": 16,
+    "rate": 17,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-TDL-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 27888.0
+   },
+   "prompt": {
+    "heard": "गुपनर जी, तूर डाल, सौला पिटी, रेट, सत्रा साथ बीस,",
+    "qty": 16.0,
+    "rate": 270,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-TDL-1K",
+     "voice_rate:SKU-TDL-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 23840.0
+   }
+  },
+  {
+   "n": 9,
+   "id": "F09",
+   "say": "Mehta ji, Safola Gold gyarah peti, rate bees sau saath.",
+   "truth": {
+    "qty": 11,
+    "rate": 2060
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "मेता जी सफ़ोलो गोल गयरा पेटी रेट बीच साव सौट",
+    "qty": 1,
+    "rate": 350,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-SAF-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 19750.5
+   },
+   "after": {
+    "heard": "मेता जी सफ़ोलो गोल गयरा पेटी रेट बीच साव सौट",
+    "qty": 11.0,
+    "rate": 2016.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-SAF-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 508.2
+   },
+   "prompt": {
+    "heard": "मैटा जी, सफॉला, गोल, गयरा, पेटी, रेट, बीस साथ।",
+    "qty": 11.0,
+    "rate": 20.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-SAF-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 23562.0
+   }
+  },
+  {
+   "n": 10,
+   "id": "F10",
+   "say": "Agrawal ji, Lifebuoy sabun chaudah peti, chhah sau chaalis rate.",
+   "truth": {
+    "qty": 14,
+    "rate": 640
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 247.8
+   },
+   "before": {
+    "heard": "अगर्वाल जी, लाइफ बाई, सबून, चौदा, पेटी, चा, सा, चालीस रेट",
+    "qty": 14,
+    "rate": 48,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-LFB-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 10027.64
+   },
+   "after": {
+    "heard": "अगर्वाल जी, लाइफ बाई, सबून, चौदा, पेटी, चा, सा, चालीस रेट",
+    "qty": 14,
+    "rate": 640.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-LFB-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 247.8
+   },
+   "prompt": {
+    "heard": "अगरवाल जी, लाइफ बाई, सबून, चौदा, पेटी, चासा, चालीस रेट।",
+    "qty": 14.0,
+    "rate": 40,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-LFB-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 10159.8
+   }
+  },
+  {
+   "n": 11,
+   "id": "F11",
+   "say": "Mehta ji, rate tirsath sau pachaas, Amul ghee teen peti.",
+   "truth": {
+    "qty": 3,
+    "rate": 6350
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "मैता जी रेट तुरुष्षात सा पच्चास हमुलगी तीन पेट",
+    "qty": 3,
+    "rate": 3750,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "ordered:SKU-AML-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "मैता जी रेट तुरुष्षात सा पच्चास हमुलगी तीन पेट",
+    "qty": 3,
+    "rate": 3750,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "ordered:SKU-AML-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "मैगा जी, रेट, तुरिशात, सा पचास, अमलगी, तीन पेट।",
+    "qty": 3,
+    "rate": 50,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "pair:तुरिश"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 12,
+   "id": "F12",
+   "say": "Gupta ji, Colgate nau peti, rate gyarah sau pachaas.",
+   "truth": {
+    "qty": 9,
+    "rate": 1150
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 424.8
+   },
+   "before": {
+    "heard": "गुक्ता जी कोल्गेट ना प्रेटी रेट गयरा सा बच्छा",
+    "qty": 9,
+    "rate": 54,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-CLG-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 12064.32
+   },
+   "after": {
+    "heard": "गुक्ता जी कोल्गेट ना प्रेटी रेट गयरा सा बच्छा",
+    "qty": 9,
+    "rate": 1100.0,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-CLG-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 955.8
+   },
+   "prompt": {
+    "heard": "गुक्ता जी कॉल्गेट ना पेटी रेट गयरा सा पचास कार्टन।",
+    "qty": 1150.0,
+    "rate": null,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "rate:SKU-CLG-200"
+    ],
+    "status": "needs_answer",
+    "withheld": 0.0
+   }
+  }
+ ],
+ "meter": null
+}

@@ -43,7 +43,8 @@ def unit_norm(u: str | None) -> str | None:
 
 @lru_cache(maxsize=1)
 def catalog() -> list[dict]:
-    rows = list(csv.DictReader(open(SEED / "catalog.csv", encoding="utf-8")))
+    with open(SEED / "catalog.csv", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     for r in rows:
         r["names"] = [r["name"], r["name_hi"], r["invoice_abbrev"], *[a for a in r["aliases"].split("|") if a]]
         r["doc"] = f"{r['name']} | {r['name_hi']} | {r['invoice_abbrev']} | unit: {r['unit']} | also called: {r['aliases'].replace('|', ', ')}"

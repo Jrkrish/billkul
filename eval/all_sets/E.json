@@ -1,0 +1,584 @@
+{
+  "set": "E",
+  "rows": [
+    {
+      "id": "E12",
+      "kind": "voice",
+      "recording": "01.m4a",
+      "said": "Khan bhai, cheeni pachaas kilo wali das bori, rate do hazaar pachaas.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 525.0,
+        "sku": "SKU-SGR-50K",
+        "qty": 10,
+        "rate": 2050,
+        "bill_rate": 2100
+      },
+      "heard": "कान बाई चीनी पच्छास किलो वाली दस बोरी रेट दो हजार पच्छास",
+      "heard_roman": "Gone by Chini, 50 kg, Bali, 10, Bori, Rate, 2050.",
+      "real": {
+        "item_text": "कान बाई चीनी",
+        "sku": [
+          "SKU-SGR-50K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 10,
+        "rate": 2050,
+        "lines": 1,
+        "status": "hold_and_claim",
+        "withheld": 525.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": null,
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0
+    },
+    {
+      "id": "E06",
+      "kind": "voice",
+      "recording": "02.m4a",
+      "said": "Gupta ji, Vim bar pandrah peti, rate chhah sau pachpan.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-VIM-BAR",
+        "qty": 15,
+        "rate": 655,
+        "bill_rate": 655
+      },
+      "heard": "गुप्ताजी विम्बार फैन्ट्रा पेटी रे चा सा पच्चपन्द",
+      "heard_roman": "Gupta Ji, Vimbar, Panra, Peti, Re, Cha, Sa, Pachpan",
+      "real": {
+        "item_text": "Vimbar Pantra",
+        "sku": [
+          "SKU-VIM-BAR"
+        ],
+        "match": [
+          "ask"
+        ],
+        "qty": null,
+        "rate": 55,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 10620.0,
+        "questions": [
+          {
+            "id": "match:agreed:Vimbar Pantra",
+            "text": "Is 'Vimbar Pantra' (agreed) the same as Vim Dishwash Bar 155g? (confidence 0.759)"
+          },
+          {
+            "id": "voice_rate:SKU-VIM-BAR",
+            "text": "The voice note sounds like Rs 55 for Vim Dishwash Bar 155g (heard: \"Vimbar, Pantra, Peti, Re, Cha, Sa, Pachpan\"), the bill says Rs 655, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty",
+        "rate"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "match:agreed:Vimbar Pantra"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E01",
+      "kind": "voice",
+      "recording": "03.m4a",
+      "said": "Gupta ji, rate saat sau pachaas, Tata Tea Gold teen peti bhejo.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 31.5,
+        "sku": "SKU-TTG-1K",
+        "qty": 3,
+        "rate": 750,
+        "bill_rate": 760
+      },
+      "heard": "गुपता जी रेट साथ साथ पचास टाटा टी गोल्ड तीन पेटी बेजो",
+      "heard_roman": "Gupta Ji, 8, 7, 150, Tata Tea Gold, 3 Peti Bejo",
+      "real": {
+        "item_text": "Tata Tea Gold",
+        "sku": [
+          "SKU-TTG-1K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 3,
+        "rate": 150,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 1921.5,
+        "questions": [
+          {
+            "id": "deal_rate:SKU-TTG-1K",
+            "text": "The deal for Tata Tea Gold 1kg: Billkul read rate 150, but that number is not in the words of the deal (\"150, Tata Tea Gold, 3 Peti Bejo\"). What rate was agreed?"
+          },
+          {
+            "id": "voice_rate:SKU-TTG-1K",
+            "text": "The voice note sounds like Rs 150 for Tata Tea Gold 1kg (heard: \"150, Tata Tea Gold, 3 Peti Bejo\"), the bill says Rs 760, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E02",
+      "kind": "voice",
+      "recording": "04.m4a",
+      "said": "Gupta ji, Rin powder pachees peti, nau sau assi wala rate.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-RIN-1K",
+        "qty": 25,
+        "rate": 980,
+        "bill_rate": 980
+      },
+      "heard": "कुप्ताजी रिन पावडर पच्छीश पेटी ना सा असी वाल रेट",
+      "heard_roman": "QUPTAJEE, RIN POUDER, PACHEES, PETI, NAA SA ASI WHALA RED",
+      "real": {
+        "item_text": "Rin powder",
+        "sku": [
+          "SKU-RIN-1K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 25,
+        "rate": 50,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 27435.0,
+        "questions": [
+          {
+            "id": "deal_rate:SKU-RIN-1K",
+            "text": "The deal for Rin Detergent Powder 1kg: Billkul read rate 50, but that number is not in the words of the deal (\"Rin powder pachees peti naa sa asi whala red\"). What rate was agreed?"
+          },
+          {
+            "id": "voice_rate:SKU-RIN-1K",
+            "text": "The voice note sounds like Rs 50 for Rin Detergent Powder 1kg (heard: \"Rin powder pachees peti naa sa asi whala red\"), the bill says Rs 980, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E08",
+      "kind": "voice",
+      "recording": "05.m4a",
+      "said": "Gupta ji, Lay's chips bees carton, paanch sau das rate.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-LAY-50",
+        "qty": 20,
+        "rate": 510,
+        "bill_rate": 510
+      },
+      "heard": "गुपता जी लेस चिप्स पीस का टन पांच सा दस रेट",
+      "heard_roman": "Gupta Ji, Lace, Chips, Peace, Cotton, Punch, Saw, Dust, Rate",
+      "real": {
+        "item_text": "लेस चिप्स पीस कटन पंच सॉ डस्ट",
+        "sku": [
+          "SKU-LAY-50"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": null,
+        "rate": 510.0,
+        "lines": 1,
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "broke": [
+        "qty"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0
+    },
+    {
+      "id": "E05",
+      "kind": "voice",
+      "recording": "06.m4a",
+      "said": "Gupta ji, Good Day kaju chaalis carton, teen sau saath rate.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 566.4,
+        "sku": "SKU-BRT-GD",
+        "qty": 40,
+        "rate": 360,
+        "bill_rate": 372
+      },
+      "heard": "गुप्ता जी गुड़े कजू चालीस कार्टूं टीन सा साथ रेट",
+      "heard_roman": "Gupta Ji, Gupta Ji, Gupta Ji, Gaju, 46, Cartoon, 37, 7, 8",
+      "real": {
+        "item_text": "Gaju",
+        "sku": [
+          "SKU-BRT-GD"
+        ],
+        "match": [
+          "ask"
+        ],
+        "qty": 40,
+        "rate": 37,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 15812.0,
+        "questions": [
+          {
+            "id": "match:agreed:Gaju",
+            "text": "Is 'Gaju' (agreed) the same as Britannia Good Day Cashew 200g? (confidence 0.573)"
+          },
+          {
+            "id": "deal_rate:SKU-BRT-GD",
+            "text": "The deal for Britannia Good Day Cashew 200g: Billkul read rate 37, but that number is not in the words of the deal (\"Gaju, 46, Cartoon, 37\"). What rate was agreed?"
+          },
+          {
+            "id": "voice_rate:SKU-BRT-GD",
+            "text": "The voice note sounds like Rs 37 for Britannia Good Day Cashew 200g (heard: \"Gaju, 46, Cartoon, 37\"), the bill says Rs 372, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "match:agreed:Gaju"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E11",
+      "kind": "voice",
+      "recording": "07.m4a",
+      "said": "Agrawal ji, Surf Excel ek kilo bees peti, rate gyarah sau nabbe.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-SRF-1K",
+        "qty": 20,
+        "rate": 1190,
+        "bill_rate": 1190
+      },
+      "heard": "अगर्वाल जी सर्फेक्सल एक किलो बीस पेटी रेट गयरा सा नब्बे",
+      "heard_roman": "Agarwalji Sirfexil 1kg 20kg 90kg",
+      "real": {
+        "item_text": "सर्फेक्सल",
+        "sku": [
+          "SKU-SRF-1K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 20,
+        "rate": 1190.0,
+        "lines": 1,
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": null,
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0
+    },
+    {
+      "id": "E03",
+      "kind": "voice",
+      "recording": "08.m4a",
+      "said": "Gupta ji, Dettol sabun chhah peti, rate aath sau tees.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 141.6,
+        "sku": "SKU-DET-125",
+        "qty": 6,
+        "rate": 830,
+        "bill_rate": 850
+      },
+      "heard": "गुपता जी टेट्टाल साबुन चा पेटी रेट आत सा तीस",
+      "heard_roman": "I'm going to do it all so I'm going to do it all right",
+      "real": {
+        "item_text": "टेट्टाल साबुन",
+        "sku": [
+          "SKU-DET-125"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": 6.0,
+        "rate": 830.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 141.6,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-DET-125",
+            "text": "The voice note sounds like Rs 830 for Dettol Original Soap 125g (heard: \"टेट्टाल साबुन चा पेटी रेट आत स तीस\"), the bill says Rs 850, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": "decision rule",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E04",
+      "kind": "voice",
+      "recording": "09.m4a",
+      "said": "Gupta ji, Bournvita aath peti bhej dena, rate solah sau bees.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-BRV-500",
+        "qty": 8,
+        "rate": 1620,
+        "bill_rate": 1620
+      },
+      "heard": "गुप्ताजी बोन वीटा हाथ पेटी बेच देना रेट 1620",
+      "heard_roman": "Gupta Ji, Bon Vita, Heart, Petit, Beats, Dena, Rate 1620",
+      "real": {
+        "item_text": "Bon Vita Heart Petit",
+        "sku": [
+          "SKU-BRV-500"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": null,
+        "rate": 1620,
+        "lines": 1,
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "broke": [
+        "qty"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0
+    },
+    {
+      "id": "E07",
+      "kind": "voice",
+      "recording": "10.m4a",
+      "said": "Gupta ji, Nescafe do peti, rate tees sau chaalis.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 236.0,
+        "sku": "SKU-NES-50",
+        "qty": 2,
+        "rate": 3040,
+        "bill_rate": 3140
+      },
+      "heard": "गुप्ता जी निस्केफ दो पेटी रेट तीस सो चॉलीश",
+      "heard_roman": "Gupta Ji Nescaf 2 Petit Red 314",
+      "real": {
+        "item_text": "Nescaf",
+        "sku": [
+          "SKU-NES-50"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 2,
+        "rate": 3040.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 236.0,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-NES-50",
+            "text": "The voice note sounds like Rs 3040 for Nescafe Classic 50g (heard: \"Nescaf 2 Petit Red 314\"), the bill says Rs 3140, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": "decision rule",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E10",
+      "kind": "voice",
+      "recording": "11.m4a",
+      "said": "Gupta ji, Maggi barah wala tees peti, chaar sau baais rate.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 100.8,
+        "sku": "SKU-MAG-12",
+        "qty": 30,
+        "rate": 422,
+        "bill_rate": 425
+      },
+      "heard": "गुप्ता जी, मैगी, बारा, वाला, तीस, पेटी, चार, सा, बाइस, रेट",
+      "heard_roman": "Gupta Ji, Maggie, 12, Walla, 30, Petty, 4, Sa, 22, Red",
+      "real": {
+        "item_text": "मैगी, बारा, वाला",
+        "sku": [
+          "SKU-MAG-12"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 30,
+        "rate": 422.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 100.8,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-MAG-12",
+            "text": "The voice note sounds like Rs 422 for Maggi 2-Minute Masala Noodles 70g (pack of 12) (heard: \"तीस, पेटी, चार, स, बाइस, रेट\"), the bill says Rs 425, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": "decision rule",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0
+    },
+    {
+      "id": "E09",
+      "kind": "voice",
+      "recording": "12.m4a",
+      "said": "Mehta ji, Dhara sarson tel nau peti, rate unnees sau pachaas.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 378.0,
+        "sku": "SKU-DHR-1L",
+        "qty": 9,
+        "rate": 1950,
+        "bill_rate": 1990
+      },
+      "heard": "मेता जी दारा सार्शन तिल ना पेटी रेट उनिस सा पचास",
+      "heard_roman": "Meta Ji Dara Sarsan Til Na Peti Rate 1950",
+      "real": {
+        "item_text": "Dara Sarsan Til",
+        "sku": [
+          "SKU-DHR-1L"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": null,
+        "rate": 1950,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 378.0,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-DHR-1L",
+            "text": "The voice note sounds like Rs 1950 for Dhara Kachi Ghani Mustard Oil 1L (heard: \"Dara Sarsan Til Na Peti Rate 1950\"), the bill says Rs 1990, and there is no recent bill from Mehta Oil Depot to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 0
+    }
+  ]
+}

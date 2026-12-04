@@ -70,7 +70,9 @@ def _whisper(data: bytes, fmt: str, language: str, prompt: str | None = None) ->
 
 def _segments(reply: dict) -> tuple[str, list[dict]]:
     d = reply.get("data") or {}
-    segs = [{"start": round(s.get("start", 0), 1), "end": round(s.get("end", 0), 1), "text": str(s.get("text", "")).strip()}
+    # fix (4 Dec 2026): Whisper can return a segment with "end": None (9 of 24 native-speaker test clips, English pass);
+    # round(None) crashed the whole voice read, so the bill could not be checked at all
+    segs = [{"start": round(s.get("start") or 0, 1), "end": round(s.get("end") or 0, 1), "text": str(s.get("text", "")).strip()}
             for s in (d.get("segments") or []) if isinstance(s, dict)]
     text = " ".join(s["text"] for s in segs) if segs else str(d.get("text", "")).strip()
     return text.strip(), segs

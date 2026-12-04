@@ -1,0 +1,843 @@
+{
+ "native": [
+  {
+   "who": "native (FLEURS)",
+   "clip": "1732_1.wav",
+   "gender": 0,
+   "number": 1300,
+   "reference": "जिस समय घटनाएँ हुई उसके युग को सामान्य रूप से यूरोप के इतिहास में 11वीं, 12वीं और 13वीं सदी (AD 1000-1300) में यूरोपियन इतिहास के उच्च मध्य युग की अवधि के रूप में बताया जाता है.",
+   "clean": {
+    "heard": "जिस समय घटनाय हुए उसके यूग को सामान्य रूप से यूरोप के इतिहास में ग्यारवी, बारवी और तेरवी सदी में यूरोपियन इतिहास के उच मद्योग यूग की अवधी के रूप में बताया जाता है।",
+    "kind": "wrong digits or missing",
+    "value_recoverable": false
+   },
+   "whatsapp_quality": {
+    "heard": "जिस समय घटनाय हुए उसके यूग को सावान्य रूप से यूरोप के इतिहास में ग्यारवी, बारवी और तेरवी सदी में यूरोपियन इतिहास के उच्च मद्यग यूग की अवधी के रूप में बताया जाता है",
+    "kind": "wrong digits or missing",
+    "value_recoverable": false
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1721_1.wav",
+   "gender": 0,
+   "number": 1963,
+   "reference": "1963 में बाँध बनने के बाद, मौसमी बाढ़ जो पूरे नदी में तलछट फैला देगी वह रुक गई थी.",
+   "clean": {
+    "heard": "एक अजार नौसो तिरसट में बाद बनने के बाद मौसमी बाद जो पूरे नदी में थल्चट फैला देगी वे रुख गई थी",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   },
+   "whatsapp_quality": {
+    "heard": "एक अजार नौसो तिरसट में बाद बनने के बाद मौसमी बाद जो पूरे नदी में तल्चट फैला देगी वे रुख गई थी",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1723_1.wav",
+   "gender": 1,
+   "number": 1889,
+   "reference": "1889 में यह बंदरगाह कुख्यात नौसैनिक गतिरोध का ठिकाना था उस समय जर्मनी, अमेरिका और ब्रिटेन के सात जहाजों ने इस बंदरगाह से जाने से इनकार कर दिया था.",
+   "clean": {
+    "heard": "1889 में यह बंदरगा के उक्यात नोसेनिक गतिरोत का ठिकाना था उस समय जर्मनी अमेरिका और बिटन के साथ जहाजों ने इस बंदरगा से जाने से इंकार कर दिया था",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1889 में यह बंदरगा की उख्यात नोसेनिक गतिरोत का ठिकाना था उस समय जर्मनी अमेरिका ओर्बिटरन के साथ जहाजों ने इस बंदरगा से जाने से इंकार कर दिया था",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1915_1.wav",
+   "gender": 0,
+   "number": 500,
+   "reference": "आप गोमा के आस-पास घूमने के लिए बोडा-बोडा (मोटरसाइकिल टैक्सी) ले सकते हैं. छोटी सैर के लिए आम तौर पर (स्थानीय) किराया करीब 500 कांगोलीज़ फ़्रैंक लगता है.",
+   "clean": {
+    "heard": "आप गोमा के आसपास गुमने के लिए बोडा बोडा मोटरसाइकल टेक्सी ले सकते हैं जोटी सहर के लिए आमतोर पर स्थानिय किराया करीब 500 कांगलोलिच फ्रेंक लगता है",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "आप गोमा के आसपास गुमने के लिए बोडा बोडा मोटरसाइकल टेक्सी ले सकते हैं जोटी सहर के लिए आमतोर पर स्थानिय किराया करिब 500 कांगलो लिच प्रैंक लगता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1928_1.wav",
+   "gender": 0,
+   "number": 1976,
+   "reference": "सन 1976 तक माचू पिचू के तीस प्रतिशत हिस्से का जीर्णोद्धार कर दिया गया था और जीर्णोद्धार का कार्य आज तक जारी है।",
+   "clean": {
+    "heard": "सन 1976 तक माचू पिचू के 30% हिस्से का जिर्णोधार कर दिया गया था और जिर्णोधार का कार्य आस्तक जारी है",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "सन 1976 तक माच्चू पिचू के 30% हिस्से का जिर्णोधार कर दिया गया था और जिर्णोधार का कार्यास तक जारी है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1712_1.wav",
+   "gender": 1,
+   "number": 1966,
+   "reference": "1966 से सुंदरबन वन्यजीव अभ्यारण बन गया है और एक आकलन के अनुसार इस इलाके में अब लगभग 400 रॉयल बंगाल टाइगर्स और लगभग 30,000 चीतल हैं.",
+   "clean": {
+    "heard": "1966 से सुन्दरवन वंजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में जब लगभग 400 रॉयल बंकाल टाइगर्स और लगभग 30,000 जीतल है",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1966 से सुन्दरवन वंजीव अभ्यारन बन गया है और एक आखलन के अनुसार इस इलाके में जब लगभग 400 रॉयल बंकाल टाइगर्स और लगभग 30,000 जीतल है",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1712_1.wav",
+   "gender": 1,
+   "number": 400,
+   "reference": "1966 से सुंदरबन वन्यजीव अभ्यारण बन गया है और एक आकलन के अनुसार इस इलाके में अब लगभग 400 रॉयल बंगाल टाइगर्स और लगभग 30,000 चीतल हैं.",
+   "clean": {
+    "heard": "1966 से सुन्दरवन वंजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में जब लगभग 400 रॉयल बंकाल टाइगर्स और लगभग 30,000 जीतल है",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1966 से सुन्दरवन वंजीव अभ्यारन बन गया है और एक आखलन के अनुसार इस इलाके में जब लगभग 400 रॉयल बंकाल टाइगर्स और लगभग 30,000 जीतल है",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1732_2.wav",
+   "gender": 0,
+   "number": 1300,
+   "reference": "जिस समय घटनाएँ हुई उसके युग को सामान्य रूप से यूरोप के इतिहास में 11वीं, 12वीं और 13वीं सदी (AD 1000-1300) में यूरोपियन इतिहास के उच्च मध्य युग की अवधि के रूप में बताया जाता है.",
+   "clean": {
+    "heard": "जिस समय घटनाई हुई उसके योग को सामाने रूप से यूरोप की इतिहास में 11, 12 और 13 सदी 80,000 to 1300 में यूरोपियन इतिहास के उच्छ मद्य यूग की अबदी के रूप में बताया जाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "जिस समय घटनाई हुई उसके योग को सामाने रूप से यूरोप की इतिहास में ग्यारवी, बारवी और तेरवी सदी 80,000 to 1300 में यूरोपियन इतिहास के उच्छ मध्ययूग की अबदी के रूप में बताया जाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1721_2.wav",
+   "gender": 1,
+   "number": 1963,
+   "reference": "1963 में बाँध बनने के बाद, मौसमी बाढ़ जो पूरे नदी में तलछट फैला देगी वह रुक गई थी.",
+   "clean": {
+    "heard": "1963 में बान बनाने के बाद मौसमी बार जो पूरी नदी में तलचट फैलादे की वहरुक गई थी",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1963 में बान बनाने के बाद मौसमी बार जो पूरी नदी में तलचट पहला दे की वहरुप गई थी",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1988_1.wav",
+   "gender": 1,
+   "number": 1920,
+   "reference": "1920 के दशक के दौरान ज़्यादातर नागरिकों और देशों में शांतिवाद और अलगाव का नज़रिया प्रचलित था.",
+   "clean": {
+    "heard": "1920 के दशक के दोरान जादा तर नागरिकों और देशों में शांतिवाद और अलगाव का नजरिया प्रचलत था।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1920 के दशक के दोरान जादा तर नागरिकों और देशों में शांतिवाद और अलगाव का नजरिया प्रचलत था।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1988_2.wav",
+   "gender": 0,
+   "number": 1920,
+   "reference": "1920 के दशक के दौरान ज़्यादातर नागरिकों और देशों में शांतिवाद और अलगाव का नज़रिया प्रचलित था.",
+   "clean": {
+    "heard": "1920 के दशक के दोरान जादत और नागरिकों और देशों में सांतिवाद और अलगाव का नजरिया प्रचलित था",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1920 के दशक के दोरान जादत अनागरिकों और देशों में सान्तिबाद और अलगाओ का नजरिया प्रचलित था।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1721_3.wav",
+   "gender": 1,
+   "number": 1963,
+   "reference": "1963 में बाँध बनने के बाद, मौसमी बाढ़ जो पूरे नदी में तलछट फैला देगी वह रुक गई थी.",
+   "clean": {
+    "heard": "1963 में बांध बनने के बाद मौसमी बाड जो पूरे नदी में थल्चट फैला देगी वह रुप गई थी।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1963 में बांध बनने के बाद मौसमी बाड जो पूरे नदी में थल्चट फैला देगी वह रुप गई थी",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1928_2.wav",
+   "gender": 0,
+   "number": 1976,
+   "reference": "सन 1976 तक माचू पिचू के तीस प्रतिशत हिस्से का जीर्णोद्धार कर दिया गया था और जीर्णोद्धार का कार्य आज तक जारी है।",
+   "clean": {
+    "heard": "सन एक 1976 तक माचू पीचू के 30 प्रतिशत हिस्से का जीनो द्वार कर दिया गया था और जीनो द्वार का कारे आज तक जारी है",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "सने 1976 तक माचू पीचू के 30 प्रतिशत हिस्से का जीनो द्वार कर दिया गया था और जीनो द्वार का कारे आज तक जारी है",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1765_1.wav",
+   "gender": 0,
+   "number": 1537,
+   "reference": "1537 में असूनचिओन की स्थापना के बाद से, पैराग्वे अपने स्वदेशी चरित्र और पहचान को बनाए रखने में कामयाब रहा है।",
+   "clean": {
+    "heard": "1537 में असून चियोन की स्ठापना के बाद से पैरागवे अपने स्वदेशी चरित्र और पैचान को बनाए रखने में काम्याब रहा है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1537 में असून चियोन की स्थापना के बाद से पैरागवे अपने स्वदेशी चरित्र और पैचान को बनाए रखने में काम्याब रहा है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1665_1.wav",
+   "gender": 0,
+   "number": 1967,
+   "reference": "लीक के अनुसार, दस्तावेज़, सीमा विवाद को संदर्भित करेगा, जो फ़िलिस्तीन 1967 के मध्यपूर्व युद्ध से पहले सीमाओं के आधार पर चाहता है.",
+   "clean": {
+    "heard": "लीक के अनुसार दस्तावे सीमा विवात को संदर्बित करेगा जो फिलिस्थीन 1967 के मध्यपूर वियुद से पहले सीमाओं के आधार पर चाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "लीक के अनुसार दस्तवे सीमा विवात को संदर्बित करेगा जो फिलिस्थीन 1967 के मध्यपूर वियुद से पहले सीमाओं के आधार पर चाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1724_1.wav",
+   "gender": 1,
+   "number": 400,
+   "reference": "विलासिता के एक उपरिकेंद्र होने के लिए इसको लगभग 400 A.D से  1100 A.D तक जाना गया।",
+   "clean": {
+    "heard": "विलासिता के उपरी केंद्र होने के लिए इसको लगभग 400 AD से 1100 AD तक जाना गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "विलासिता के उपरी केंद्र होने के लिए इसको लगभग 400 AD से 1100 AD तक जाना गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1724_1.wav",
+   "gender": 1,
+   "number": 1100,
+   "reference": "विलासिता के एक उपरिकेंद्र होने के लिए इसको लगभग 400 A.D से  1100 A.D तक जाना गया।",
+   "clean": {
+    "heard": "विलासिता के उपरी केंद्र होने के लिए इसको लगभग 400 AD से 1100 AD तक जाना गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "विलासिता के उपरी केंद्र होने के लिए इसको लगभग 400 AD से 1100 AD तक जाना गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1854_1.wav",
+   "gender": 0,
+   "number": 1200,
+   "reference": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुर्घटनास्थल से दूर ले जाया गया.",
+   "clean": {
+    "heard": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुरगटना स्थल से दूर ले जाया गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुरगटना स्थल से दूर ले जाया गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1975_1.wav",
+   "gender": 1,
+   "number": 800,
+   "reference": "वेटिकन सिटी की जनसंख्या लगभग 800 है. यह विश्व का सबसे कम जनसंख्या वाला सबसे छोटा स्वतंत्र राष्ट्र है.",
+   "clean": {
+    "heard": "वेटिगन सीटी की जन्सक्यालगबग आट्चो है, यह विस वका सबसे कम जन्सक्यावाला सबसे सोटा स्वातंत्रा राश्ट्र है",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   },
+   "whatsapp_quality": {
+    "heard": "वेटिकन सिटी की जन्सक्या लगबग आच्चो है यह विस्वका सबसे कम जन्सक्यावाला सबसे सोटा स्वातंत्रा राश्ट्र है",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1776_1.wav",
+   "gender": 1,
+   "number": 200,
+   "reference": "रात के समय 150 और 200 के बीच प्रतियों बनती है , जिन्हे अब “डनलप ब्रॉडसाइड्स” के रूप में जाना जाता है।",
+   "clean": {
+    "heard": "रात के समय 150 और 200 के बीच प्रतियों बनती हैं, जिने अब डन लप प्रोट सैट्स के रूप में माना जाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "रात के समय 150 और 200 के बीच प्रतियों बनती हैं, जिने अब डन लप प्रोट सैट्स के रूप में माना जाता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1665_2.wav",
+   "gender": 0,
+   "number": 1967,
+   "reference": "लीक के अनुसार, दस्तावेज़, सीमा विवाद को संदर्भित करेगा, जो फ़िलिस्तीन 1967 के मध्यपूर्व युद्ध से पहले सीमाओं के आधार पर चाहता है.",
+   "clean": {
+    "heard": "लीक के अनुसारदस्ता वेज सीमा विवात को संदर्बित करेगा जो फिलिस्तीन 1967 के मद्ध पूर वियुद से पहले सीमाओं के आधार पर चाहता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "लीक के अनुसार दस्ता वेज सीमा विवात को संदर्बित करेगा जो फिलिस्तीन 1967 के मद्द पूर वियुद से पहले सीमाओं के आधार पर चाहता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1915_2.wav",
+   "gender": 0,
+   "number": 500,
+   "reference": "आप गोमा के आस-पास घूमने के लिए बोडा-बोडा (मोटरसाइकिल टैक्सी) ले सकते हैं. छोटी सैर के लिए आम तौर पर (स्थानीय) किराया करीब 500 कांगोलीज़ फ़्रैंक लगता है.",
+   "clean": {
+    "heard": "आप गोमा के आसपास गूमने के लिए बोडा बोडा मोटर साइकल टैक्सी ले सकते हैं। छोटी सेर के लिए आम तोर पर स्थानिय की राया करीब 500 कागोली स्फ्रेंक लगता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "आप गोमा के आसपास गुमने के लिए बोडा बोडा मोटर साइकल टैक्सी ले सकते हैं। छोटी सेर के लिए आम तोर पर स्थानिय की राया करीब 500 कावली स्फ्रेंक लगता है।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1947_1.wav",
+   "gender": 1,
+   "number": 1800,
+   "reference": "टुकड़ियों के पहुँचने से पहले, 1800 के दशक से हैती का कभी-भी बीमारियों से जुड़ी समस्याओं से सामना नहीं हुआ था.",
+   "clean": {
+    "heard": "टुकडियों के पहुचने से पहले, अट्रा सोग के दशक से हैती का कभी भी बिमारियों से जुड़ी समस्याओं से सामना नहीं हुआ था।",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   },
+   "whatsapp_quality": {
+    "heard": "टुकडियों के पहुचने से पहले, अट्रा सोग के दशक से हैती का कभी भी बिमारियों से जुड़ी समस्याओं से सामना नहीं हुआ था।",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1712_2.wav",
+   "gender": 1,
+   "number": 1966,
+   "reference": "1966 से सुंदरबन वन्यजीव अभ्यारण बन गया है और एक आकलन के अनुसार इस इलाके में अब लगभग 400 रॉयल बंगाल टाइगर्स और लगभग 30,000 चीतल हैं.",
+   "clean": {
+    "heard": "1966 से सुन्दर बन वन्यजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में अब लगबग 400 रॉयल बंगाल टाइगर्स और लगबग 30,000 जीतल हैं",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1966 से सुन्दर बन वन्यजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में अब लगबग 400 रॉयल, बंगाल टाइगर्स और लगबग 30,000 चीतल हैं",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1712_2.wav",
+   "gender": 1,
+   "number": 400,
+   "reference": "1966 से सुंदरबन वन्यजीव अभ्यारण बन गया है और एक आकलन के अनुसार इस इलाके में अब लगभग 400 रॉयल बंगाल टाइगर्स और लगभग 30,000 चीतल हैं.",
+   "clean": {
+    "heard": "1966 से सुन्दर बन वन्यजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में अब लगबग 400 रॉयल बंगाल टाइगर्स और लगबग 30,000 जीतल हैं",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "1966 से सुन्दर बन वन्यजीव अभ्यारन बन गया है और एक आकलन के अनुसार इस इलाके में अब लगबग 400 रॉयल, बंगाल टाइगर्स और लगबग 30,000 चीतल हैं",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1854_2.wav",
+   "gender": 1,
+   "number": 1200,
+   "reference": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुर्घटनास्थल से दूर ले जाया गया.",
+   "clean": {
+    "heard": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुरगटना स्थल से दूर ले जाया गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   },
+   "whatsapp_quality": {
+    "heard": "वाहन को उसी दिन तकरीबन 1200 GMT के समय पर दुरगटना स्थल से दूर ले जाया गया।",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  },
+  {
+   "who": "native (FLEURS)",
+   "clip": "1975_2.wav",
+   "gender": 0,
+   "number": 800,
+   "reference": "वेटिकन सिटी की जनसंख्या लगभग 800 है. यह विश्व का सबसे कम जनसंख्या वाला सबसे छोटा स्वतंत्र राष्ट्र है.",
+   "clean": {
+    "heard": "वेटिकन सिटी की जनसंख्या लगबा घाट सो है ये विश्व का सबसे कम जनसंख्या वाला सबसे छोटा स्वतंत्र राष्ट है",
+    "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+    "value_recoverable": false
+   },
+   "whatsapp_quality": {
+    "heard": "वेटिकन सिटी की जनसंख्या लगबग 800 है ये विश्व का सबसे कम जनसंख्या वाला सबसे छोटा स्वतंत्र राष्ट्र है",
+    "kind": "right digits",
+    "value_recoverable": true
+   }
+  }
+ ],
+ "developer": [
+  {
+   "who": "developer, set D",
+   "id": "N01",
+   "number": 415,
+   "said": "Gupta ji, Maggi barah wala bees peti bhej dijiye, chaar sau pandrah wala rate.",
+   "heard": "गुप्ताजी मैगी परा वाला बी स्पेटी बेच दीजिये चार सव पन्रा वाला रेट।",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N02",
+   "number": 520,
+   "said": "Gupta ji, Tata Tea Gold paanch peti bhejna, rate paanch sau bees.",
+   "heard": "गुप्ता जी, टाटा टी गोल्ड, पांच पेटी बेजना, रेट पांच साव बीश",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N03",
+   "number": 2150,
+   "said": "Mehta ji, Fortune tel pandrah litre wala barah tin, rate ikkees sau pachaas.",
+   "heard": "मेता जी फाच्चून टिल पंडरा लिटर वारा बारा टिन रेट इक्कीस सा पचास",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N04",
+   "number": 1180,
+   "said": "Agrawal ji, Surf Excel ek kilo pandrah peti, gyarah sau assi ka rate.",
+   "heard": "अगर्वाल्जी सर्फेक्सल एक किलो पानरा पेटी गयारा सा असी कारेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N05",
+   "number": 455,
+   "said": "Gupta ji, Aashirvaad aata das kilo wala tees katta, chaar sau pachpan rate.",
+   "heard": "गुप्ताजी आशिर्वात हाटा दस किलो वाला टीस कटा चार सा पच्पान्रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N06",
+   "number": 438,
+   "said": "Gupta ji, Parle-G bada pachchees carton, chaar sau adtees wala rate.",
+   "heard": "गुप्ता जी पार्ले जी बड़ा पक्चीस कार्टून चार सा अटीस वाला रेट।",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N07",
+   "number": 640,
+   "said": "Gupta ji, Lifebuoy sabun das peti, chhah sau chaalis rate.",
+   "heard": "गुप्ता जी लाइफ बाई सबून दस पेटी छा सो चालीस रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N09",
+   "number": 480,
+   "said": "Gupta ji, Red Label chai ek kilo aath peti, chaar sau assi rate.",
+   "heard": "गुप्ताजी, रेड लेबल, चाई, एक किलो, आथ, पेटी, चार, सो, सी, रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set D",
+   "id": "N10",
+   "number": 1150,
+   "said": "Gupta ji, Haldiram bhujia barah carton, gyarah sau pachaas rate.",
+   "heard": "गुप्ता जी हल्दीराम भूजिया बरा कार्टूं गयरा सा पचास रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "N12",
+   "number": 1800,
+   "said": "Gupta ji, Dairy Milk saat carton, attharah sau wala rate.",
+   "heard": "गुप्ता जी डाइरी मिल्क साथ कार्टून अत्तारा सा वालारेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T02",
+   "number": 255,
+   "said": "Gupta ji, Tata namak das bori, do sau pachpan wala rate.",
+   "heard": "गुप्ता जी ताटा नमक 10 बोरी 205 वला रेट",
+   "kind": "wrong digits or missing",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set D",
+   "id": "T03",
+   "number": 418,
+   "said": "Gupta ji, Maggi barah wala pandrah peti, chaar sau attharah rate.",
+   "heard": "गुप्ता जी मागी बरा वाला पंडरा पेटी चार सा अतारा रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T04",
+   "number": 418,
+   "said": "Gupta ji, Maggi barah wala pachaas peti, chaar sau attharah rate.",
+   "heard": "गुप्ता जी मैगी बरा वाला पच्चास पेटी चार सा अतारा रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T05",
+   "number": 440,
+   "said": "Gupta ji, Kurkure chaudah carton, chaar sau chaalis rate.",
+   "heard": "गुप्ता जी कुरकुरे 16 कार्टान 444 रेट",
+   "kind": "wrong digits or missing",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set D",
+   "id": "T06",
+   "number": 440,
+   "said": "Gupta ji, Kurkure chaalis carton, chaar sau chaalis rate.",
+   "heard": "गुप्ता जी कुरकुरे 40 कर्टन 440 रिष्ट",
+   "kind": "right digits",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T07",
+   "number": 720,
+   "said": "Gupta ji, Lux sabun solah peti, saat sau bees rate.",
+   "heard": "कुपताजी लक्स सबून सौला पिटी साथ सा वीस रेट",
+   "kind": "words with सौ, value right",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T08",
+   "number": 720,
+   "said": "Gupta ji, Lux sabun saath peti, saat sau bees rate.",
+   "heard": "गुपताजी लक्स सबुन साथ पेटी साथ सा वीश रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T10",
+   "number": 1350,
+   "said": "Gupta ji, Colgate do sau gram pachpan peti, terah sau pachaas rate.",
+   "heard": "गुपता जी कोल्गेट 200 ग्राम 55 पेटी 1350 रेट",
+   "kind": "right digits",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T11",
+   "number": 1990,
+   "said": "Mehta ji, Saffola Gold ek litre nau peti, unnees sau nabbe rate.",
+   "heard": "मेता जी सफोला गोल्ड एक लीटर नाव पेटी निस सा नबेरेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set D",
+   "id": "T12",
+   "number": 2190,
+   "said": "Mehta ji, Fortune tel pandrah litre wala barah tin, ikkees sau nabbe rate.",
+   "heard": "मेता जी फाचियोन तेल 15 लिटर वाला बारा टिन इकी सा नब्बी रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E06",
+   "number": 655,
+   "said": "Gupta ji, Vim bar pandrah peti, rate chhah sau pachpan.",
+   "heard": "गुप्ताजी विम्बार फैन्ट्रा पेटी रे चा सा पच्चपन्द",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E01",
+   "number": 750,
+   "said": "Gupta ji, rate saat sau pachaas, Tata Tea Gold teen peti bhejo.",
+   "heard": "गुपता जी रेट साथ साथ पचास टाटा टी गोल्ड तीन पेटी बेजो",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set E",
+   "id": "E02",
+   "number": 980,
+   "said": "Gupta ji, Rin powder pachees peti, nau sau assi wala rate.",
+   "heard": "कुप्ताजी रिन पावडर पच्छीश पेटी ना सा असी वाल रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set E",
+   "id": "E08",
+   "number": 510,
+   "said": "Gupta ji, Lay's chips bees carton, paanch sau das rate.",
+   "heard": "गुपता जी लेस चिप्स पीस का टन पांच सा दस रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E05",
+   "number": 360,
+   "said": "Gupta ji, Good Day kaju chaalis carton, teen sau saath rate.",
+   "heard": "गुप्ता जी गुड़े कजू चालीस कार्टूं टीन सा साथ रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set E",
+   "id": "E11",
+   "number": 1190,
+   "said": "Agrawal ji, Surf Excel ek kilo bees peti, rate gyarah sau nabbe.",
+   "heard": "अगर्वाल जी सर्फेक्सल एक किलो बीस पेटी रेट गयरा सा नब्बे",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E03",
+   "number": 830,
+   "said": "Gupta ji, Dettol sabun chhah peti, rate aath sau tees.",
+   "heard": "गुपता जी टेट्टाल साबुन चा पेटी रेट आत सा तीस",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E04",
+   "number": 1620,
+   "said": "Gupta ji, Bournvita aath peti bhej dena, rate solah sau bees.",
+   "heard": "गुप्ताजी बोन वीटा हाथ पेटी बेच देना रेट 1620",
+   "kind": "right digits",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E07",
+   "number": 3040,
+   "said": "Gupta ji, Nescafe do peti, rate tees sau chaalis.",
+   "heard": "गुप्ता जी निस्केफ दो पेटी रेट तीस सो चॉलीश",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E10",
+   "number": 422,
+   "said": "Gupta ji, Maggi barah wala tees peti, chaar sau baais rate.",
+   "heard": "गुप्ता जी, मैगी, बारा, वाला, तीस, पेटी, चार, सा, बाइस, रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set E",
+   "id": "E09",
+   "number": 1950,
+   "said": "Mehta ji, Dhara sarson tel nau peti, rate unnees sau pachaas.",
+   "heard": "मेता जी दारा सार्शन तिल ना पेटी रेट उनिस सा पचास",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set F",
+   "id": "F01",
+   "number": 2340,
+   "said": "Gupta ji, Wagh Bakri chai paanch peti bhejo, rate teis sau chaalis.",
+   "heard": "गुपता जी वाक बक्री चाई पांच पेती बेजो एट तीस सा चालीश",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F02",
+   "number": 1480,
+   "said": "Agrawal ji, rate chaudah sau assi, Pepsodent barah peti.",
+   "heard": "आगर्वाल जी रेट चौदा साहसी एपसेडन्ट बारा पेटी",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F03",
+   "number": 1260,
+   "said": "Gupta ji, Parachute nariyal tel athaarah peti, rate barah sau saath.",
+   "heard": "गुप्ताजी पाराचूट नारियल तेल अतारा बेटी रेट बरा साथ",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F05",
+   "number": 2870,
+   "said": "Agrawal ji, Horlicks saat peti, rate atthais sau sattar.",
+   "heard": "अगर्वाल जी हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F06",
+   "number": 365,
+   "said": "Gupta ji, Yippee noodles barah wala pachees peti, rate teen sau painsath.",
+   "heard": "लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव पैन साथ",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F07",
+   "number": 445,
+   "said": "Jain ji, Monaco biscuit tees carton, chaar sau paintaalis rate.",
+   "heard": "जेन जी मोनाको बिस्केट थीज कार्टान चार सा पैंतली सेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set F",
+   "id": "F08",
+   "number": 1720,
+   "said": "Gupta ji, toor dal solah peti, rate satrah sau bees.",
+   "heard": "गुपनर जी तूर डाल 16 पिटी रेट 17 साथ बी",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F09",
+   "number": 2060,
+   "said": "Mehta ji, Safola Gold gyarah peti, rate bees sau saath.",
+   "heard": "मेता जी सफ़ोलो गोल गयरा पेटी रेट बीच साव सौट",
+   "kind": "words with सौ, value wrong",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F10",
+   "number": 640,
+   "said": "Agrawal ji, Lifebuoy sabun chaudah peti, chhah sau chaalis rate.",
+   "heard": "अगर्वाल जी, लाइफ बाई, सबून, चौदा, पेटी, चा, सा, चालीस रेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": true
+  },
+  {
+   "who": "developer, set F",
+   "id": "F11",
+   "number": 6350,
+   "said": "Mehta ji, rate tirsath sau pachaas, Amul ghee teen peti.",
+   "heard": "मैता जी रेट तुरुष्षात सा पच्चास हमुलगी तीन पेट",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  },
+  {
+   "who": "developer, set F",
+   "id": "F12",
+   "number": 1150,
+   "said": "Gupta ji, Colgate nau peti, rate gyarah sau pachaas.",
+   "heard": "गुक्ता जी कोल्गेट ना प्रेटी रेट गयरा सा बच्छा",
+   "kind": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+   "value_recoverable": false
+  }
+ ]
+}

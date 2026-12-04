@@ -106,7 +106,7 @@
     }
   },
   "decision": {
-    "status": "hold_and_claim",
+    "status": "needs_answer",
     "supplier": {
       "id": "SUP-GUPTA",
       "name": "Gupta Traders",
@@ -139,7 +139,53 @@
             "sku": "SKU-MAG-12",
             "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
             "confidence": 0.979,
-            "why": []
+            "why": [],
+            "query": "Maggi Big Box (Maggi Ka Bara Waala Box)",
+            "candidates": [
+              {
+                "sku": "SKU-MAG-12",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+                "retrieval": 0.701,
+                "reranker": 0.979,
+                "final": 0.979,
+                "why": []
+              },
+              {
+                "sku": "SKU-MAG-04",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 4)",
+                "retrieval": 0.596,
+                "reranker": 0.726,
+                "final": 0.426,
+                "why": [
+                  "size word conflicts"
+                ]
+              },
+              {
+                "sku": "SKU-PGB-800",
+                "name": "Parle-G Biscuits 800g",
+                "retrieval": 0.456,
+                "reranker": 0.002,
+                "final": 0.102,
+                "why": [
+                  "size word matches"
+                ]
+              },
+              {
+                "sku": "SKU-YIP-12",
+                "name": "Sunfeast YiPPee Noodles 60g (pack of 12)",
+                "retrieval": 0.466,
+                "reranker": 0.002,
+                "final": 0.002,
+                "why": []
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.553,
+            "reranker": 0.979
           }
         },
         "received": {
@@ -156,7 +202,56 @@
             "why": [
               "name/alias/invoice code matches",
               "pack size 12x matches"
-            ]
+            ],
+            "query": "Maggi 12 wala",
+            "candidates": [
+              {
+                "sku": "SKU-MAG-12",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+                "retrieval": 0.896,
+                "reranker": 0.997,
+                "final": 1.247,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "pack size 12x matches"
+                ]
+              },
+              {
+                "sku": "SKU-MAG-04",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 4)",
+                "retrieval": 0.837,
+                "reranker": 0.831,
+                "final": 0.431,
+                "why": [
+                  "pack size 12x conflicts with 4x"
+                ]
+              },
+              {
+                "sku": "SKU-YIP-12",
+                "name": "Sunfeast YiPPee Noodles 60g (pack of 12)",
+                "retrieval": 0.758,
+                "reranker": 0.055,
+                "final": 0.155,
+                "why": [
+                  "pack size 12x matches"
+                ]
+              },
+              {
+                "sku": "SKU-PGB-800",
+                "name": "Parle-G Biscuits 800g",
+                "retrieval": 0.562,
+                "reranker": 0.001,
+                "final": 0.001,
+                "why": []
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.816,
+            "reranker": 0.997
           }
         },
         "billed": {
@@ -175,9 +270,63 @@
             "confidence": 1.0,
             "why": [
               "name/alias/invoice code matches",
-              "pack size 70g matches",
-              "pack size 12x matches"
-            ]
+              "pack size 12x matches",
+              "pack size 70g matches"
+            ],
+            "query": "MAGGI NDL 12X70G",
+            "candidates": [
+              {
+                "sku": "SKU-MAG-12",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 12)",
+                "retrieval": 1.0,
+                "reranker": 0.999,
+                "final": 1.349,
+                "why": [
+                  "name/alias/invoice code matches",
+                  "pack size 12x matches",
+                  "pack size 70g matches"
+                ]
+              },
+              {
+                "sku": "SKU-MAG-04",
+                "name": "Maggi 2-Minute Masala Noodles 70g (pack of 4)",
+                "retrieval": 0.903,
+                "reranker": 0.993,
+                "final": 0.693,
+                "why": [
+                  "pack size 12x conflicts with 4x",
+                  "pack size 70g matches"
+                ]
+              },
+              {
+                "sku": "SKU-YIP-12",
+                "name": "Sunfeast YiPPee Noodles 60g (pack of 12)",
+                "retrieval": 0.682,
+                "reranker": 0.085,
+                "final": -0.215,
+                "why": [
+                  "pack size 12x matches",
+                  "pack size 70g conflicts with 60g"
+                ]
+              },
+              {
+                "sku": "SKU-MON-75",
+                "name": "Parle Monaco Biscuits 75g",
+                "retrieval": 0.495,
+                "reranker": 0.001,
+                "final": -0.399,
+                "why": [
+                  "pack size 70g conflicts with 75g"
+                ]
+              }
+            ],
+            "thresholds": {
+              "accept": 0.8,
+              "ask": 0.45,
+              "margin": 0.1
+            },
+            "margin": 0.657,
+            "reranker": 0.999
           }
         },
         "units": {
@@ -200,6 +349,17 @@
         "evidence": {
           "bill": "23AAAPG1234M1Z5",
           "master": "23AAAPG1234M1Z5"
+        },
+        "amount": 0.0
+      },
+      {
+        "check": "voice_rate",
+        "ok": false,
+        "detail": "rate heard in the voice note Rs 420, bill Rs 440, no recent bill to confirm it",
+        "evidence": {
+          "agreed": "Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final",
+          "received": "Maggi 12 wala - 38 peti peti",
+          "billed": "MAGGI NDL 12X70G"
         },
         "amount": 0.0
       },
@@ -236,7 +396,15 @@
         "amount": 0.0
       }
     ],
-    "questions": [],
+    "questions": [
+      {
+        "id": "voice_rate:SKU-MAG-12",
+        "text": "The voice note sounds like Rs 420 for Maggi 2-Minute Masala Noodles 70g (pack of 12) (heard: \"Maggi Ka Bara Waala Box 40 Peti Bej Dijijay, Rate 420 Final\"), the bill says Rs 440, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?",
+        "kind": "number",
+        "options": [],
+        "audience": "owner"
+      }
+    ],
     "answers_used": {},
     "notes": [
       "Maggi 2-Minute Masala Noodles 70g (pack of 12): ordered 40, received 38; 2 still pending"
@@ -269,37 +437,16 @@
       "withheld": 1836.8,
       "due_date": "2026-12-28",
       "credit_days_used": 30,
-      "status": "draft_waiting_for_approval"
+      "credit_days_source": "agreed",
+      "status": "draft_waiting_for_answers"
     }
   },
-  "reply": {
-    "to": "Gupta Traders",
-    "language": "hi",
-    "text_en": "Namaste Gupta ji, we checked your bill GT/2026/1043. Maggi 2-Minute Masala Noodles 70g (pack of 12): the bill has 40 but we received 38 and the bill charges Rs 440 per unit but we agreed Rs 420. The difference is Rs 1,836.80 including GST. Please send a credit note for Rs 1,836.80. As agreed, we have 30 days credit, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kirana Stores",
-    "text_hi": "नमस्ते गुप्ता जी, हमने आपका बिल GT/2026/1043 जांचा। मैगी 2-मिनट मसाला नूडल्स 70g (पैक ऑफ 12): बिल में 40 लिखा है लेकिन हमें 38 मिले और बिल में लगाया गया है Rs 440 प्रति यूनिट जबकि हमारी बात तय हुई थी Rs 420। इसमें GST समेत अंतर Rs 1,836.80 है। कृपया Rs 1,836.80 का क्रेडिट नोट भेजें। जैसा कि तय हुआ था, हमारे पास 30 दिन का क्रेडिट है, इसलिए हम बाकी Rs 17,875.20 की राशि 2026-12-28 तक चुका देंगे। धन्यवाद। - शर्मा किराना स्टोर्स",
-    "translation_model": "Qwen/Qwen3.8-27B-FP8",
-    "translation_attempts": [
-      {
-        "model": "Qwen/Qwen3.8-27B-FP8",
-        "numbers_ok": true,
-        "missing": [],
-        "script_ok": true,
-        "bad_chars": [],
-        "spelling_repairs": [
-          "बिल में लगाय गय हए -> बिल में लगाया गया है"
-        ]
-      }
-    ],
-    "guard_en": "Safe",
-    "guard_hi": "Safe",
-    "numbers_ok": true,
-    "missing_numbers": [],
-    "script_ok": true,
-    "back_translation": "Hello Mr. Gupta, we have checked your bill GT/2026/1043. Maggi 2-minute spice noodles 70g (12 packs): The bill states 40, but we received 38. The bill amounts to Rs 440 per unit, while our agreement was Rs 420. The difference, including GST, is Rs 1,836.80. Please send us a credit note for Rs 1,836.80. As agreed, we have a 30-day credit period, so we will pay the remaining Rs 17,875.20 by 2026-12-28. Thank you. - Sharma Kiraana Stores",
-    "meaning_ok": true,
-    "lost_number_roles": [],
-    "status": "waiting_for_approval",
-    "fallback": null
-  },
-  "seconds": 0.5
+  "reply": null,
+  "seconds": 0.5,
+  "answers": {},
+  "reply_token": 1796321203.6510346,
+  "trace": {
+    "calls": [],
+    "reply_calls": []
+  }
 }

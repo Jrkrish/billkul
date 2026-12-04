@@ -158,5 +158,15 @@ class LiveFailures(unittest.TestCase):
             self.assertEqual(sorted(o["status"] for o in outs), ["already_sent", "sent"])
 
 
+class VoiceReader(unittest.TestCase):
+    def test_segment_without_end_time_does_not_crash(self):
+        """Found 4 Dec 2026: Whisper returned a segment with "end": None on 9 of 24 native-speaker clips, and the
+        whole voice read crashed, so the bill could not be checked."""
+        from billkul.readers import _segments
+        text, segs = _segments({"data": {"segments": [{"start": 0.0, "end": None, "text": " 1963 में बाँध बनने के बाद "}]}})
+        self.assertEqual(text, "1963 में बाँध बनने के बाद")
+        self.assertEqual(segs[0]["end"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

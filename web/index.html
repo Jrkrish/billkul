@@ -470,7 +470,10 @@ function approvalHtml(r){
   if(ap){
     const files = (ap.files||[]).map(f=>`<a href="/download/${r.case}/${f}" download>${esc(f)}</a>`).join(", ");
     const wa = ap.whatsapp ? (ap.whatsapp.status==="sent" ? ` The Hindi message was sent to ${esc(d.supplier.name)} on WhatsApp.` : ` WhatsApp message not sent: ${esc(ap.whatsapp.note || ap.whatsapp.error || ap.whatsapp.status)}.`) : "";
-    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.${wa}</p>
+    const t = ap.tally;
+    const tally = !t ? "" : (t.ok ? ` The debit note was posted to Tally: voucher ${esc(t.voucher_no)} created, 0 errors.`
+      : ` Not posted to Tally: ${esc(t.error || (t.voucher && (t.voucher.LINEERROR||[]).join('; ')) || 'Tally reported an error')}.`);
+    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.${wa}${tally}</p>
       <button type="button" class="btn quiet" id="reset">Undo answers and decision</button></section>`;
   }
   const translating = (r.reply||{}).status==="translating";

@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import mimetypes
+import os
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +18,7 @@ from pathlib import Path
 
 from . import numbers, whatsapp
 from .pipeline import redecide, write_json
-from .tally import debit_note_xml
+from .tally import debit_note_xml, post_debit_note
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "cases"
@@ -196,6 +197,14 @@ class Handler(BaseHTTPRequestHandler):
                "withheld": d["payment_voucher"]["withheld"], "message_status": (r.get("reply") or {}).get("status"), "files": files}
         if sent:
             rec["whatsapp"] = {k: sent.get(k) for k in ("status", "at", "id", "note", "error")}
+        # added 3 Dec 2026: the approved debit note goes straight into the books when TallyPrime is running
+        # (TALLY_URL, e.g. http://127.0.0.1:9000). TALLY_DATE (YYYYMMDD) pins the voucher date for Tally's Educational
+        # Mode, which accepts only some dates. Tally's reply is kept with the approval; a failure never blocks it.
+        if action == "approve" and d.get("debit_note") and os.environ.get("TALLY_URL"):
+            try:
+                rec["tally"] = post_debit_note(d, vno, os.environ["TALLY_URL"], os.environ.get("TALLY_DATE") or None)
+            except Exception as e:  # noqa: BLE001
+                rec["tally"] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:160]}"}
         write_json(out / "approval.json", rec)
         LEDGER.parent.mkdir(exist_ok=True)
         with LEDGER.open("a", encoding="utf-8") as fh:

@@ -2,8 +2,8 @@
 
 - **Workflow:** A purchase manager at an Indian MSME (a kirana wholesaler or a small manufacturer) agrees the deal with a supplier on a call or in a WhatsApp chat: rate, quantity, credit days, who pays transport. There is no purchase order. When the goods and the bill arrive, someone checks them by hand, from memory, or doesn't check at all.
 - **Input:** Sent on **WhatsApp** (Meta Cloud API): the agreement as a Hindi/Hinglish **voice note** or **chat**, a **photo of the handwritten delivery challan** (what arrived), and the supplier's **tax invoice PDF** (what was billed).
-- **Action:** Produces a **payment voucher**, or **holds the overcharge and drafts a debit note** asking the supplier for a GST credit note, plus a **message in the supplier's language** that has passed a guard model. Everything is JSON. Receipts and questions go out on WhatsApp at once; anything about money is sent only after a person approves it on the approval screen.
-- **Proof:** Every rupee is computed in plain Python from quoted evidence. On the newest frozen hold-out (set C, 16 independently written deals) Billkul made the right call on **14/16**, got the exact amount on **9/11**, overpaid **₹0** and never paid a bill it should have asked about; both misses asked a person to confirm an item instead of holding. Both LLM baselines managed 12/16 and 5/11, and would have overpaid ₹2,678.60 and ₹2,880.60. The loop also ran **live on real WhatsApp** (voice note, handwritten challan photo, PDF in; approved Hindi credit-note request out). On 2 Dec it took three attempts. Speech-to-text mistakes made the first two give a wrong or misleading result that a person caught before approval; nothing was sent. The third went through with no step re-run by hand, though the approved message was sent twice (fixed, with a test). On 12 new real voice notes (voice set E, the fair test), reading spoken numbers by sound meant **0 bills decided wrong without asking**, against 4 with the earlier code. Each stage is also scored on its own ([eval/STAGES.md](eval/STAGES.md)). Details under [Results](#results) and [Live on WhatsApp](#live-on-whatsapp).
+- **Action:** Produces a **payment voucher**, or **holds the overcharge and drafts a debit note** asking the supplier for a GST credit note, plus a **message in the supplier's language** that has passed a guard model. Everything is JSON, and an approved debit note is posted straight into TallyPrime when it is running (tested: `eval/tally/`). Receipts and questions go out on WhatsApp at once; anything about money is sent only after a person approves it on the approval screen.
+- **Proof:** Every rupee is computed in plain Python from quoted evidence. On the newest frozen hold-out (set C, 16 independently written deals) Billkul made the right call on **14/16**, got the exact amount on **9/11**, overpaid **₹0** and never paid a bill it should have asked about; both misses asked a person to confirm an item instead of holding. Both LLM baselines managed 12/16 and 5/11, and would have overpaid ₹2,678.60 and ₹2,880.60. The loop also ran **live on real WhatsApp** (voice note, handwritten challan photo, PDF in; approved Hindi credit-note request out). On 2 Dec it took three attempts. Speech-to-text mistakes made the first two give a wrong or misleading result that a person caught before approval; nothing was sent. The third went through with no step re-run by hand, though the approved message was sent twice (fixed, with a test). Voice is the weak spot. On 12 new real voice notes (set E, a fair test), reading spoken numbers by sound meant **0 bills decided wrong without asking**, against 4 with the earlier code. On the next 12 (set F, mostly prices over ₹1,000, the WhatsApp mic) it decided **9 wrong without asking**: speech-to-text dropped "sau" (hundred). Now a rate heard only in a voice note is confirmed by the owner unless a bill shows the same rate. That fix was made after seeing F, so it has no fair test yet. Each stage is also scored on its own ([eval/STAGES.md](eval/STAGES.md)). Details under [Results](#results) and [Live on WhatsApp](#live-on-whatsapp).
 
 Superlinked has permission to republish this project as an example.
 
@@ -31,7 +31,7 @@ The sell-side "WhatsApp order desk" is already well covered (Snapdo/Chat2Cash, Z
 ## What it does (5 demo cases, all in `cases/`)
 | Case | Inputs | What Billkul decides |
 | --- | --- | --- |
-| Maggi: rate and quantity wrong | voice note + handwritten challan + PDF | **Hold ₹1,836.80**: 2 boxes short (₹880) + ₹20 over the agreed rate on 38 boxes (₹760) + 12% GST. Pays ₹17,875.20 by the agreed 30 days, not the bill's 15 |
+| Maggi: rate and quantity wrong | voice note + handwritten challan + PDF | **Asks the owner to confirm ₹420** (heard only in the voice note, no recent bill to compare), then **holds ₹1,836.80**: 2 boxes short (₹880) + ₹20 over the agreed rate on 38 boxes (₹760) + 12% GST. Pays ₹17,875.20 by the agreed 30 days, not the bill's 15 |
 | Parle-G: price haggled down | voice note ("440 bola tha… 430 final") + challan + PDF | **Pay ₹12,685** at the final ₹430 |
 | Tata salt: "same rate as last time" | voice note + challan + PDF | **Asks**: history has ₹255 (a 2-day scheme rate) and ₹265. The Hindi question goes to the supplier; answering ₹255 turns it into a ₹100 hold |
 | Fortune oil: freight | WhatsApp chat + challan + PDF | **Hold ₹500**: freight billed although "gaadi bhada aapka" |
@@ -154,16 +154,18 @@ Synthetic deals written by a separate helper from the business rules alone, with
 
 Both misses asked a person to confirm an item instead of holding; the amount it had worked out was exact. All 10 Hindi messages it drafted passed every check.
 
-**Voice set E** (12 new real voice notes, the fair test of reading spoken numbers by sound):
+**Voice sets E and F** (12 new real voice notes each, labels hashed before recording, code frozen before each set):
 
-| | Earlier code | Numbers read by sound |
-| --- | --- | --- |
-| Rate read right | 3/12 | **8/12** |
-| Decided right, no question | 2/12 | 5/12 |
-| Asked first (safe) | 6/12 | 7/12 |
-| **Decided wrong without asking** | **4/12** | **0/12** |
+| | E: earlier code | E: numbers read by sound | F: numbers read by sound |
+| --- | --- | --- | --- |
+| Rate read right | 3/12 | **8/12** | 1/12 |
+| Decided right, no question | 2/12 | 5/12 | 1/12 |
+| Asked first (safe) | 6/12 | 7/12 | 2/12 |
+| **Decided wrong without asking** | **4/12** | **0/12** | **9/12** |
 
-One speaker, 12 notes: a small sample.
+Set F was recorded on the WhatsApp mic, and 8 of its 12 prices are four digits. Speech-to-text dropped "sau", so ₹1,260 became 12. With no purchase history, nothing caught it. Matching a misheard product name by sound (added before F) turned 2 of F's questions into wrong decisions; with the fix below, both ask again.
+
+**Fix, made after seeing F:** a rate heard only in a voice note never decides money alone; unless the bill or a recent bill shows the same rate, the owner types the agreed rate. Re-scored with the fix (**not a fair test**, no fresh set has tried it): decided wrong without asking 0/24 (set D), 0/12 (E), 0/12 (F); decided right with no question falls to 9/24, 4/12 and 0/12. One speaker: a small sample.
 
 Each stage scored on its own, item matching layer by layer, voice set D, the earlier sets A and B and how to read all of it: [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -186,7 +188,7 @@ The first call to a cold model can take a few minutes; `uv run python -m scripts
 
 **WhatsApp:** fill `whatsapp.env` (see `whatsapp.env.example` and `docs/WHATSAPP_SETUP.md`), start the server (it also starts the webhook on 127.0.0.1:8766), expose only that port with a tunnel, then `uv run python -m scripts.meta_webhook` to point Meta at it.
 
-**Without a key:** the 9 demo results are committed (`cases/*/out/result.json`), so `uv run python -m billkul.server` shows the full approval screen straight after cloning. Answering a question or re-running a deal needs an SIE key.
+**Without a key:** the 9 demo results are committed (`cases/*/out/result.json`), so `uv run python -m billkul.server` shows the full approval screen straight after cloning. The Maggi demo `case01` is committed with the owner's answer (₹420) already given, so it shows the hold; `case01h` and `case01h2` show the question before it. Answering a question or re-running a deal needs an SIE key.
 
 ## Repository
 | Path | What |
@@ -197,27 +199,28 @@ The first call to a cold model can take a few minutes; `uv run python -m scripts
 | `billkul/decide.py` | the call, in plain Python; answerable questions |
 | `billkul/reply.py` | the guarded message to the supplier, with number and role checks |
 | `billkul/numbers.py` | Hindi/Hinglish number words read by code (Roman, Devanagari, English), and by sound for voice notes |
+| `billkul/sounds.py` | a misheard product name paired with its catalogue item by sound |
 | `billkul/readback.py` | the read-back to the supplier: message, reply reading, and which answers may be used |
 | `billkul/whatsapp.py` | WhatsApp in and out (Meta Cloud API or Twilio): webhook, media, one bill per supplier, the supplier question loop |
 | `billkul/server.py`, `web/index.html` | approval screen (standard library only), with the WhatsApp inbox and conversation |
-| `billkul/tally.py` | debit note → TallyPrime import XML (draft format; test on a copy company) |
+| `billkul/tally.py`, `scripts/tally_import.py` | debit note → TallyPrime import XML, posted to a running TallyPrime (tested: `eval/tally/`) |
 | `data/seed/` | catalogue (40 items with Hindi and invoice-style names), suppliers, purchase history, rules |
 | `cases/` | 5 demo deals + 4 with real handwritten challans |
 | `eval/` | baselines, the independent test sets A, B and C, scorer, `FROZEN.txt` (hashes taken before each test set existed) |
-| `tests/test_*.py` | 28 offline tests (no key, no network), run by GitHub Actions |
+| `tests/test_*.py` | 40 offline tests (no key, no network), run by GitHub Actions |
 | `eval/stages.py`, `eval/STAGES.md` | each stage scored on its own; item matching one layer at a time |
 | `tests/wa_e2e.py` | WhatsApp loop against fake Meta and Twilio APIs |
-| `eval/voice_eval.py`, `eval/voiceD/` | voice set D: labels, scorer and results (recordings kept private) |
+| `eval/voice_eval.py`, `eval/voiceD/`, `voiceE/`, `voiceF/` | voice sets: labels, scorer and results (recordings kept private) |
 | `scripts/` | warm-up, Meta webhook re-point, Hindi message check over all deals, case and eval rendering |
 | `docs/` | results in full, live runs in full, safety rails in full, WhatsApp setup |
 
 ## Honest limits
 - Synthetic suppliers, catalogue, bills and most challans. The voice notes and 4 challans are real, role-played by one speaker.
-- **Spoken money numbers are the weakest input:** even reading them by sound, Billkul asked first on 7 of 12 new voice notes.
+- **Spoken numbers and product names are the weakest input:** on set F Billkul decided 9 of 12 voice deals wrong without asking. With the fix it asks the owner on almost every voice deal that has no purchase history, and the fix has no fair test yet. Phone-call audio is untested; voice arrives as WhatsApp voice notes.
 - Model output can differ between runs, even at temperature 0.
 - Two bill lines matched to one catalogue item overwrite each other (seen once, in set B; Billkul asked first, so no money moved).
 - Live WhatsApp runs on Meta's test number, replies only inside the 24-hour window, and the laptop needs a tunnel.
-- The Tally XML follows Tally's sample format and has not been imported into TallyPrime yet.
+- Tally: Billkul's debit note imported into TallyPrime (Educational Mode, plain ledgers, 1 voucher created, 0 errors; `eval/tally/`). GST tax lines and stock items in Tally are not tested.
 
 ## Licence
 Apache 2.0 (see `LICENSE` and `NOTICE`). Copyright 2026 Jayakrishnan B. Superlinked has permission to republish this project as an example.

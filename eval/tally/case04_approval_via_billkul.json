@@ -1,0 +1,37 @@
+{
+  "case": "case04",
+  "action": "approve",
+  "at": "2026-12-03T23:06:35",
+  "note": "Tally link test",
+  "status": "hold_and_claim",
+  "invoice": "MOD/7841",
+  "supplier": "Mehta Oil Depot",
+  "pay": 22890.0,
+  "withheld": 500.0,
+  "message_status": "waiting_for_approval",
+  "files": [
+    "payment_voucher.json",
+    "debit_note.json",
+    "tally_debit_note.xml"
+  ],
+  "tally": {
+    "ok": true,
+    "voucher_no": "DN-CASE04-20261203",
+    "voucher": {
+      "CREATED": 1,
+      "ALTERED": 0,
+      "ERRORS": 0,
+      "IGNORED": 0,
+      "EXCEPTIONS": 0,
+      "CANCELLED": 0
+    },
+    "ledgers": {
+      "CREATED": 1,
+      "ALTERED": 1,
+      "ERRORS": 0,
+      "IGNORED": 0,
+      "EXCEPTIONS": 0,
+      "CANCELLED": 0
+    }
+  }
+}

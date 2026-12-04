@@ -1,0 +1,27 @@
+1 F01 {'before': (5, 140, 'silent_wrong'), 'after': (5, 140, 'silent_wrong'), 'prompt': (5, 40, 'asked')}
+2 F02 {'before': (14, None, 'silent_wrong'), 'after': (12.0, 14.0, 'silent_wrong'), 'prompt': (12.0, 1480.0, 'asked')}
+3 F03 {'before': (None, None, 'right'), 'after': (18.0, 12.0, 'silent_wrong'), 'prompt': (18.0, 1218.0, 'silent_wrong')}
+4 F04 {'before': (40, None, 'silent_wrong'), 'after': (40, None, 'silent_wrong'), 'prompt': (40, None, 'asked')}
+5 F05 {'before': (1, 2760, 'silent_wrong'), 'after': (None, 28.0, 'silent_wrong'), 'prompt': (None, 28.0, 'silent_wrong')}
+Traceback (most recent call last):
+  File "C:\Users\jayak\infer-a-thon\billkul\eval\voice_eval.py", line 148, in <module>
+    main()
+  File "C:\Users\jayak\infer-a-thon\billkul\eval\voice_eval.py", line 104, in main
+    ag = extract_agreement(read, name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jayak\infer-a-thon\billkul\billkul\extract.py", line 113, in extract_agreement
+    rec = _llm_json(task, source, AGREEMENT_SCHEMA)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jayak\infer-a-thon\billkul\billkul\extract.py", line 84, in _llm_json
+    return json.loads(content)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jayak\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jayak\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jayak\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Invalid \uXXXX escape: line 1 column 1110 (char 1109)

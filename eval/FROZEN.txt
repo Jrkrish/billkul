@@ -232,3 +232,60 @@ c80163c19a4cdd7469a4bf1ab7cb0c5f51d95a810b92c4436003cbc424959824 *billkul/whatsa
 433b57e8fc126fde45753e6f0130b580f04e9a2819140b64fdbf6a4201223f6d *data/seed/suppliers.csv
 cf82b487d2fcaee3e9be2c9dcccff1891d730a17b962f3a8a77ed1daa94b9a8d *eval/tamil_replies.py
 dfbf9df42d89d47c031183a0429f56ea4df520c20a6e3f7e9c8c8eeef62869b1 *tests/test_tamil.py
+
+# 3 Dec 2026 ~23:30: CODE FROZEN for voice set F, then set F labels written. New: billkul/sounds.py and decide.py pairing by sound (a deal line that matched no catalogue item is paired with the one unpaired bill item whose brand it sounds like, only if that brand sounds like no other catalogue item; generic and number words never count). Checked before freezing: 31 offline tests (tests/test_pairing.py new), wa_e2e PASS both modes, sets A/B/C from cache with 0 decision changes (26/26, 16/16, 14/16, Rs 0 overpaid), set D (dev) unchanged (15 right, 0 decided wrong without asking). The sound matcher was tried on hand cases that include set E's misheard brand names, so set E cannot measure this change; set F can. match.py: catalogue file closed properly (no logic change).
+bea2cdd8bfbcd4910c303087fdacf3a9e788671fe1360eb8f2975921a6607993 *billkul/sounds.py
+80cbdb014110ca1031b80abffcdf617d1407511ff7e5e37ef9030c8912eca7c1 *billkul/decide.py
+24e42e33446a8d3d9cd887d696ff13813625ed16cd52a3cb85e1ac035e7ea1e3 *billkul/match.py
+6257b445ce9b92b1962657d122f2bbdf3c4d85f50fb3e8b79134102cfde1a65f *billkul/numbers.py
+590c8eba7a19bd67e52d22cd68922bfb7571e4fa3b84371733b0827cd83a90d5 *billkul/extract.py
+48ef873f65058f55b1f2af218b100aab2f38ee146321600ef369a78f804fb556 *billkul/readers.py
+deb2aeb022d7a06743408f71bbcf3fc4f4a4a7e5dfc4d9cc8cc787ae937b64a7 *eval/voice_eval.py
+b98c7c744da6ad3bbc0e6b88168de07de2c5c38918c7494247f263b4ceaf26a5 *eval/voiceF/lines.json
+
+# 3 Dec 2026 ~23:10: Tally. TallyPrime EDU installed by the developer; scripts/tally_import.py posted case01's debit note over Tally's XML port: ledgers CREATED 2, voucher CREATED 1, ERRORS 0, read back from Tally (eval/tally/). Then server.py posts an approved debit note to Tally when TALLY_URL is set (TALLY_DATE for Educational Mode); approving case04 on Billkul's screen created voucher DN-CASE04-20261203 in Tally, 0 errors (approval undone after; case04 restored). tally.py gains ledgers_xml/tally_counts/post/post_debit_note; tests/test_tally.py (stand-in Tally). Not in the set F frozen path. 35 offline tests.
+34361a47cd3a326e9d2c4f43c31086c955a45c73e9b22f2d32f58235030f1ed1 *billkul/tally.py
+e8cb47f38587ea0c2fdb48f74955ba6d16546ce49d197d4c407c5d7d61591941 *billkul/server.py
+8d224ee661e1c6252b52964f999410b3f87fa60ddc2ef541ac7d124dc15041a8 *scripts/tally_import.py
+8214ddbf666d2318369177b67784fe21f21e3462c91134bfc363eaec50e23876 *tests/test_tally.py
+37445d87fa656cc295bd5ea0974ca9ac46223bdf50532bd3288a3f9ee64e1e57 *web/index.html
+
+# 3 Dec 2026 23:10-23:17: voice set F recordings (12 WhatsApp voice notes, mic button, audio/ogg, one at a time, arrived in order), hashed BEFORE scoring. Code hashes as in the set F freeze entry above. Capture moved to runs/capture_spare.
+7004feb0cab0085b632519cb77c95e6a7160f48f3457fe6cbc630ff2f045be17 *eval/voiceF/audio/01.ogg
+225d32196e5e696e5fe2b5a58a186ab764b92759aa78f2de56990a1e439b0daa *eval/voiceF/audio/02.ogg
+da5d3d728a8180ed782fd218bdaaca2c5e3a6ac9a8583dcde7a8b49a2ee96d4f *eval/voiceF/audio/03.ogg
+9686996eeb131ad4a464385c9aa44bd60021ebea9db86f5dea67f41ecf3ab480 *eval/voiceF/audio/04.ogg
+fefb7272e023c6da8a7c648c77a8dc96307bb3d5214a620fceb1b65a0d0aeabb *eval/voiceF/audio/05.ogg
+dcdf9b055bd5d64cc6069903c5a5b315b07e879a55f55817c23ee8482b5492a9 *eval/voiceF/audio/06.ogg
+bce5fcfe69861aa2773210dee8f5b1e891e5f296d7e1e916651c81b55b81f685 *eval/voiceF/audio/07.ogg
+99930f663f12a914209c239eddb3a4f822c7fb0d14cb87e2eaa42153ae4c664e *eval/voiceF/audio/08.ogg
+78e2bddac77655950997c1459b8bad58824ee47444ade54695d215a473e1ef09 *eval/voiceF/audio/09.ogg
+17f50d45a68a3f90bfe8a49d7d322a43497555feca53e9fa0c722808d62ba4d7 *eval/voiceF/audio/10.ogg
+f0abcbf44cba9d0a807ddeeb1a791ea3e8a546f15dec5dddee3b59608f7f0153 *eval/voiceF/audio/11.ogg
+f29824ecd19f6517235f10f960b0c16ed0981c735a5c838cffc6e56b6dd7723d *eval/voiceF/audio/12.ogg
+751d34ed9470789eea5764d3cce83e321cf6c4ba0e4947ed81a0b9c4f54b1dff *eval/voiceF/audio/arrivals.jsonl
+bea2cdd8bfbcd491
+80cbdb014110ca10
+6257b445ce9b92b1
+590c8eba7a19bd67
+24e42e33446a8d3d
+deb2aeb022d7a067
+b98c7c744da6ad3b
+# 3 Dec 2026 ~23:30: set F's first scoring run CRASHED on note 6 (the extraction model returned JSON with a broken \u escape; extract.py had no protection). Notes 1-5 had printed: decided wrong without asking on all 5 in the 'after' variant. extract.py now repairs backslashes that do not start a valid JSON escape (crash fix only; no reading or decision logic changed). Re-scoring all 12 with this one change; the crashed log is kept in eval/voiceF/void_first_run/.
+d386d5066ea35282d7fe275ad0480641e75a9b918e1f1c9cf31e438bbd1901d5 *billkul/extract.py
+# 3 Dec 2026 ~23:45: correction to the entry above: the second run crashed too. Cause: on note 6 (Whisper-prompt variant only) the model looped on one character until its length limit (finish_reason 'length'), so the JSON was cut off. extract.py now returns None for an answer that will not parse even after escaping stray backslashes, and the callers treat the paper as unreadable (agreement with no lines and an issue; challan with no lines; invoice fallback kept as table parse marked not adding up), so a person is asked. Crash handling only; the 'after' variant of notes 1-5 had already printed (5/5 decided wrong without asking).
+32d689d5456002831886792540d3a4267c0ed4b198b614d83e2d43675e3c8c68 *billkul/extract.py
+# 3 Dec 2026 ~23:55: voice set F FAIR RESULT (frozen code + crash handling only): decided wrong without asking 9/12 (after), 9/12 (before variant, which also runs today's decide.py incl. pairing), 4/12 (+prompt); rate read right 1/12; quantity 9/12; decided right 1/12; asked 2/12. 8 of the 9 would withhold far too much (e.g. Rs 23,587 on F03), F04 would overpay Rs 141.60 (rate not heard). Cause: on WhatsApp mic notes Whisper dropped or garbled 'sau' in prices over Rs 1,000; no purchase history for most items, so no second source. These results are kept as they are.
+4c76217a5ae528d2ee078e62e160d37d40cd763b0e64a407e99494484a422d00 *eval/voiceF/results.json
+5590d1c4008619525b83e9c7f00e0ec5e92422befbcd430c9eea37cdbe511fd8 *eval/voiceF/RESULTS.md
+# 3 Dec 2026 ~23:40: AFTER SEEING SET F (post-hoc, not a fair test). Pairing by sound on F, replayed from cache: fired on 2 notes (F04, F09) and turned both from 'asked' into 'decided wrong' (pairing off: 7/12 wrong instead of 9/12). Fix in decide.py: a rate heard only in a voice note never decides money alone: with no recent bill to compare and a bill showing a different rate, the owner types the agreed rate (voice_rate:{sku}, kind number); a voice deal with no rate heard asks deal_rate:{sku}; the check covers any voice rate except same-as-last-time / to-be-told-later (the model labelled F02/F03's rates 'not_mentioned'). Gates: 39 offline tests (tests/test_voice_rate_rule.py), wa_e2e both modes, A/B/C 0 changes. Demo case01/01h/01h2 now ask to confirm Rs 420 (no recent bill in the window), then hold Rs 1,836.80; results re-decided from committed extractions. Post-hoc voice re-scores (eval/voice*/RESULTS_rule_posthoc.md): decided wrong without asking D 0/24, E 0/12, F 0/12; decided right with no question D 9/24, E 4/12, F 0/12 (asks on most voice deals).
+3469072535c675bf56a0eb531cc6ea3b74f51ab59e757a9a8be9fa29f7b3e8e6 *billkul/decide.py
+32d689d5456002831886792540d3a4267c0ed4b198b614d83e2d43675e3c8c68 *billkul/extract.py
+762f0dbd93f08d41fe32f72a581129beef359f71dfa783db0b8d4cedfd62ea18 *tests/test_voice_rate_rule.py
+a61f24946c88746d2abb909dae56e13745e82284598315bc8290370a815956b8 *cases/case01/out/result.json
+# 4 Dec 2026 ~15:10: freeze for submission. readers._segments no longer crashes on a Whisper segment with end None (found on 9 of 24 FLEURS clips, English pass; never seen on a WhatsApp note); test in tests/test_offline.py (40 offline tests pass). Demo case01 re-decided with the owner's answer voice_rate:SKU-MAG-12 = 420 -> hold Rs 1,836.80, pay Rs 17,875.20, reply from cache (0 fresh calls); case01h/case01h2 keep the question. Error analyses added, not tests: eval/ALL_SETS.md (all six sets, current code, 0 fresh calls) and eval/voice_fleurs/RESULTS.md (native speakers, FLEURS CC BY 4.0, audio not committed).
+390d8f07a9672394d3cfb75bb1beb430453e2a332a4b47dc2c44ecd1538824b0 *billkul/readers.py
+11dfb99e493717f67ddb07fa3d407849d249e9872d9c50e8f7b4c369ed680b3f *tests/test_offline.py
+eb40986d25264eb0e6badedfedc9140422032e822811fc78e2830e864ee9ac58 *cases/case01/out/result.json
+77faaaa01b08a97db0762a96e78997e7b4fbb5494d3fde4e6ff85ba99d6dac8e *eval/all_sets.py
+503839aabc187c909a04b2e3b0207432c3fe573f2947c5577fc590048c70431c *eval/voice_fleurs.py

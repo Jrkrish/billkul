@@ -1,0 +1,737 @@
+{
+ "score": {
+  "before": {
+   "all": {
+    "n": 12,
+    "qty_ok": 7,
+    "rate_ok": 3,
+    "right": 2,
+    "asked": 10,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  },
+  "after": {
+   "all": {
+    "n": 12,
+    "qty_ok": 8,
+    "rate_ok": 8,
+    "right": 4,
+    "asked": 8,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  },
+  "prompt": {
+   "all": {
+    "n": 12,
+    "qty_ok": 8,
+    "rate_ok": 7,
+    "right": 3,
+    "asked": 9,
+    "silent_wrong": 0
+   },
+   "natural": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   },
+   "tricky": {
+    "n": 0,
+    "qty_ok": 0,
+    "rate_ok": 0,
+    "right": 0,
+    "asked": 0,
+    "silent_wrong": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "n": 1,
+   "id": "E12",
+   "say": "Khan bhai, cheeni pachaas kilo wali das bori, rate do hazaar pachaas.",
+   "truth": {
+    "qty": 10,
+    "rate": 2050
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 525.0
+   },
+   "before": {
+    "heard": "कान बाई चीनी पच्छास किलो वाली दस बोरी रेट दो हजार पच्छास",
+    "qty": 10,
+    "rate": 2050,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "hold_and_claim",
+    "withheld": 525.0
+   },
+   "after": {
+    "heard": "कान बाई चीनी पच्छास किलो वाली दस बोरी रेट दो हजार पच्छास",
+    "qty": 10,
+    "rate": 2050,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "hold_and_claim",
+    "withheld": 525.0
+   },
+   "prompt": {
+    "heard": "कानबाई, चीनी, पचास किलो, वाली, दस बोरी, रेट, दो हजार पचास।",
+    "qty": 10,
+    "rate": 2050,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "hold_and_claim",
+    "withheld": 525.0
+   }
+  },
+  {
+   "n": 2,
+   "id": "E06",
+   "say": "Gupta ji, Vim bar pandrah peti, rate chhah sau pachpan.",
+   "truth": {
+    "qty": 15,
+    "rate": 655
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "गुप्ताजी विम्बार फैन्ट्रा पेटी रे चा सा पच्चपन्द",
+    "qty": 1,
+    "rate": 55,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "match:agreed:Vimbar Pantra",
+     "voice_rate:SKU-VIM-BAR"
+    ],
+    "status": "needs_answer",
+    "withheld": 10620.0
+   },
+   "after": {
+    "heard": "गुप्ताजी विम्बार फैन्ट्रा पेटी रे चा सा पच्चपन्द",
+    "qty": null,
+    "rate": 55,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "match:agreed:Vimbar Pantra",
+     "voice_rate:SKU-VIM-BAR"
+    ],
+    "status": "needs_answer",
+    "withheld": 10620.0
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, विम्बार, पैन्ट्रा, पेटी, रेट, चासा, पच्छपन।",
+    "qty": null,
+    "rate": 55,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-VIM-BAR"
+    ],
+    "status": "needs_answer",
+    "withheld": 10620.0
+   }
+  },
+  {
+   "n": 3,
+   "id": "E01",
+   "say": "Gupta ji, rate saat sau pachaas, Tata Tea Gold teen peti bhejo.",
+   "truth": {
+    "qty": 3,
+    "rate": 750
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 31.5
+   },
+   "before": {
+    "heard": "गुपता जी रेट साथ साथ पचास टाटा टी गोल्ड तीन पेटी बेजो",
+    "qty": 3,
+    "rate": 150,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-TTG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 1921.5
+   },
+   "after": {
+    "heard": "गुपता जी रेट साथ साथ पचास टाटा टी गोल्ड तीन पेटी बेजो",
+    "qty": 3,
+    "rate": 150,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-TTG-1K",
+     "voice_rate:SKU-TTG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 1921.5
+   },
+   "prompt": {
+    "heard": "गुपता जी, रेट, साथ, साथ, पचास, टाटा टी, गोल्ड, तीन, पेटी, बेजो",
+    "qty": 3,
+    "rate": 55,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-TTG-1K",
+     "voice_rate:SKU-TTG-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 2220.75
+   }
+  },
+  {
+   "n": 4,
+   "id": "E02",
+   "say": "Gupta ji, Rin powder pachees peti, nau sau assi wala rate.",
+   "truth": {
+    "qty": 25,
+    "rate": 980
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "कुप्ताजी रिन पावडर पच्छीश पेटी ना सा असी वाल रेट",
+    "qty": 25,
+    "rate": 50,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-RIN-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 27435.0
+   },
+   "after": {
+    "heard": "कुप्ताजी रिन पावडर पच्छीश पेटी ना सा असी वाल रेट",
+    "qty": 25,
+    "rate": 50,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-RIN-1K",
+     "voice_rate:SKU-RIN-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 27435.0
+   },
+   "prompt": {
+    "heard": "कुप्ताजी, रिन पावडर, पच्छीश, पेटी, ना, सा, असी वाला रेट।",
+    "qty": 25.0,
+    "rate": 80,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_rate:SKU-RIN-1K",
+     "voice_rate:SKU-RIN-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 26550.0
+   }
+  },
+  {
+   "n": 5,
+   "id": "E08",
+   "say": "Gupta ji, Lay's chips bees carton, paanch sau das rate.",
+   "truth": {
+    "qty": 20,
+    "rate": 510
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "गुपता जी लेस चिप्स पीस का टन पांच सा दस रेट",
+    "qty": 1,
+    "rate": 10,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-LAY-50"
+    ],
+    "status": "needs_answer",
+    "withheld": 11200.0
+   },
+   "after": {
+    "heard": "गुपता जी लेस चिप्स पीस का टन पांच सा दस रेट",
+    "qty": null,
+    "rate": 510.0,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "गुपता जी, लेश, चिप्स, पीस, कार्टन, पांच, सा, दस रेट।",
+    "qty": 5,
+    "rate": 10,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "deal_qty:SKU-LAY-50",
+     "voice_rate:SKU-LAY-50"
+    ],
+    "status": "needs_answer",
+    "withheld": 11200.0
+   }
+  },
+  {
+   "n": 6,
+   "id": "E05",
+   "say": "Gupta ji, Good Day kaju chaalis carton, teen sau saath rate.",
+   "truth": {
+    "qty": 40,
+    "rate": 360
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 566.4
+   },
+   "before": {
+    "heard": "गुप्ता जी गुड़े कजू चालीस कार्टूं टीन सा साथ रेट",
+    "qty": 40,
+    "rate": 37,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "match:agreed:Gaju",
+     "voice_rate:SKU-BRT-GD"
+    ],
+    "status": "needs_answer",
+    "withheld": 15812.0
+   },
+   "after": {
+    "heard": "गुप्ता जी गुड़े कजू चालीस कार्टूं टीन सा साथ रेट",
+    "qty": 40,
+    "rate": 37,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "match:agreed:Gaju",
+     "deal_rate:SKU-BRT-GD",
+     "voice_rate:SKU-BRT-GD"
+    ],
+    "status": "needs_answer",
+    "withheld": 15812.0
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, गुड्डे, कजू, चालीस, कार्टून, टीन, सा, साथ रेट।",
+    "qty": 40,
+    "rate": 7,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-BRT-GD"
+    ],
+    "status": "needs_answer",
+    "withheld": 17228.0
+   }
+  },
+  {
+   "n": 7,
+   "id": "E11",
+   "say": "Agrawal ji, Surf Excel ek kilo bees peti, rate gyarah sau nabbe.",
+   "truth": {
+    "qty": 20,
+    "rate": 1190
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "अगर्वाल जी सर्फेक्सल एक किलो बीस पेटी रेट गयरा सा नब्बे",
+    "qty": 20,
+    "rate": 90,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-SRF-1K"
+    ],
+    "status": "needs_answer",
+    "withheld": 25960.0
+   },
+   "after": {
+    "heard": "अगर्वाल जी सर्फेक्सल एक किलो बीस पेटी रेट गयरा सा नब्बे",
+    "qty": 20,
+    "rate": 1190.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "अगरवाल जी, सर्फेक्सल, एक किलो, बीस पेटी, रेट, गयरा, सा, नब्बे।",
+    "qty": 20,
+    "rate": 1190.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 8,
+   "id": "E03",
+   "say": "Gupta ji, Dettol sabun chhah peti, rate aath sau tees.",
+   "truth": {
+    "qty": 6,
+    "rate": 830
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 141.6
+   },
+   "before": {
+    "heard": "गुपता जी टेट्टाल साबुन चा पेटी रेट आत सा तीस",
+    "qty": 1,
+    "rate": 30,
+    "qty_ok": false,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DET-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 5805.6
+   },
+   "after": {
+    "heard": "गुपता जी टेट्टाल साबुन चा पेटी रेट आत सा तीस",
+    "qty": 6.0,
+    "rate": 830.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DET-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 141.6
+   },
+   "prompt": {
+    "heard": "गुपता जी, टेटाल, साबुन, चा, पिटी रेट, आत, सा, तीस।",
+    "qty": 6.0,
+    "rate": 830.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DET-125"
+    ],
+    "status": "needs_answer",
+    "withheld": 141.6
+   }
+  },
+  {
+   "n": 9,
+   "id": "E04",
+   "say": "Gupta ji, Bournvita aath peti bhej dena, rate solah sau bees.",
+   "truth": {
+    "qty": 8,
+    "rate": 1620
+   },
+   "expected": {
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "before": {
+    "heard": "गुप्ताजी बोन वीटा हाथ पेटी बेच देना रेट 1620",
+    "qty": 1,
+    "rate": 1620,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "after": {
+    "heard": "गुप्ताजी बोन वीटा हाथ पेटी बेच देना रेट 1620",
+    "qty": null,
+    "rate": 1620,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, बोन विटा, हाथ, पेटी, बेच देना, रेट, सोला, साव, बीस।",
+    "qty": null,
+    "rate": 1620.0,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "right",
+    "questions": [],
+    "status": "pay",
+    "withheld": 0.0
+   }
+  },
+  {
+   "n": 10,
+   "id": "E07",
+   "say": "Gupta ji, Nescafe do peti, rate tees sau chaalis.",
+   "truth": {
+    "qty": 2,
+    "rate": 3040
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 236.0
+   },
+   "before": {
+    "heard": "गुप्ता जी निस्केफ दो पेटी रेट तीस सो चॉलीश",
+    "qty": 2,
+    "rate": 314,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-NES-50"
+    ],
+    "status": "needs_answer",
+    "withheld": 6669.36
+   },
+   "after": {
+    "heard": "गुप्ता जी निस्केफ दो पेटी रेट तीस सो चॉलीश",
+    "qty": 2,
+    "rate": 3040.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-NES-50"
+    ],
+    "status": "needs_answer",
+    "withheld": 236.0
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, निस्केफ, दो, पेटी, रेट, तीस, सो, चॉलीश।",
+    "qty": 2,
+    "rate": 3040.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-NES-50"
+    ],
+    "status": "needs_answer",
+    "withheld": 236.0
+   }
+  },
+  {
+   "n": 11,
+   "id": "E10",
+   "say": "Gupta ji, Maggi barah wala tees peti, chaar sau baais rate.",
+   "truth": {
+    "qty": 30,
+    "rate": 422
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 100.8
+   },
+   "before": {
+    "heard": "गुप्ता जी, मैगी, बारा, वाला, तीस, पेटी, चार, सा, बाइस, रेट",
+    "qty": 30,
+    "rate": 22,
+    "qty_ok": true,
+    "rate_ok": false,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-MAG-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 13540.8
+   },
+   "after": {
+    "heard": "गुप्ता जी, मैगी, बारा, वाला, तीस, पेटी, चार, सा, बाइस, रेट",
+    "qty": 30,
+    "rate": 422.0,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-MAG-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 100.8
+   },
+   "prompt": {
+    "heard": "गुप्ता जी, मैगी, बारा, वाला, तीस, पेटी, चार, सा, बाइस, रेट।",
+    "qty": 30,
+    "rate": 422,
+    "qty_ok": true,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-MAG-12"
+    ],
+    "status": "needs_answer",
+    "withheld": 100.8
+   }
+  },
+  {
+   "n": 12,
+   "id": "E09",
+   "say": "Mehta ji, Dhara sarson tel nau peti, rate unnees sau pachaas.",
+   "truth": {
+    "qty": 9,
+    "rate": 1950
+   },
+   "expected": {
+    "status": "hold_and_claim",
+    "withheld": 378.0
+   },
+   "before": {
+    "heard": "मेता जी दारा सार्शन तिल ना पेटी रेट उनिस सा पचास",
+    "qty": 1,
+    "rate": 1950,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DHR-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 378.0
+   },
+   "after": {
+    "heard": "मेता जी दारा सार्शन तिल ना पेटी रेट उनिस सा पचास",
+    "qty": null,
+    "rate": 1950,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DHR-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 378.0
+   },
+   "prompt": {
+    "heard": "मैटा जी, दारा सार्शन, टिल ना पेटी, रेट, उनिस सा पचास।",
+    "qty": null,
+    "rate": 1950,
+    "qty_ok": false,
+    "rate_ok": true,
+    "lines": 1,
+    "outcome": "asked",
+    "questions": [
+     "voice_rate:SKU-DHR-1L"
+    ],
+    "status": "needs_answer",
+    "withheld": 378.0
+   }
+  }
+ ],
+ "meter": null
+}

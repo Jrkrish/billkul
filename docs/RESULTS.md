@@ -1,6 +1,6 @@
 # Results in full
 
-The README shows the two headline tables (hold-out set C and voice set E). Everything measured is here, in the order it was measured, with what each set may and may not claim.
+The README shows the headline tables (hold-out set C and voice sets E and F). Everything measured is here, in the order it was measured, with what each set may and may not claim.
 
 Measured with an independent, synthetic test set. The method protects against grading our own homework:
 - A separate helper wrote the deals and their true answers from the business rules alone, without seeing any Billkul code or prompts.
@@ -81,6 +81,30 @@ Plainly: **speech-to-text is the weakest link.** Whisper heard the sounds of the
 | **Decided wrong without asking** | **4/12** | **0/12** | 1/12 |
 
 One speaker, 12 notes: a small sample. Billkul still asked first on 7 of 12. Per-note table and how the run was done: `eval/voiceE/`.
+
+**Voice set F** (12 more notes, labels hashed before recording, code frozen before scoring; the first run crashed on two unreadable model answers, so the fair run is the frozen code plus only the crash handling, `eval/voiceF/void_first_run/`):
+
+| Voice set F (fair test, 12 new notes) | 2 Dec morning code | Numbers read by sound | + Whisper prompt |
+| --- | --- | --- | --- |
+| Quantity heard right | 6/12 | 9/12 | 8/12 |
+| Rate heard right | 0/12 | 1/12 | 1/12 |
+| Decided right, no question | 2/12 | 1/12 | 0/12 |
+| Asked first (safe) | 1/12 | 2/12 | 8/12 |
+| **Decided wrong without asking** | 9/12 | **9/12** | 4/12 |
+
+What went wrong: 8 of the 12 rates were four digits, said like "barah sau saath" (1,260). On WhatsApp-mic notes Whisper mostly lost "sau", so the reader saw 12, and with no purchase history for these suppliers nothing disagreed with it. Billkul then held almost the whole bill. Pairing a misheard product name by sound (built on set D before F) fired on 2 notes (F04, F09) and turned both from "asked" into "decided wrong"; with it off, F would have been 7/12 wrong instead of 9/12. Per-note table: `eval/voiceF/RESULTS.md`.
+
+**The fix, made after seeing F (not a fair test):** a rate heard only in a voice note never decides money alone. If neither the bill nor a recent bill from the supplier shows the same rate, the owner types the agreed rate (`voice_rate`); a voice deal with no rate heard asks for it (`deal_rate`). Re-scored with the fix (`RESULTS_rule_posthoc.md` in each voice folder):
+
+| With the fix (after seeing F) | D (24) | E (12) | F (12) |
+| --- | --- | --- | --- |
+| Decided right, no question | 9/24 | 4/12 | 0/12 |
+| Asked first (safe) | 15/24 | 8/12 | 12/12 |
+| **Decided wrong without asking** | 0/24 | 0/12 | 0/12 |
+
+The cost is plain: on a voice deal with no purchase history, Billkul now asks almost every time, even when it heard the rate right (F10). Sets A, B and C (text chats) did not change. The Maggi demo now asks to confirm ₹420 before holding ₹1,836.80. No fresh voice set has tested the fix.
+
+**Is it the speaker's accent?** (4 Dec, error analysis, not a test; `eval/voice_fleurs/RESULTS.md`.) Every voice note above is one speaker who is not a fluent Hindi speaker. 24 clips of native speakers from Google FLEURS (CC BY 4.0) saying "X sau Y" numbers, mostly years, went through the same speech-to-text: Whisper wrote the right digits for 22 of 27 numbers (6 of the 8 that are not years), against 3 of the developer's 42 rates. But when it wrote a native speaker's number in words, "sau" came out garbled too (नौसो, आट्चो, अट्रा सोग; 4 cases, none recovered by Billkul's number reader), and squeezing the native clips to WhatsApp quality changed nothing (23 of 27). So the misspelling is Whisper's own. Likely, but not shown: the accent, or the reading style (read sentences, mostly familiar years), decides how often it happens; these clips cannot separate the two.
 
 **Earlier hold-out, set B (16 deals, run after the set A fixes; before the Hindi-message changes of 1 Dec):**
 

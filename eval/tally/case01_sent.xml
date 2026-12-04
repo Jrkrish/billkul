@@ -1,0 +1,31 @@
+<ENVELOPE>
+  <HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER>
+  <BODY>
+    <IMPORTDATA>
+      <REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC>
+      <REQUESTDATA>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <VOUCHER VCHTYPE="Debit Note" ACTION="Create">
+            <DATE>20261201</DATE>
+            <VOUCHERTYPENAME>Debit Note</VOUCHERTYPENAME>
+            <VOUCHERNUMBER>DN-CASE01</VOUCHERNUMBER>
+            <PARTYLEDGERNAME>Gupta Traders</PARTYLEDGERNAME>
+            <REFERENCE>GT/2026/1043</REFERENCE>
+            <NARRATION>Against invoice GT/2026/1043. Requesting supplier GST credit note (Sec 34). Created by Billkul after owner approval.</NARRATION>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>Gupta Traders</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-1836.80</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST>
+          <LEDGERNAME>Purchase GST</LEDGERNAME>
+          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+          <AMOUNT>1836.80</AMOUNT>
+          <NARRATION>Maggi 2-Minute Masala Noodles 70g (pack of 12)</NARRATION>
+        </ALLLEDGERENTRIES.LIST>
+          </VOUCHER>
+        </TALLYMESSAGE>
+      </REQUESTDATA>
+    </IMPORTDATA>
+  </BODY>
+</ENVELOPE>

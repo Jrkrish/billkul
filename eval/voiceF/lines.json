@@ -1,0 +1,15 @@
+{"about": "Voice set F: the fair test of pairing a misheard deal line with the bill by how its brand sounds (billkul/sounds.py, decide.py), and a second fair test of reading spoken numbers by sound. Written and hashed in eval/FROZEN.txt BEFORE recording, after the code was frozen. 12 lines, each with a different product; 8 brands never used in sets D or E. Recorded with WhatsApp's voice-note button, one note at a time. Pairing rule, declared before recording: each recording is paired with the line whose product and supplier it names, never by its numbers.",
+ "lines": [
+  {"id": "F01", "say": "Gupta ji, Wagh Bakri chai paanch peti bhejo, rate teis sau chaalis.", "supplier": "SUP-GUPTA", "sku": "SKU-WAG-1K", "qty": 5, "rate": 2340, "bill_rate": 2340},
+  {"id": "F02", "say": "Agrawal ji, rate chaudah sau assi, Pepsodent barah peti.", "supplier": "SUP-AGRAWAL", "sku": "SKU-PSD-150", "qty": 12, "rate": 1480, "bill_rate": 1520},
+  {"id": "F03", "say": "Gupta ji, Parachute nariyal tel athaarah peti, rate barah sau saath.", "supplier": "SUP-GUPTA", "sku": "SKU-PAR-200", "qty": 18, "rate": 1260, "bill_rate": 1260},
+  {"id": "F04", "say": "Gupta ji, Clinic Plus chaalis ladi, chhiyanve wala rate.", "supplier": "SUP-GUPTA", "sku": "SKU-CLN-RD", "qty": 40, "rate": 96, "bill_rate": 99},
+  {"id": "F05", "say": "Agrawal ji, Horlicks saat peti, rate atthais sau sattar.", "supplier": "SUP-AGRAWAL", "sku": "SKU-HOR-500", "qty": 7, "rate": 2870, "bill_rate": 2870},
+  {"id": "F06", "say": "Gupta ji, Yippee noodles barah wala pachees peti, rate teen sau painsath.", "supplier": "SUP-GUPTA", "sku": "SKU-YIP-12", "qty": 25, "rate": 365, "bill_rate": 372},
+  {"id": "F07", "say": "Jain ji, Monaco biscuit tees carton, chaar sau paintaalis rate.", "supplier": "SUP-JAIN", "sku": "SKU-MON-75", "qty": 30, "rate": 445, "bill_rate": 445},
+  {"id": "F08", "say": "Gupta ji, toor dal solah peti, rate satrah sau bees.", "supplier": "SUP-GUPTA", "sku": "SKU-TDL-1K", "qty": 16, "rate": 1720, "bill_rate": 1760},
+  {"id": "F09", "say": "Mehta ji, Safola Gold gyarah peti, rate bees sau saath.", "supplier": "SUP-MEHTA", "sku": "SKU-SAF-1L", "qty": 11, "rate": 2060, "bill_rate": 2060},
+  {"id": "F10", "say": "Agrawal ji, Lifebuoy sabun chaudah peti, chhah sau chaalis rate.", "supplier": "SUP-AGRAWAL", "sku": "SKU-LFB-125", "qty": 14, "rate": 640, "bill_rate": 655},
+  {"id": "F11", "say": "Mehta ji, rate tirsath sau pachaas, Amul ghee teen peti.", "supplier": "SUP-MEHTA", "sku": "SKU-AML-1L", "qty": 3, "rate": 6350, "bill_rate": 6350},
+  {"id": "F12", "say": "Gupta ji, Colgate nau peti, rate gyarah sau pachaas.", "supplier": "SUP-GUPTA", "sku": "SKU-CLG-200", "qty": 9, "rate": 1150, "bill_rate": 1190}
+ ]}

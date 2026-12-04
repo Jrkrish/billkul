@@ -74,14 +74,24 @@ SYSTEM = (
 )
 
 
-def _llm_json(task: str, text: str, schema: dict, max_tokens: int = 900) -> dict:
+def _llm_json(task: str, text: str, schema: dict, max_tokens: int = 900) -> dict | None:
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"{task}\n\nTEXT:\n{text}"}]
     rf = {"type": "json_schema", "json_schema": {"name": "record", "schema": schema, "strict": True}}
     reply = sie.cached("chat", LLM, {"msgs": msgs, "rf": rf},
                        lambda: sie.client().chat_completions(LLM, msgs, max_tokens=max_tokens, temperature=0.0,
                                                              response_format=rf, provision_timeout_s=sie.WAIT_S))
     content = reply["choices"][0]["message"]["content"]
-    return json.loads(content)
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        # fix (3 Dec 2026, voice set F): the model looped on one character until its length limit, so its JSON was cut
+        # off mid-escape and the whole bill crashed. First try escaping stray backslashes; if it still does not parse,
+        # nothing in it can be trusted: return None and the caller treats the paper as unreadable (a person is asked).
+        fixed = re.sub(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})', r"\\\\", content)
+        try:
+            return json.loads(fixed)
+        except json.JSONDecodeError:
+            return None
 
 
 def _squash(s: str) -> str:
@@ -111,7 +121,13 @@ def extract_agreement(read: dict, supplier_name: str | None = None) -> dict:
         task += (f" The supplier is {supplier_name} (known from the chat contact), so a person-like word that is not "
                  "the supplier is probably part of a product name.")
     rec = _llm_json(task, source, AGREEMENT_SCHEMA)
+    unreadable = rec is None
+    if unreadable:  # unreadable model answer: no terms at all, so every bill line becomes a question for a person
+        rec = {"supplier_mention": None, "lines": [], "credit_days": None, "freight_by": "not_mentioned", "gst": "not_mentioned",
+               "evidence": "", "issues": []}
     check_agreement_numbers(rec, source, voice_text=read["text"] if read.get("kind") == "voice" else None)
+    if unreadable:
+        rec["issues"].append("the deal could not be read: the model's answer was cut off")
     rec["evidence_found"] = evidence_ok(rec.get("evidence", ""), source)
     rec["source"] = read["source"]
     return rec
@@ -202,6 +218,8 @@ def _hindi_number_present(v: float, source: str) -> bool:
 
 def extract_challan(read: dict) -> dict:
     rec = _llm_json("Extract what was DELIVERED according to this delivery slip / challan.", read["text"], CHALLAN_SCHEMA, 600)
+    if rec is None:  # unreadable model answer: nothing counts as received, so nothing is paid without a person
+        rec = {"supplier_mention": None, "date": None, "notes": "the slip could not be read: the model's answer was cut off", "lines": []}
     for ln in rec["lines"]:
         ln["evidence_found"] = evidence_ok(ln.get("evidence", ""), read["text"])
         # fix (after eval set A, e25): the quantity must be a number written on that line. The model once
@@ -286,6 +304,9 @@ def extract_invoice(read: dict) -> dict:
     rec["arithmetic_ok"] = _sums_ok(rec)
     if not rec["lines"] or not rec["arithmetic_ok"]:
         llm = _llm_json("Extract this supplier tax invoice. Copy numbers exactly as printed.", md or text, INVOICE_SCHEMA, 1200)
+        if llm is None:  # unreadable fallback: keep the table parse, marked as not adding up, so a person checks it
+            rec.update({"method": "table_parse_unchecked", "arithmetic_ok": False})
+            return rec
         llm.update({"source": read["source"], "method": "llm_fallback"})
         llm["freight"] = llm.get("freight") or 0.0
         llm["arithmetic_ok"] = _sums_ok(llm)

@@ -15,3 +15,5 @@ cases/wa_*/
 # voice set D recordings: the developer's voice, private until he decides
 eval/voiceD/audio/
 eval/voiceE/audio/
+eval/voiceF/audio/
+eval/voice_fleurs/audio/

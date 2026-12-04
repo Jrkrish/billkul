@@ -15,6 +15,7 @@ import datetime as dt
 from pathlib import Path
 
 from .match import catalog, match, rules, unit_norm
+from .sounds import sounds_like
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data" / "seed"
@@ -143,6 +144,22 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                   {"agreed": payload.get("evidence")})
             continue
         names = [lines[s]["name"] for s in orphans]
+        # added 3 Dec 2026: the papers confirm each other. Speech-to-text writes a brand as it sounded ("Tetral" for
+        # Dettol), so the deal line matches nothing, while the bill names the item clearly. If a brand word of the deal
+        # sounds like the brand of exactly one unpaired bill item, and like no other catalogue item, pair them.
+        # Generic words, number words and shared brands (Tata) never count, so swaps and junk still go to a person.
+        cat = {r["sku"]: r for r in catalog()}
+        heard = [t for t in (text, roman) if t]
+        by_sound = [(s, ev) for s in orphans if s in cat and
+                    (ev := sounds_like(heard, cat[s]["names"], [r["names"] for k, r in cat.items() if k != s]))]
+        if len(by_sound) == 1:
+            pick, ev = by_sound[0]
+            payload["match"] = {**payload["match"], "verdict": "paired_by_sound", "sku": pick, "name": lines[pick]["name"],
+                                "why": [f"sounds like the bill's item: {ev}"]}
+            lines[pick]["agreed"] = payload
+            check("deal_paired_by_sound", True, f"The deal mentions {said}; it sounds like {lines[pick]['name']} on the bill ({ev}), "
+                  "the only unpaired bill item with that brand", {"agreed": payload.get("evidence")})
+            continue
         if len(orphans) == 1:
             a = ask(f"pair:{text}", f"The deal mentions {said}, which matched no catalogue item. Is it the {names[0]} on the bill?",
                     "yes_no", ["yes", "no"])
@@ -216,7 +233,9 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
         # against the challan, but a spoken rate has no second source. So a rate heard in a voice note that matches none
         # of this supplier's recent rates for the item is confirmed by the OWNER (asking the supplier invites the higher
         # billed rate). Limits: a mishearing that lands on a past rate or on the billed rate, or an item with no history, still passes.
-        if a and basis == "stated" and agreed_rate is not None and _is_voice(agr):
+        # (3 Dec 2026, set F: the model can return a rate with basis "not_mentioned" and the rate is still used, so the
+        # check covers any rate heard in a voice note, except "same as last time" and "to be told later", handled above)
+        if a and agreed_rate is not None and basis not in ("same_as_last_time", "to_be_told_later") and _is_voice(agr):
             past = last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"])
             distinct = sorted({float(p["rate"]) for p in past})
             # the supplier's own bill showing the heard rate is a second source, so no question then (case02: 440 -> 430)
@@ -232,6 +251,31 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 check("voice_rate", ans is not None,
                       f"rate heard in the voice note Rs {heard:g} is not a recent rate ({opts})" +
                       (f" -> owner confirmed Rs {float(ans):g}" if ans is not None else ""), ev)
+            # fix (3 Dec 2026, voice set F): on real WhatsApp voice notes Whisper dropped "sau" from prices ("barah sau
+            # saath", 1,260, came out as "बरा साथ", read as 12), and with no purchase history nothing confirmed the rate,
+            # so Billkul held almost the whole bill. Rule: a rate heard only in a voice note never decides money alone.
+            # With no recent bill to compare and the bill showing a different rate, the owner plays the note and types it.
+            elif not distinct and abs(float(agreed_rate) - float(b["rate"])) > 0.005:
+                heard = float(agreed_rate)
+                ans = ask(f"voice_rate:{sku}",
+                          f"The voice note sounds like Rs {heard:g} for {L['name']} (heard: \"{a.get('evidence', '')}\"), the bill "
+                          f"says Rs {float(b['rate']):g}, and there is no recent bill from {sup['name']} to compare. Play the voice "
+                          f"note: what rate was agreed?", "number", [])
+                if ans is not None:
+                    agreed_rate = float(ans)
+                check("voice_rate", ans is not None,
+                      f"rate heard in the voice note Rs {heard:g}, bill Rs {float(b['rate']):g}, no recent bill to confirm it" +
+                      (f" -> owner: Rs {float(ans):g}" if ans is not None else ""), ev)
+        # same fix: a voice deal whose rate was not heard at all is asked, never filled in from the bill (set F, F04)
+        if a and agreed_rate is None and basis in ("stated", "not_mentioned") and _is_voice(agr) and \
+                not any(q["id"] == f"deal_rate:{sku}" for q in questions):
+            ans = ask(f"deal_rate:{sku}", f"The voice note for {L['name']} names no rate that could be read (heard: "
+                      f"\"{a.get('evidence', '')}\"). The bill says Rs {float(b['rate']):g}. Play the voice note: what rate was agreed?",
+                      "number", [])
+            if ans is not None:
+                agreed_rate = float(ans)
+            check("deal_rate_heard", ans is not None, f"{L['name']}: no rate heard in the voice note" +
+                  (f" -> owner: Rs {float(ans):g}" if ans is not None else ""), ev)
         if a and len(a.get("offers") or []) > 1:
             notes.append(f"{L['name']}: rates discussed {a['offers']} -> final ₹{a['rate']:g}")
         billed_qty, billed_rate = float(b["qty"]), float(b["rate"])
