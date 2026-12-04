@@ -602,7 +602,7 @@
    "number": 720,
    "said": "Gupta ji, Lux sabun solah peti, saat sau bees rate.",
    "heard": "कुपताजी लक्स सबून सौला पिटी साथ सा वीस रेट",
-   "kind": "words with सौ, value right",
+   "kind": "words with सौ, true value among the reader's candidates",
    "value_recoverable": true
   },
   {
@@ -809,7 +809,7 @@
    "number": 2060,
    "said": "Mehta ji, Safola Gold gyarah peti, rate bees sau saath.",
    "heard": "मेता जी सफ़ोलो गोल गयरा पेटी रेट बीच साव सौट",
-   "kind": "words with सौ, value wrong",
+   "kind": "words with सौ, true value not among them",
    "value_recoverable": false
   },
   {

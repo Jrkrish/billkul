@@ -5,8 +5,8 @@
 | How Whisper wrote the number | Native, clean mic | Native, squeezed to WhatsApp quality | Developer, set D | Developer, set E | Developer, set F |
 | --- | --- | --- | --- | --- | --- |
 | right digits | 22/27 | 23/27 | 2/20 | 1/11 | 0/11 |
-| words with सौ, value right | 0/27 | 0/27 | 1/20 | 0/11 | 0/11 |
-| words with सौ, value wrong | 0/27 | 0/27 | 0/20 | 0/11 | 1/11 |
+| words with सौ, true value among the reader's candidates | 0/27 | 0/27 | 1/20 | 0/11 | 0/11 |
+| words with सौ, true value not among them | 0/27 | 0/27 | 0/20 | 0/11 | 1/11 |
 | words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...) | 4/27 | 3/27 | 15/20 | 10/11 | 10/11 |
 | wrong digits or missing | 1/27 | 1/27 | 2/20 | 0/11 | 0/11 |
 | **Value readable by Billkul's number reader** | **22/27** | **23/27** | **17/20** | **8/11** | **2/11** |
@@ -17,7 +17,7 @@
 
 Years in the native clips may be written as digits more readily than prices, because Whisper has seen years as digits far more often; that is why the table splits how each number was written, not just right or wrong. One native miss is not a hearing error: clip 1732_1's speaker skipped the bracket "(AD 1000-1300)" that holds the number.
 
-**What it shows (4 Dec 2026):** for native speakers Whisper wrote the number as digits in most clips; for the developer it almost always wrote words. When it wrote a native speaker's number in words, "sau" came out garbled too (नौसो, आट्चो, अट्रा सोग, घाट सो), so the misspelling is Whisper's, not only the accent. Squeezing the native clips to WhatsApp quality changed nothing, so the channel is not the main cause. What these clips cannot separate: accent against reading style (read Wikipedia sentences, familiar years) against spoken price notes.
+**What it shows (4 Dec 2026):** for native speakers Whisper wrote the number as digits in most clips; for the developer it almost always wrote words. When it wrote a native speaker's number in words, "sau" came out garbled too (नौसो, आट्चो, अट्रा सोग, घाट सो), so the misspelling is Whisper's, not only the accent. Compressing the native clips to WhatsApp's bitrate changed nothing; the phone microphone and room were not tested. What these clips cannot separate: accent against reading style (read Wikipedia sentences, familiar years) against spoken price notes.
 
 ## Every native clip
 

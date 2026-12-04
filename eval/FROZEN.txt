@@ -289,3 +289,8 @@ a61f24946c88746d2abb909dae56e13745e82284598315bc8290370a815956b8 *cases/case01/o
 eb40986d25264eb0e6badedfedc9140422032e822811fc78e2830e864ee9ac58 *cases/case01/out/result.json
 77faaaa01b08a97db0762a96e78997e7b4fbb5494d3fde4e6ff85ba99d6dac8e *eval/all_sets.py
 503839aabc187c909a04b2e3b0207432c3fe573f2947c5577fc590048c70431c *eval/voice_fleurs.py
+# 4 Dec 2026 ~23:55: English copy after every message to the supplier (receipts ack_en, question_en, rate receipt, final_en; the English drafts are the guarded ones); a voice note within 120 min of a checked bill now starts a new bill instead of being logged silently (texts still chatter). Tests updated (test_tamil, wa_e2e): 40 offline tests and wa_e2e both modes pass. Live: wa_gupta_20261204_230247 hold Rs 100, Hindi + English finals sent, Tally voucher created. Error analysis added: eval/voice_tts (set F in 4 synthetic Kokoro voices, not a test).
+e2aabee9bcd02b6a9179482d5f04a293a962eb36ceb175cf0e7fd3a5d616f5e6 *billkul/whatsapp.py
+dd8c624f9e6a1006854fb39bf8ba6ff58f88ffa4f3107d1ef3df5724883bd533 *tests/wa_e2e.py
+e2c6f3d91bbd20cfd2049e4446203ac3845731948744b48656e464edd7625e67 *tests/test_tamil.py
+912cff6a6d2dffbbbc48e3712ae00fb68590351f012796f9d88941d1fa8e67eb *eval/voice_tts.py

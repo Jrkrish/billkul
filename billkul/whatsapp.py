@@ -147,6 +147,12 @@ def download_media(media_id: str) -> tuple[bytes, str]:
     return data, (meta.get("mime_type") or ctype or "").split(";")[0].strip().lower()
 
 
+def _ack_en(got: str, missing: list) -> str:
+    """The English copy of a supplier receipt, sent as its own message right after the Hindi or Tamil one (4 Dec 2026)."""
+    return (f"Thanks, {SLOT_EN[got]} received. " +
+            (f"Still to come: {', '.join(SLOT_EN[m] for m in missing)}." if missing else "All papers received. We will check the bill and reply."))
+
+
 def send_text(to: str, text: str, case: Path | None, kind: str, guard_context: str | None = None) -> dict:
     """Send one text. guard_context=None means the caller already ran the guard on this exact text."""
     rec = {"dir": "out", "at": _now(), "to": "owner" if to == owner_phone() else "supplier", "kind": kind, "text": text}
@@ -342,7 +348,9 @@ def handle(msg: dict) -> None:
         return _readback_answer(case, msg, entry)
 
     recent = _latest_case(supplier_id)
-    if (msg["type"] in ("text", "audio") and who != "owner" and (case is None or st.get("state") != "collecting")
+    # fix (4 Dec 2026): a voice note after a checked bill was logged as chatter with no reply, so a new voice deal
+    # within two hours went unanswered. A voice note now starts a new bill; only a text is taken as conversation.
+    if (msg["type"] == "text" and who != "owner" and (case is None or st.get("state") != "collecting")
             and recent and _state(recent).get("state") not in ("collecting", "closed") and _minutes_since_last(recent) < CHATTER_MINUTES):
         _log(recent, {**entry, "text": (msg.get("text") or {}).get("body"),
                       "note": "came after the bill was checked; kept in the log, no new bill"})
@@ -389,10 +397,12 @@ def _after_paper(case: Path, sender: str, from_owner: bool, got: str) -> None:
                 (f"இன்னும் வர வேண்டியவை: {', '.join(SLOT_TA[m] for m in missing)}." if missing else
                  "எல்லா ஆவணங்களும் கிடைத்தன. பில்லைச் சரிபார்த்து பதில் அனுப்புகிறோம்."))
         send_text(sender, text, case, "ack", "Reply to our supplier on WhatsApp.")
+        send_text(sender, _ack_en(got, missing), case, "ack_en", "Reply to our supplier on WhatsApp.")
     else:
         text = (f"धन्यवाद, {SLOT_HI[got]} {GOT_HI[got]}। " +
                 (f"अभी बाकी: {', '.join(SLOT_HI[m] for m in missing)}।" if missing else "सब कागज़ मिल गए। हम बिल जाँच कर जवाब देंगे।"))
         send_text(sender, text, case, "ack", "Reply to our supplier on WhatsApp.")
+        send_text(sender, _ack_en(got, missing), case, "ack_en", "Reply to our supplier on WhatsApp.")
     if not missing:
         with _lock:  # an unanswered read-back expires: a later reply goes to the bill's own questions
             st = _state(case)
@@ -558,6 +568,8 @@ def ask_supplier(case: Path, result: dict) -> None:
         _log(case, {"dir": "out", "at": _now(), "kind": "question", "status": "not_sent", "note": why})
         return
     rec = send_text(phone, rep["text_hi"], case, "question")  # guarded inside build_reply
+    if rec.get("status") == "sent" and rep.get("text_en"):
+        send_text(phone, rep["text_en"], case, "question_en")  # the guarded English draft, as its own message
     with _lock:
         st = _state(case)
         st.setdefault("asked", {})[q["id"]] = {"at": rec["at"], "status": rec["status"], "text_hi": rep["text_hi"],
@@ -641,6 +653,7 @@ def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
         send_text(sender, f"நன்றி, விலை ₹{parsed['value']} குறித்துக்கொண்டோம்.", case, "ack", "Reply to our supplier on WhatsApp.")
     else:
         send_text(sender, f"धन्यवाद, रेट ₹{parsed['value']} नोट कर लिया।", case, "ack", "Reply to our supplier on WhatsApp.")
+    send_text(sender, f"Thanks, rate ₹{parsed['value']} noted.", case, "ack_en", "Reply to our supplier on WhatsApp.")
     ans_f = case / "out" / "answers.json"
     answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
     answers[qid] = parsed["value"]
@@ -680,6 +693,8 @@ def on_approved(case: Path, result: dict) -> dict | None:
             return {"status": "already_sent", "note": "this exact message was already sent; not sent twice"}
         rec = send_text(phone, rep["text_hi"], case, "final")
         if rec["status"] == "sent":
+            if rep.get("text_en"):
+                send_text(phone, rep["text_en"], case, "final_en")  # the guarded English draft, as its own message
             _set(case, state="done")
         return rec
 

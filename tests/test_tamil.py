@@ -58,13 +58,15 @@ class TamilWhatsAppTest(unittest.TestCase):
 
     def test_tamil_supplier_gets_a_tamil_receipt_and_no_hindi_read_back(self):
         whatsapp._after_paper(self.case_for("SUP-MURUGAN"), "919000000006", False, "agreement")
-        self.assertIn("நன்றி", self.sent[-1])
-        self.assertNotRegex(self.sent[-1], "[ऀ-ॿ]")
+        self.assertIn("நன்றி", self.sent[-2])                       # the Tamil receipt, then its English copy (4 Dec 2026)
+        self.assertNotRegex(self.sent[-2], "[ऀ-ॿ]")
+        self.assertTrue(self.sent[-1].startswith("Thanks, the deal"))
         self.assertEqual(self.readbacks, [])
 
     def test_hindi_supplier_is_unchanged_and_gets_the_read_back(self):
         whatsapp._after_paper(self.case_for("SUP-GUPTA"), "919000000001", False, "agreement")
-        self.assertTrue(self.sent[-1].startswith("धन्यवाद, सौदे का वॉइस नोट या मैसेज मिल गया।"))
+        self.assertTrue(self.sent[-2].startswith("धन्यवाद, सौदे का वॉइस नोट या मैसेज मिल गया।"))  # Hindi, then English
+        self.assertTrue(self.sent[-1].startswith("Thanks, the deal"))
         self.assertEqual(len(self.readbacks), 1)
 
 

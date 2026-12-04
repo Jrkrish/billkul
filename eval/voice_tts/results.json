@@ -1,0 +1,1587 @@
+[
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सो चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी, रेट 1480, पेपसोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपताजी पेराशूट नारियल तेल 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी क्लिनिक प्लस 40 लडी, 96 वाला रेट.",
+  "rate": 96,
+  "qty": 40.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अगरवाल जी होलिक साथ पेटी, रेट अठाई सौसत्तर",
+  "rate": 2870,
+  "qty": 7,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी इप्पी नूडल्स 12 वाला 25 पेटी, रेट 365।",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी मोनाको बिस्कित 30 कार्टन 445 रेट",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपताजी तूर दाल सोलह पेटी, रेट सत्रह सौबीस.",
+  "rate": 17.0,
+  "qty": 16,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सो साथ.",
+  "rate": 2007,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अग्रवाल जी लाइपपई साबुन 14 पेटी 640 रेट",
+  "rate": 640,
+  "qty": 14,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "match:agreed:Lai Poi Sabun",
+   "ordered:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी रेट तिरसट सो पचास, अमूल घी तीन पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "clean",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपता जी कुलगेट नो पेटी, रेट 1150.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सो चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी, रेट 1480, पेपसोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपताजी पेराशूट नारियल तेल 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी, क्लिनिक प्लस 40 लडी, 96 वाला रेट.",
+  "rate": 96,
+  "qty": 40.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अग्रवाल जी होल्लिक साथ पेटी, रेट अठ्ठाई सो सत्तर.",
+  "rate": 2870,
+  "qty": 60.0,
+  "rate_ok": true,
+  "qty_ok": false,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुप्ता जी इप्पी नूडल्स बारह वाला पच्चीस पेटी, रेट 365।",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी, मोनाको बिस्कित 30 कार्टन, 445 रेट.",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपताजी तूर दाल सोलह पेटी, रेट सत्रह सौबीस.",
+  "rate": 17.0,
+  "qty": 16,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सो साथ.",
+  "rate": 2007,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अग्रवाल जी लाइपपई साबुन 14 पेटी 640 रेट",
+  "rate": 640,
+  "qty": 14,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "match:agreed:Lai Poi Sabun",
+   "ordered:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी रेट तिरसट सो पचास, अमूल घी तीन पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_alpha",
+  "variant": "opus16k",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपता जी कुलगेट नो पेटी, रेट 1150.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाई पांच पेटी भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी रेट 1480, पेपसोडेंट 12 पेती.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपता जी पेराशूट नारियल तेल अठारह पेती, रेट बारह सौसाथ।",
+  "rate": 12.0,
+  "qty": 18,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PAR-200"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी क्लिनिक प्लस 40 लड़ी, 96 वाला रेट.",
+  "rate": 96,
+  "qty": 40.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अग्रवाल जी होरलिक साथ पेटी, रेड अठाई सो सत्तर.",
+  "rate": 870,
+  "qty": 7,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी यिप्पी नूडल्स बारह वाला पचीस पेटी, रेट 365।",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी मोनाको बिस्कित 30 कार्टन 445 रेट",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुप्ताजी तूर दाल सोला पेटी, रेट सत्रा सौबीस.",
+  "rate": 1720,
+  "qty": 16.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-TDL-1K",
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सौ साथ.",
+  "rate": 207,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-SAF-1L",
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अग्रवाल जी लाइपबोई साबुन 14 पेती 640 रे।",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी रेट 6350, अमूल घीतीन पेती.",
+  "rate": 6350,
+  "qty": null,
+  "rate_ok": true,
+  "qty_ok": false,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "clean",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपताजी कोलगेट नौपेटी, रेट ग्यारह सौपचास.",
+  "rate": 11.0,
+  "qty": null,
+  "rate_ok": false,
+  "qty_ok": false,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेती भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी रेट 1480, पेपसोडेंट 12 पेती.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपता जी पेराशूट नारियल तेल अठारह पेती, रेट बारह सौसाथ।",
+  "rate": 12.0,
+  "qty": 18,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PAR-200"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी क्लिनिक प्लस 40 लड़ी, 96 वाला रेट.",
+  "rate": 96,
+  "qty": 40.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अग्रवाल जी होरलिक साथ पेटी, रेड अठाई सो सतर.",
+  "rate": 870,
+  "qty": 7,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी यिप्पी नूडल्स 12 वाला 25 पेटी, रेट 365.",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी मोनाको बिस्कित 30 कार्टन 445 रेट",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुप्ताजी तूर दाल सोला पेटी, रेड 1720",
+  "rate": 1720,
+  "qty": 16,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सो साथ.",
+  "rate": 2007,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अग्रवाल जी लाइपबोई साबुन 14 पेती 640 रे।",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी रेट 6350, अमूल घीतीन पेती.",
+  "rate": 6350,
+  "qty": null,
+  "rate_ok": true,
+  "qty_ok": false,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hf_beta",
+  "variant": "opus16k",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपताजी कोलगेट नौपेटी, रेट ग्यारह सौपचास.",
+  "rate": 11.0,
+  "qty": null,
+  "rate_ok": false,
+  "qty_ok": false,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी, रेट 1480, पेपसोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपता जी, पेराशूट नारियल तेल 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी क्लिनिक प्लस 40 लड़ी, छियाम वे वाला रेट.",
+  "rate": null,
+  "qty": 40.0,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "wrong digits or missing",
+  "outcome": "asked",
+  "questions": [
+   "match:agreed:क्लिनिक प्लस 40 लड़ी",
+   "rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अगरवाल जी होरलिक साथ पेडी रेट अठाई सौसतर",
+  "rate": 2870,
+  "qty": null,
+  "rate_ok": true,
+  "qty_ok": false,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी यिपी नूरल्स बारहवाला 25 पेटी, रेट 365।",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जेन जी मोनाको बिस्कित 30 कार्टन 445 रेट",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपता जी तूर दाल 16 पेटी, रेट 1720.",
+  "rate": 1720,
+  "qty": 16,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहता जी सफोला गोल्द 11 पेटी, रेट B 160.",
+  "rate": 160,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "wrong digits or missing",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अग्रवाल जी लाइप बोई साबुन 14 पेटी 640 रे।",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "match:agreed:Lip Boy Soap",
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी रेट 6350, अमूल घी 3 पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "clean",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपता जी कुलगेट नो पेटी, रेट 1150.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अग्रवाल जी, रेट 1480, पेप सोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपता जी, पेराशूट नारियल तेल 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी, क्लिनिक प्लस 40 लड़ी, छियामवे वाला रेट.",
+  "rate": 96.0,
+  "qty": 40.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "wrong digits or missing",
+  "outcome": "asked",
+  "questions": [
+   "rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अगरवाल जी होरलिक साथ पेडी रेट अठाई सौसतर",
+  "rate": 2870,
+  "qty": null,
+  "rate_ok": true,
+  "qty_ok": false,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी इपी नूरल्स बारहवाला पचीस पेटी, रेट 365.",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जेन जी मुनाको बिस्कित 30 कार्टन 445 रेट",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपता जी तूर दाल 16 पेटी, रेट 1720.",
+  "rate": 1720,
+  "qty": 16,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहता जी सफोला गोल्द ग्यारह पेटी, रेट बी सौ साथ.",
+  "rate": 160,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अगरवाल जी, लाइप बोई साबुन 14 पेटी 640 रे.",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "match:agreed:Lip Boy Soap",
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहता जी, रेट 6350, अमूल घी 3 पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_omega",
+  "variant": "opus16k",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपता जी कुलगेट नो पेटी, रेट 1150.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अगरवाल जी, रेट 1480, पेपसोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपताजी, पैराशूट नारियल तेल, 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी, क्लिनिक प्लस 40 लड़ी, 56 वाला रेट.",
+  "rate": 56,
+  "qty": 40.0,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "wrong digits or missing",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अगरवाल जी, होरलिक साथ पेटी, रेट अठाई सौसतर.",
+  "rate": 2870,
+  "qty": 7,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी, इप्पी नूडल्स बारह वाला, 25 पेटी, रेट 365.",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी, मोनाको बिस्कित 30 कार्टन, 445 रेट.",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपताजी तूर दाल सोलह पेटी, रेट 1720.",
+  "rate": 1720,
+  "qty": 16,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सौ साथ.",
+  "rate": 207,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-SAF-1L",
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अगरवाल जी लाइप बोई साबुन 14 पेटी 640 रे",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी, रेट तिरसट सो पचास, अमूल घी तीन पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "clean",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपताजी, कोलगेट नो पेटी, रेट ग्यारह सो पचास.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F01",
+  "truth_rate": 2340,
+  "truth_qty": 5,
+  "heard": "गुपता जी वाग बकरी चाय पांच पेटी भेजो, रेट तेई सौ चालीस.",
+  "rate": 2340,
+  "qty": 5,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F02",
+  "truth_rate": 1480,
+  "truth_qty": 12,
+  "heard": "अगरवाल जी, रेट 1480, पेपसोडेंट 12 पेटी.",
+  "rate": 1480,
+  "qty": 12,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-PSD-150"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F03",
+  "truth_rate": 1260,
+  "truth_qty": 18,
+  "heard": "गुपता जी, पैराशूट नारियल तेल, 18 पेटी, रेट 1260.",
+  "rate": 1260,
+  "qty": 18,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F04",
+  "truth_rate": 96,
+  "truth_qty": 40,
+  "heard": "गुपता जी, क्लिनिक प्लस 40 लड़ी, 26 वाला रेट.",
+  "rate": 26,
+  "qty": 40.0,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "wrong digits or missing",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLN-RD"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F05",
+  "truth_rate": 2870,
+  "truth_qty": 7,
+  "heard": "अगरवाल जी, होरलिक साथ पेटी, रेट अठाई सौसतर.",
+  "rate": 2870,
+  "qty": 7,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words with सौ, true value not among them",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-HOR-500"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F06",
+  "truth_rate": 365,
+  "truth_qty": 25,
+  "heard": "गुपता जी, इप्पी नूडल्स बारह वाला, 25 पेटी, रेट 365.",
+  "rate": 365,
+  "qty": 25,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-YIP-12"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F07",
+  "truth_rate": 445,
+  "truth_qty": 30,
+  "heard": "जैन जी, मोनाको बिस्कित 30 कार्टन, 445 रेट.",
+  "rate": 445,
+  "qty": 30,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F08",
+  "truth_rate": 1720,
+  "truth_qty": 16,
+  "heard": "गुपताजी तूर दाल सोलह पेटी, रेट 1720.",
+  "rate": 1720,
+  "qty": 16,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-TDL-1K"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F09",
+  "truth_rate": 2060,
+  "truth_qty": 11,
+  "heard": "मेहताजी सफोला गोल्ड ग्यारह पेटी, रेट बीस सौ साथ.",
+  "rate": 207,
+  "qty": 11,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "words with सौ, true value among the reader's candidates",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-SAF-1L",
+   "voice_rate:SKU-SAF-1L"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F10",
+  "truth_rate": 640,
+  "truth_qty": 14,
+  "heard": "अगरवाल जी, लाइप बोई साबुन 14 पेटी, 640 रे।",
+  "rate": 45.71,
+  "qty": 14,
+  "rate_ok": false,
+  "qty_ok": true,
+  "written": "right digits",
+  "outcome": "asked",
+  "questions": [
+   "deal_rate:SKU-LFB-125",
+   "voice_rate:SKU-LFB-125"
+  ]
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F11",
+  "truth_rate": 6350,
+  "truth_qty": 3,
+  "heard": "मेहताजी, रेट तिरसट सो पचास, अमूल घी तीन पेटी.",
+  "rate": 6350,
+  "qty": 3,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "right",
+  "questions": []
+ },
+ {
+  "voice": "hm_psi",
+  "variant": "opus16k",
+  "id": "F12",
+  "truth_rate": 1150,
+  "truth_qty": 9,
+  "heard": "गुपता जी, कोलगेट नो पेटी, रेट ग्यारह सो पचास.",
+  "rate": 1150,
+  "qty": 9.0,
+  "rate_ok": true,
+  "qty_ok": true,
+  "written": "words, 'sau' misspelled (सा, साव, सो, साथ, नौसो, आट्चो...)",
+  "outcome": "asked",
+  "questions": [
+   "voice_rate:SKU-CLG-200"
+  ]
+ }
+]

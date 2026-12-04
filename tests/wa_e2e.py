@@ -233,9 +233,10 @@ def main() -> None:
         print("  ok  on approve (two at once):", sorted(o["status"] for o in outs))
         if res["reply"]["status"] == "waiting_for_approval":
             assert sorted(o["status"] for o in outs) == ["already_sent", "sent"], outs
-            assert len(texts_to(SUPPLIER)) == n_before + 1, "two simultaneous approvals sent twice"
+            # Hindi message once, then its English copy once (English copies added 4 Dec 2026)
+            assert len(texts_to(SUPPLIER)) == n_before + (2 if res["reply"].get("text_en") else 1), "two simultaneous approvals sent twice"
             print("  ok  two approvals at once sent the message only once")
-            print("  ok  final message:", texts_to(SUPPLIER)[-1][:160])
+            print("  ok  final message:", texts_to(SUPPLIER)[-2 if res["reply"].get("text_en") else -1][:160])
         else:
             assert sent["status"] == "not_sent"
         # 6. chatter after the bill: no new bill, no reply; approving twice does not send twice
