@@ -294,3 +294,18 @@ e2aabee9bcd02b6a9179482d5f04a293a962eb36ceb175cf0e7fd3a5d616f5e6 *billkul/whatsa
 dd8c624f9e6a1006854fb39bf8ba6ff58f88ffa4f3107d1ef3df5724883bd533 *tests/wa_e2e.py
 e2c6f3d91bbd20cfd2049e4446203ac3845731948744b48656e464edd7625e67 *tests/test_tamil.py
 912cff6a6d2dffbbbc48e3712ae00fb68590351f012796f9d88941d1fa8e67eb *eval/voice_tts.py
+# 5 Dec 2026 ~13:40: approved purchase memory, on branch approved-memory (main unchanged). A WhatsApp bill a person approves (with a bill no. and a read date) is remembered at the AGREED rate, with where that rate came from; decisions inside the approval server read seed + approved history, and a bill's own rows never count; Undo removes what an approval recorded; open debit-note claims and possible duplicate bills are shown on the screen, never netted. Eval runners, tests and scripts stay seed-only. Gate: all three eval runners on every set, before (bd69230) and after: 0 differences across 810 decisions and 106 all_sets rows (A 26, B 16, C 16, D 24, E 12, F 12), 0 fresh model calls; the comparer caught 2 planted changes. 105 offline tests OK; wa_e2e Meta and Twilio PASS (final code: 26 of 26 runs pass, 10 of them straight after the unit suite; earlier, on the task-3 code, 2 unexplained failures in about 33 runs, both straight after the unit suite; 16 of 16 pass on bd69230). Screen checked by hand on copies of a live case: rate source, approval summary, carried claim, credit note received, duplicate warning, Undo. Known limits pinned by tests: Risk A (wrongful hold), Risk B (a bill-only confirmation carried forward), Risk C (overpayment when the rate fell).
+17e0e67b55b1b04058297cdc05dcf9467f24871c86aeab239be3aeb54e0263b2 *billkul/memory.py
+090d6ed3e7bf956acea536422d2eb646864ef5d175f71c472540cab93a8d620f *billkul/decide.py
+1fda2bb7f3ac7abccd8f5d65c4495bdd58b37c4c356040d274729bf03de836ea *billkul/pipeline.py
+4d9b0f633b4515cd5a0ede3b026ed7887d1a3e30efc991a231a7bc7eea32bdfe *billkul/server.py
+16937f2767257894b39787f26ffc0ad3ae9ba14f7cc169be45584087425c3167 *billkul/whatsapp.py
+5645d29efc375b44d65bb2cd972cf60f3273e0bb8adda3ee81d94646ba56ae75 *web/index.html
+e55ecbdef695451ff2a7352f193c922fdd25490f8cb92072d6404665d96e21d2 *eval/run_eval.py
+ae5f47c2342f468d7387b0b3c906810ac5fd05f0442959109d8d01bf255b7355 *eval/voice_eval.py
+1b472a292443b908f8b79d1cc76cdf17041b0411df104a887075e83b1e01771e *eval/all_sets.py
+34adcd69ddcfce1a67dde7555c39d2026097fae032a3ec1ede1078f35b75adea *scripts/compare_decisions.py
+c8da6f5eed7ee4109cbd6c99aefce652be39ad59ef78f9beb7e03ff95735006d *tests/memory_kit.py
+c1e6a0bddbe0142e02b296ae0d31186776fc19322630c9226e19a4cea292c9e2 *tests/test_memory.py
+799c2181fe7c65cde56cbbc958e796d95330837fccf29d1db9f199efe2aafc98 *tests/test_memory_props.py
+92a8fa85f6a95890cd162d545751c031ebfdd319dfae5ed275058a94d7f9bfca *tests/test_compare_decisions.py

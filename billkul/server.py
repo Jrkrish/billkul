@@ -16,7 +16,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import numbers, whatsapp
+from . import memory, numbers, whatsapp
 from .pipeline import redecide, write_json
 from .tally import debit_note_xml, post_debit_note
 
@@ -44,6 +44,47 @@ def _load(case: Path) -> dict:
     return r
 
 
+def _duplicates(case: Path, d: dict) -> list[dict]:
+    """Other bills already approved with the same supplier and the same non-blank bill number. Display only:
+    nothing here reaches the decision. Records written before supplier_id existed match on the supplier name."""
+    bill = (d["invoice"]["no"] or "").strip()
+    if not bill:
+        return []
+    found = []
+    for other in sorted(CASES.iterdir()):
+        if other.name == case.name or not other.is_dir():
+            continue
+        try:
+            rec = json.loads((other / "out" / "approval.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(rec, dict) or rec.get("action") != "approve":
+            continue
+        same = rec["supplier_id"] == d["supplier"]["id"] if rec.get("supplier_id") else rec.get("supplier") == d["supplier"]["name"]
+        if same and (rec.get("invoice") or "").strip() == bill:
+            found.append({"case": other.name, "at": rec.get("at")})
+    return found
+
+
+def _load_view(case: Path) -> dict:
+    """One bill for the screen: _load() plus the carried open claims, the possible duplicates and the undo notice.
+    Read with no lock and never fed back into the decision. The bill list does not call this (it reloads every 4 s)."""
+    r = _load(case)
+    d = r["decision"]
+    approved = r["approval"] is not None
+    r["open_claims"] = [] if approved else memory.open_claims(d["supplier"]["id"], case.name)
+    r["possible_duplicates"] = _duplicates(case, d)
+    notice = None
+    nf = case / "out" / "undo_notice.json"
+    if not approved and nf.exists():
+        try:
+            notice = json.loads(nf.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            notice = None
+    r["undo_notice"] = notice
+    return r
+
+
 def _voice_proof(r: dict) -> dict | None:
     """For the screen only: how the money numbers in a voice note were read (plain code, no model call).
     Same functions extract.py uses, re-run on the saved transcript."""
@@ -63,7 +104,7 @@ def _voice_proof(r: dict) -> dict | None:
     return out
 
 
-APPROVE_LOCK = threading.Lock()
+APPROVE_LOCK = memory.LOCK   # one lock for approve, undo, answer, claim close and every memory write
 
 
 def _summary(case: Path) -> dict:
@@ -136,7 +177,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json([_summary(c) for c in cases])
         m = re.match(r"^/api/case/([a-z0-9_]+)$", path)
         if m and (case := _case(m.group(1))):
-            return self._json(_load(case))
+            return self._json(_load_view(case))
         m = re.match(r"^/media/([a-z0-9_]+)/([\w.]+)$", path)
         if m and (case := _case(m.group(1))) and MEDIA_OK.match(m.group(2)):
             f = case / m.group(2)
@@ -149,38 +190,71 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):  # noqa: N802
         n = int(self.headers.get("Content-Length") or 0)
         body = json.loads(self.rfile.read(n) or b"{}")
+        m = re.match(r"^/api/claim/([a-z0-9_]+)/close$", self.path)
+        if m:
+            return self._reply(*close_claim_bill(m.group(1), body))
         m = re.match(r"^/api/case/([a-z0-9_]+)/(answer|approve|reset)$", self.path)
         if not m or not (case := _case(m.group(1))):
             return self._json({"error": "not found"}, 404)
-        out = case / "out"
         if m.group(2) == "answer":
-            ans_f = out / "answers.json"
-            answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
-            answers[str(body["id"])] = body["value"]
-            redecide(case, answers, background_reply=True)
-            (out / "approval.json").unlink(missing_ok=True)  # any change needs a fresh approval
-            return self._json(_load(case))
+            return self._json(answer_bill(case, body))
         if m.group(2) == "reset":
-            (out / "answers.json").unlink(missing_ok=True)
-            (out / "approval.json").unlink(missing_ok=True)
-            redecide(case, {}, background_reply=True)
-            return self._json(_load(case))
-        # approve / reject: one decision per bill (fix, live run 3: a second click approved and sent again)
-        with APPROVE_LOCK:
-            if (out / "approval.json").exists():
-                return self._json({"error": "This bill is already decided. Use 'Undo answers and decision' to decide again."}, 409)
-            return self._decide(case, out, body)
+            return self._json(reset_bill(case))
+        return self._reply(*decide_bill(case, body))
 
-    def _decide(self, case: Path, out: Path, body: dict):
+    def _reply(self, code: int, obj: dict) -> None:
+        self._json(obj, code)
+
+
+def answer_bill(case: Path, body: dict) -> dict:
+    """The owner answers one question: any approval is withdrawn, then the bill is decided again."""
+    out = case / "out"
+    ans_f = out / "answers.json"
+    answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
+    answers[str(body["id"])] = body["value"]
+    memory.withdraw(case)  # any change needs a fresh approval, and what the approval remembered goes with it
+    redecide(case, answers, background_reply=True)
+    return _load_view(case)
+
+
+def reset_bill(case: Path) -> dict:
+    """Undo the answers and the decision, and decide the bill again."""
+    (case / "out" / "answers.json").unlink(missing_ok=True)
+    memory.withdraw(case)
+    redecide(case, {}, background_reply=True)
+    return _load_view(case)
+
+
+def close_claim_bill(cid: str, body: dict) -> tuple[int, dict]:
+    """The credit note for an open claim arrived. Both the claim's bill and the bill on screen must exist."""
+    from_id = body.get("from_case")
+    claim_case = _case(cid)
+    from_case = _case(from_id) if isinstance(from_id, str) else None
+    if not claim_case or not from_case:
+        return 404, {"error": "not found"}
+    try:
+        memory.close_claim(cid, str(body.get("note") or ""))
+    except memory.ClaimNotOpen:
+        return 409, {"error": "This claim is not open."}
+    return 200, _load_view(from_case)
+
+
+def decide_bill(case: Path, body: dict) -> tuple[int, dict]:
+    """Approve or reject one bill: (HTTP code, JSON). One decision per bill (fix, live run 3: a second click approved
+    and sent again), so the check and the whole decision run under one lock."""
+    out = case / "out"
+    with APPROVE_LOCK:
+        if (out / "approval.json").exists():
+            return 409, {"error": "This bill is already decided. Use 'Undo answers and decision' to decide again."}
         r = _load(case)
         d = r["decision"]
         action = body.get("action")
         if action not in ("approve", "reject"):
-            return self._json({"error": "action must be approve or reject"}, 400)
+            return 400, {"error": "action must be approve or reject"}
         if action == "approve" and d["questions"]:
-            return self._json({"error": "Answer the open questions first."}, 400)
+            return 400, {"error": "Answer the open questions first."}
         if action == "approve" and (r.get("reply") or {}).get("status") == "translating":
-            return self._json({"error": "The message to the supplier is still being translated and checked."}, 400)
+            return 400, {"error": "The message to the supplier is still being translated and checked."}
         stamp = dt.datetime.now().isoformat(timespec="seconds")
         files = []
         if action == "approve":
@@ -193,8 +267,9 @@ class Handler(BaseHTTPRequestHandler):
                 files += ["debit_note.json", "tally_debit_note.xml"]
         sent = whatsapp.on_approved(case, r) if action == "approve" else None
         rec = {"case": case.name, "action": action, "at": stamp, "note": body.get("note", ""), "status": d["status"],
-               "invoice": d["invoice"]["no"], "supplier": d["supplier"]["name"], "pay": d["payment_voucher"]["amount"],
-               "withheld": d["payment_voucher"]["withheld"], "message_status": (r.get("reply") or {}).get("status"), "files": files}
+               "invoice": d["invoice"]["no"], "supplier": d["supplier"]["name"], "supplier_id": d["supplier"]["id"],
+               "pay": d["payment_voucher"]["amount"], "withheld": d["payment_voucher"]["withheld"],
+               "message_status": (r.get("reply") or {}).get("status"), "files": files}
         if sent:
             rec["whatsapp"] = {k: sent.get(k) for k in ("status", "at", "id", "note", "error")}
         # added 3 Dec 2026: the approved debit note goes straight into the books when TallyPrime is running
@@ -205,14 +280,24 @@ class Handler(BaseHTTPRequestHandler):
                 rec["tally"] = post_debit_note(d, vno, os.environ["TALLY_URL"], os.environ.get("TALLY_DATE") or None)
             except Exception as e:  # noqa: BLE001
                 rec["tally"] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:160]}"}
+        if action == "approve":
+            # the agreed rates and the open claim of this bill are remembered; a failure is stored, never raised
+            rec["memory"] = memory.record_approval(case.name, d, vno if d.get("debit_note") else None, stamp)
+            memory.clear_undo_notice(case)
         write_json(out / "approval.json", rec)
         LEDGER.parent.mkdir(exist_ok=True)
         with LEDGER.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        return self._json(_load(case))
+        return 200, _load_view(case)
+
+
+def _setup() -> None:
+    """The approval server is the only place memory runs live: approved bills feed the next bill's history."""
+    memory.use_live(ROOT / "runs")
 
 
 def main(port: int = 8765) -> None:
+    _setup()
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Billkul approval screen: http://127.0.0.1:{port}")
     if whatsapp.configured():

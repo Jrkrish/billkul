@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import yaml
@@ -80,7 +81,7 @@ def run(case: Path) -> dict:
             fi = _submit(pool, "extract invoice", extract_invoice, reads["invoice"])
             extracted = {"agreement": fa.result(), "challan": fc.result(), "invoice": fi.result()}
         t_dec = time.perf_counter()
-        decision = _step("match + decide", decide, extracted, meta["supplier_id"])
+        decision = _step("match + decide", partial(decide, case_id=case.name), extracted, meta["supplier_id"])
         decide_ms = round((time.perf_counter() - t_dec) * 1000)
         reply = _step("reply", build_reply, decision)
     finally:
@@ -106,7 +107,7 @@ def redecide(case: Path, answers: dict, background_reply: bool = False) -> dict:
     out = case / "out"
     result = json.loads((out / "result.json").read_text(encoding="utf-8"))
     meta = yaml.safe_load((case / "meta.yaml").read_text(encoding="utf-8"))
-    result["decision"] = decide(result["extracted"], meta["supplier_id"], answers)
+    result["decision"] = decide(result["extracted"], meta["supplier_id"], answers, case_id=case.name)
     result["answers"] = answers
     token = time.time()
     result["reply_token"] = token

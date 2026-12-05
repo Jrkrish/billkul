@@ -406,6 +406,53 @@ function said(L){
   return `<div class="said">as written: ${bits.join(" · ")}${sure}</div>`;
 }
 
+/* where the agreed rate came from, one line under the Agreed cell; bills decided before this existed have no rate_source */
+function rateSrc(res){
+  const s = res && res.rate_source; if(!s) return "";
+  const ref = x => `${esc(x.bill_no||"")}${x.date ? ` (${esc(day(x.date))})` : ""}`;
+  let t;
+  if(s.kind==="voice_note"){
+    const c = s.confirmed_by;
+    t = !c ? "from the voice note" : c.source==="bill" ? "from the voice note, same as this bill's rate"
+      : c.source==="approved_bill" ? `from the voice note, matches approved bill ${ref(c)}` : `from the voice note, matches seed history ${ref(c)}`;
+  }
+  else if(s.kind==="chat_deal") t = "chat deal";
+  else if(s.kind==="answer") t = s.asked==="supplier" ? "supplier's answer" : "your answer";
+  else if(s.kind==="history") t = `${s.source==="approved_bill" ? "approved bill" : "seed history"} ${ref(s)}`;
+  else if(s.kind==="bill_rate_accepted") t = "bill rate you accepted";
+  else return "";
+  return `<div class="said">${t}</div>`;
+}
+
+/* open debit-note claims from earlier bills of this supplier: shown for information, never taken off this bill */
+function claimsHtml(r){
+  const cl = r.open_claims || [];
+  if(!cl.length) return "";
+  return `<section aria-labelledby="clh"><h2 id="clh">Earlier claims on ${esc(r.decision.supplier.name)}</h2>` + cl.map((c,i)=>
+    `<div class="q"><p>Bill ${esc(c.bill_no||"")}, debit note ${esc(c.voucher_no||"")}, ${rs(c.total)}, approved ${esc(day(c.approved_at))}. <b>Not deducted from this bill.</b></p>
+      <div class="field"><label for="cn${i}">Note (optional)</label><input id="cn${i}" type="text" autocomplete="off"></div>
+      <div class="opts"><button type="button" class="btn" data-claim="${esc(c.case)}" data-note="cn${i}">Credit note received</button></div>
+      <p class="hint" id="cm${i}" role="alert"></p></div>`).join("") + `</section>`;
+}
+
+function dupHtml(r){
+  const du = r.possible_duplicates || [];
+  if(!du.length) return "";
+  return `<section aria-labelledby="dh"><h2 id="dh">Possible duplicate</h2>` + du.map(x =>
+    `<p class="hint">Bill ${esc(r.decision.invoice.no)} from ${esc(r.decision.supplier.name)} was already approved in ${esc(x.case)}${x.at ? ` on ${esc(day(x.at))}` : ""}. Check this is not the same bill twice.</p>`).join("") + `</section>`;
+}
+
+function undoHtml(r){
+  const u = r.undo_notice; if(!u) return "";
+  const sup = esc(r.decision.supplier.name);
+  const parts = [];
+  if(u.message_sent) parts.push(`the WhatsApp message already sent to ${sup}`);
+  if(u.tally_voucher) parts.push(`the Tally debit note ${esc(u.tally_voucher)}`);
+  else if(u.tally_posted) parts.push(`the Tally debit note`);
+  if(!parts.length) return "";
+  return `<p class="hint">Undone here. ${parts.join(" and ")} ${parts.length>1 ? "were" : "was"} not undone; correct ${parts.length>1 ? "them" : "it"} by hand.</p>`;
+}
+
 function recHtml(r){
   const d = r.decision; const dn = d.debit_note;
   const rows = d.lines.map(L=>{
@@ -415,7 +462,7 @@ function recHtml(r){
     const billed = b ? `${b.qty} @ ${rs(b.rate)}` : `not on this bill`;
     const allowed = res ? rs(res.allowed) : "";
     const diff = res ? (res.claim>0 ? `<span class="red">${rs(res.claim)}</span>` : rs(0)) : "";
-    return `<tr><td><b>${esc(L.name)}</b>${said(L)}</td><td data-label="Agreed">${agreed}</td><td class="num" data-label="Received">${recv}</td>
+    return `<tr><td><b>${esc(L.name)}</b>${said(L)}</td><td data-label="Agreed">${agreed}${rateSrc(res)}</td><td class="num" data-label="Received">${recv}</td>
       <td class="num" data-label="Billed">${billed}</td><td class="num" data-label="Allowed">${allowed}</td><td class="num" data-label="Difference">${diff}</td></tr>`;
   }).join("");
   const foot = dn ? `<tfoot><tr><td colspan="5" data-label="">Claim on the debit note, with GST and other charges</td><td class="num red" data-label="Claim">${rs(dn.total)}</td></tr></tfoot>` : "";
@@ -473,7 +520,17 @@ function approvalHtml(r){
     const t = ap.tally;
     const tally = !t ? "" : (t.ok ? ` The debit note was posted to Tally: voucher ${esc(t.voucher_no)} created, 0 errors.`
       : ` Not posted to Tally: ${esc(t.error || (t.voucher && (t.voucher.LINEERROR||[]).join('; ')) || 'Tally reported an error')}.`);
-    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.${wa}${tally}</p>
+    const mem = ap.action!=="approve" || !ap.memory ? "" : (() => {
+      const m = ap.memory, bits = [];
+      if(m.error) bits.push(`Not remembered: ${esc(m.error)}.`);
+      else {
+        if(m.history_rows) bits.push(`Remembered ${m.history_rows} agreed rate${m.history_rows>1?"s":""} for the next bill from ${esc(d.supplier.name)}.`);
+        if(m.claim) bits.push("Open claim added.");
+        if(m.skipped) bits.push(`Not remembered: ${esc(m.skipped)}.`);
+      }
+      return bits.length ? ` ${bits.join(" ")}` : "";
+    })();
+    return `<section aria-labelledby="ah"><h2 id="ah">Your decision</h2><p class="done">${ap.action==="approve"?"Approved":"Rejected"} on ${esc(day(ap.at))}${ap.note?`, note: “${esc(ap.note)}”`:""}. Written to the ledger${files?`, with ${files}`:""}.${wa}${tally}${mem}</p>
       <button type="button" class="btn quiet" id="reset">Undo answers and decision</button></section>`;
   }
   const translating = (r.reply||{}).status==="translating";
@@ -533,7 +590,7 @@ function render(r){
   $("#sheet").innerHTML = `<article class="sheet" aria-labelledby="sup">
     <h1 id="sup">${esc(d.supplier.name)}</h1>
     <p class="meta">${r.whatsapp && r.whatsapp.state==="closed" ? `<b class="red">Closed, nothing sent:</b> ${esc(((r.whatsapp.messages||[]).filter(m=>m.dir==="note").pop()||{}).note||"")}. ` : ""}${r.whatsapp ? `<b class="bluet">Came in live on WhatsApp.</b> ` : `Sample papers from the cases folder (not from WhatsApp). `}Bill ${esc(d.invoice.no)}, dated ${esc(d.invoice.date)}. Read from: ${esc(kinds)}.</p>
-    ${verdictHtml(r)}${questionsHtml(r)}${recHtml(r)}${checksHtml(r)}${proofHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
+    ${verdictHtml(r)}${dupHtml(r)}${undoHtml(r)}${questionsHtml(r)}${claimsHtml(r)}${recHtml(r)}${checksHtml(r)}${proofHtml(r)}${papersHtml(r)}${messageHtml(r)}${waHtml(r)}${approvalHtml(r)}</article>`;
   const pf = $("#proof");
   if(pf){ if(proofOpen) pf.open = true; pf.addEventListener("toggle", () => { proofOpen = pf.open; }); }
   wire(r);
@@ -551,6 +608,14 @@ function wire(r){
     b.disabled = true; b.textContent = "Saving…";
     try{ render(await api(`/api/case/${r.case}/answer`, {method:"POST", body: JSON.stringify({id:b.dataset.q, value:v})})); loadList(); }
     catch(e){ sheetError(e.message, () => openCase(r.case)); }
+  });
+  document.querySelectorAll("button[data-claim]").forEach(b => b.onclick = async () => {
+    const msg = b.closest(".q").querySelector(".hint");
+    b.disabled = true; msg.textContent = "";
+    try{
+      const note = ($("#"+b.dataset.note)||{}).value || "";
+      render(await api(`/api/claim/${b.dataset.claim}/close`, {method:"POST", body: JSON.stringify({note, from_case: r.case})})); loadList();
+    }catch(e){ msg.textContent = e.message; b.disabled = false; }
   });
   const act = async (action) => {
     ["#approve","#reject","#rejectYes"].forEach(id => { const b = $(id); if(b) b.disabled = true; });
@@ -571,13 +636,14 @@ function wire(r){
     catch(e){ sheetError(e.message, () => openCase(r.case)); }
   });
   clearTimeout(window._poll);
-  const sig = JSON.stringify([r.decision, r.reply, r.approval, r.whatsapp]);
+  const sigOf = x => JSON.stringify([x.decision, x.reply, x.approval, x.whatsapp, x.open_claims, x.possible_duplicates, x.undo_notice]);
+  const sig = sigOf(r);
   if((r.reply||{}).status==="translating" || (r.whatsapp && !r.approval)) window._poll = setTimeout(async () => {
     if(current!==r.case || window._acting) return;
     try{
       const n = await api(`/api/case/${r.case}`);
       const typing = document.activeElement && document.activeElement.tagName==="INPUT" && document.activeElement.value;
-      if(JSON.stringify([n.decision, n.reply, n.approval, n.whatsapp])!==sig && !typing) render(n); else wire(n);
+      if(sigOf(n)!==sig && !typing) render(n); else wire(n);
     }catch(e){}
   }, 3000);
 }

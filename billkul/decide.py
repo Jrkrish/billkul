@@ -14,6 +14,7 @@ import csv
 import datetime as dt
 from pathlib import Path
 
+from . import memory
 from .match import catalog, match, rules, unit_norm
 from .sounds import sounds_like
 
@@ -36,8 +37,8 @@ def suppliers() -> dict[str, dict]:
 
 
 def history() -> list[dict]:
-    with open(SEED / "purchase_history.csv", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    """Purchase history: the seed rows, plus the approved bills when the approval server has turned memory on."""
+    return memory.history_rows()
 
 
 def last_rates(supplier_id: str, sku: str, before: dt.date, window_days: int) -> list[dict]:
@@ -54,12 +55,14 @@ def _sku_name(sku: str) -> str:
     return next(r["name"] for r in catalog() if r["sku"] == sku)
 
 
-def decide(extracted: dict, supplier_id: str, answers: dict | None = None, matcher=None) -> dict:
-    """answers: {question_id: value} given by the shop owner (or relayed from the supplier) in the approval screen."""
+def decide(extracted: dict, supplier_id: str, answers: dict | None = None, matcher=None, case_id: str | None = None) -> dict:
+    """answers: {question_id: value} given by the shop owner (or relayed from the supplier) in the approval screen.
+    case_id: the bill's own case folder name; rows approved from this same bill never confirm it (see _drop_own)."""
     agr, ch, inv = extracted["agreement"], extracted["challan"], extracted["invoice"]
     R = rules()
     sup = suppliers()[supplier_id]
-    inv_date = _date(inv.get("date")) or dt.date.today()
+    read_date = _date(inv.get("date"))
+    inv_date = read_date or dt.date.today()
     checks, questions, notes = [], [], []
     answers = answers or {}
     used: dict = {}
@@ -72,6 +75,15 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
             return answers[qid]
         questions.append({"id": qid, "text": text, "kind": kind, "options": options or [], "audience": audience})
         return None
+
+    def _drop_own(rows: list[dict]) -> list[dict]:
+        """A bill must not confirm itself: leave out approved rows of this case, and of this supplier's same bill number
+        (a copy of the bill in another case). Rows with no case key (seed rows, the eval's simulated row) always stay."""
+        bill = (inv.get("invoice_no") or "").strip()
+        return [r for r in rows
+                if not (case_id and r.get("case") == case_id)
+                and not (bill and r.get("source") == "approved_bill"
+                         and r.get("supplier_id") == supplier_id and (r.get("invoice_no") or "").strip() == bill)]
 
     def check(name: str, ok: bool, detail: str, evidence: dict | None = None, amount: float = 0.0):
         checks.append({"check": name, "ok": ok, "detail": detail, "evidence": evidence or {}, "amount": round(amount, 2)})
@@ -186,6 +198,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
             check("deal_paired", False, f"{L['name']}: waiting for the owner to pair it with a deal line", ev)
             continue
         not_ordered = False
+        num_src = None
         # fix (2 Dec 2026): a qty or rate the model returned that code cannot read in the deal's own words is not used;
         # the owner is asked for it (extract.check_agreement_numbers). Before this, the check was recorded but ignored.
         if a and a.get("number_issues"):
@@ -198,6 +211,8 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 check(f"deal_{field}_read", ans is not None,
                       f"{L['name']}: {field} {a.get(field):g} not found in the deal's words" + (f" -> owner: {ans}" if ans is not None else ""), ev)
                 a[field] = float(ans) if ans is not None else a.get(field)
+                if field == "rate" and ans is not None:
+                    num_src = {"kind": "answer", "question": f"deal_rate:{sku}", "asked": "owner"}
             L["agreed"] = a
         if not a:
             ans = ask(f"ordered:{sku}", f"{L['name']} is on the bill but not in the agreement. Was it ordered?", "yes_no", ["yes", "no"])
@@ -205,11 +220,15 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
             not_ordered = ans == "no"
         # agreed rate
         agreed_rate, basis = (a or {}).get("rate"), (a or {}).get("rate_basis", "not_mentioned")
+        # where the agreed rate came from (shown on the screen and stored with an approved bill; changes no decision)
+        src = num_src or ({"kind": "voice_note" if _is_voice(agr) else "chat_deal"} if agreed_rate is not None else None)
         if a and basis == "same_as_last_time":
-            past = last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"])
+            past = _drop_own(last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"]))
             distinct = sorted({float(p["rate"]) for p in past})
             if len(distinct) == 1:
                 agreed_rate = distinct[0]
+                src = {"kind": "history", "source": past[0].get("source") or "seed_history",
+                       "bill_no": past[0]["invoice_no"], "date": past[0]["date"]}
                 check("same_as_last_time", True, f"'Same as last time' = ₹{agreed_rate:g} (invoice {past[0]['invoice_no']}, {past[0]['date']})", ev)
             elif len(distinct) > 1:
                 opts = "; ".join(f"₹{float(p['rate']):g} on {p['date']} ({p['invoice_no']}{', ' + p['note'] if p['note'] else ''})" for p in past)
@@ -217,16 +236,19 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                           "pick_rate", [f"{r:g}" for r in distinct], audience="supplier")
                 if ans is not None:
                     agreed_rate = float(ans)
+                    src = {"kind": "answer", "question": f"rate:{sku}", "asked": "supplier"}
                 check("same_as_last_time", ans is not None, f"ambiguous: {opts}" + (f" -> confirmed Rs {float(ans):g}" if ans is not None else ""), ev)
             else:
                 ans = ask(f"rate:{sku}", f"'Rate same as last time' for {L['name']}, but no purchase from {sup['name']} in the last {R['history']['same_rate_window_days']} days. What was the rate?",
                           "number", [], audience="supplier")
                 if ans is not None:
                     agreed_rate = float(ans)
+                    src = {"kind": "answer", "question": f"rate:{sku}", "asked": "supplier"}
         elif a and basis == "to_be_told_later":
             ans = ask(f"rate_later:{sku}", f"Rate for {L['name']} was 'to be told later'. Bill says Rs {b['rate']:g}. Accept this rate?", "accept_reject", ["accept", "reject"])
             if ans == "accept":
                 agreed_rate = float(b["rate"])
+                src = {"kind": "bill_rate_accepted", "question": f"rate_later:{sku}"}
             check("rate_agreed", ans == "accept", f"rate not agreed in advance; billed Rs {b['rate']:g}" + (f" -> owner: {ans}" if ans else ""), ev)
             not_ordered = not_ordered or ans == "reject"
         # fix (live WhatsApp run 2, 2 Dec 2026): speech-to-text heard "255 wala rate" as "250". The quantity is checked
@@ -236,7 +258,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
         # (3 Dec 2026, set F: the model can return a rate with basis "not_mentioned" and the rate is still used, so the
         # check covers any rate heard in a voice note, except "same as last time" and "to be told later", handled above)
         if a and agreed_rate is not None and basis not in ("same_as_last_time", "to_be_told_later") and _is_voice(agr):
-            past = last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"])
+            past = _drop_own(last_rates(supplier_id, sku, inv_date, R["history"]["same_rate_window_days"]))
             distinct = sorted({float(p["rate"]) for p in past})
             # the supplier's own bill showing the heard rate is a second source, so no question then (case02: 440 -> 430)
             if distinct and float(agreed_rate) not in distinct and abs(float(agreed_rate) - float(b["rate"])) > 0.005:
@@ -248,6 +270,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                           "pick_rate", [f"{r:g}" for r in sorted({heard, *distinct})])
                 if ans is not None:
                     agreed_rate = float(ans)
+                    src = {"kind": "answer", "question": f"voice_rate:{sku}", "asked": "owner"}
                 check("voice_rate", ans is not None,
                       f"rate heard in the voice note Rs {heard:g} is not a recent rate ({opts})" +
                       (f" -> owner confirmed Rs {float(ans):g}" if ans is not None else ""), ev)
@@ -263,9 +286,18 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                           f"note: what rate was agreed?", "number", [])
                 if ans is not None:
                     agreed_rate = float(ans)
+                    src = {"kind": "answer", "question": f"voice_rate:{sku}", "asked": "owner"}
                 check("voice_rate", ans is not None,
                       f"rate heard in the voice note Rs {heard:g}, bill Rs {float(b['rate']):g}, no recent bill to confirm it" +
                       (f" -> owner: Rs {float(ans):g}" if ans is not None else ""), ev)
+            else:
+                # no question: the heard rate is a recent rate, or it is the rate on the bill itself. Record which.
+                same = [p for p in past if float(p["rate"]) == float(agreed_rate)]
+                if same:
+                    p0 = same[0]   # newest first
+                    src = {**src, "confirmed_by": {"source": p0.get("source") or "seed_history", "bill_no": p0["invoice_no"], "date": p0["date"]}}
+                elif abs(float(agreed_rate) - float(b["rate"])) <= 0.005:
+                    src = {**src, "confirmed_by": {"source": "bill", "bill_no": inv.get("invoice_no")}}
         # same fix: a voice deal whose rate was not heard at all is asked, never filled in from the bill (set F, F04)
         if a and agreed_rate is None and basis in ("stated", "not_mentioned") and _is_voice(agr) and \
                 not any(q["id"] == f"deal_rate:{sku}" for q in questions):
@@ -274,6 +306,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                       "number", [])
             if ans is not None:
                 agreed_rate = float(ans)
+                src = {"kind": "answer", "question": f"deal_rate:{sku}", "asked": "owner"}
             check("deal_rate_heard", ans is not None, f"{L['name']}: no rate heard in the voice note" +
                   (f" -> owner: Rs {float(ans):g}" if ans is not None else ""), ev)
         if a and len(a.get("offers") or []) > 1:
@@ -319,7 +352,9 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                                 "allowed_qty": qty_ok_for_pay, "allowed_rate": pay_rate, "claim_taxable": round(claim, 2),
                                 "gst_rate": gst * 100, "claim_gst": round(claim * gst, 2), "claim_total": round(claim * (1 + gst), 2)})
         L["units"] = units
-        L["result"] = {"billed": billed_qty * billed_rate, "allowed": allowed, "claim": round(claim, 2)}
+        L["result"] = {"billed": billed_qty * billed_rate, "allowed": allowed, "claim": round(claim, 2),
+                       "agreed_rate": float(agreed_rate) if agreed_rate is not None else None,
+                       "rate_source": src if agreed_rate is not None else None, "not_ordered": not_ordered}
 
     # ---- terms: credit days and freight
     agreed_days = agr.get("credit_days")
@@ -371,7 +406,8 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
     out = {
         "status": status,
         "supplier": {"id": supplier_id, "name": sup["name"], "language": sup["language"]},
-        "invoice": {"no": inv.get("invoice_no"), "date": inv.get("date"), "total": invoice_total},
+        "invoice": {"no": inv.get("invoice_no"), "date": inv.get("date"), "total": invoice_total,
+                    "date_read": read_date.isoformat() if read_date else None},
         "lines": list(lines.values()),
         "checks": checks,
         "questions": questions,

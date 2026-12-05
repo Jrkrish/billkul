@@ -613,6 +613,7 @@ def _parse_answer(q: dict, text: str) -> dict:
 
 
 def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
+    from . import memory
     from .pipeline import redecide
     from .readers import read_voice
     st = _state(case)
@@ -657,7 +658,7 @@ def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
     ans_f = case / "out" / "answers.json"
     answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
     answers[qid] = parsed["value"]
-    (case / "out" / "approval.json").unlink(missing_ok=True)
+    memory.withdraw(case)  # outside every _lock block: memory.LOCK may be held while on_approved takes _lock
     r = redecide(case, answers)  # in the worker thread, so the new message is ready before we ask or notify
     with _lock:  # the answered question is closed; ask_supplier below opens the next one if there is one
         st = _state(case)

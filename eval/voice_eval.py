@@ -22,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from billkul import memory  # noqa: E402
+
+memory.use_seed_only()
 from billkul.decide import decide  # noqa: E402
 from billkul.extract import check_agreement_numbers, extract_agreement  # noqa: E402
 from billkul.readers import ASR_PROMPT, read_voice  # noqa: E402

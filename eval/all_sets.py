@@ -23,6 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))
+from billkul import memory  # noqa: E402
+
+memory.use_seed_only()
 OUT = ROOT / "eval" / "all_sets"
 SET = os.environ.get("ALL_SET", "").upper()
 TEXT_SETS = {"A": ROOT / "eval", "B": ROOT / "eval" / "setB", "C": ROOT / "eval" / "setC"}

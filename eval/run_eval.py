@@ -16,6 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))
+from billkul import memory  # noqa: E402
+
+memory.use_seed_only()
 from baselines import keyword_baseline, llm_context_baseline, llm_only_baseline  # noqa: E402
 
 from billkul import sie  # noqa: E402

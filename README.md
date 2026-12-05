@@ -210,6 +210,7 @@ The first call to a cold model can take a few minutes; `uv run python -m scripts
 | `billkul/extract.py` | typed records with evidence checks; invoice table parse + fallback |
 | `billkul/match.py` | catalogue matching with confidence and "no match" |
 | `billkul/decide.py` | the call, in plain Python; answerable questions |
+| `billkul/memory.py` | purchase history: the seed, plus the agreed rates of bills a person approved (approval server only); open debit-note claims |
 | `billkul/reply.py` | the guarded message to the supplier, with number and role checks |
 | `billkul/numbers.py` | Hindi/Hinglish number words read by code (Roman, Devanagari, English), and by sound for voice notes |
 | `billkul/sounds.py` | a misheard product name paired with its catalogue item by sound |
