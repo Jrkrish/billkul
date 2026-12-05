@@ -126,6 +126,19 @@ flowchart TD
 **Blue boxes** run on Superlinked SIE. **Cream boxes** are plain Python. **The red box** is the person who approves.
 Following Superlinked's own advice: plain code does the lookups and sums, small models do the reading, the 27B model handles Hinglish understanding, and **a person makes the final call**. Models never decide money. They read, and the code checks what they read against the source text.
 
+**Models on Superlinked SIE** (every call goes through `billkul/sie.py`; each bill's "How Billkul checked this" panel lists every call with its time and credits):
+
+| SIE model | Job | Code |
+| --- | --- | --- |
+| `openai/whisper-large-v3-turbo` | Voice note to text (Hindi and English passes) | `billkul/readers.py` |
+| `lightonai/LightOnOCR-3-4B` | Handwritten challan photo to text | `billkul/readers.py` |
+| `docling` | Bill PDF to text and tables | `billkul/readers.py` |
+| `Qwen/Qwen3.8-27B-FP8` | Deal and challan to typed JSON; the supplier message in Hindi or Tamil | `billkul/extract.py`, `billkul/reply.py` |
+| `BAAI/bge-m3` | Catalogue search for each item name | `billkul/match.py` |
+| `Qwen/Qwen3-Reranker-4B` | Re-ranks the catalogue candidates | `billkul/match.py` |
+| `Qwen/Qwen3Guard-Gen-4B` | Checks every outgoing message | `billkul/reply.py`, `billkul/whatsapp.py` |
+| `tencent/Hy-MT2-1.8B` | Translates the message back to check its meaning; fallback translator | `billkul/reply.py` |
+
 **Safety rails** (full list: [docs/SAFETY.md](docs/SAFETY.md)):
 - **Models read, plain Python decides.** Every rupee is computed in code from quoted evidence; the model's numbers are checked against the source text.
 - **When not sure, it asks.** An item that barely leads the next candidate, an unclear rate, a spoken number the sounds don't support: each becomes a question for the owner or the supplier.
