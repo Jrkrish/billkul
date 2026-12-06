@@ -680,6 +680,8 @@ def handle(msg: dict) -> None:
                         "note": f"could not download {SLOT_EN[name]}: {type(e).__name__} {getattr(e, 'code', '')}".strip()})
             return
         _log(case, {**entry, "file": path.name, "caption": (msg.get(msg["type"]) or {}).get("caption")})
+        from . import reply, warm
+        warm.warm(warm.PAPER_MODELS + [reply.MT_FALLBACK], "paper arrived")
     _after_paper(case, sender, who == "owner", name)
 
 
@@ -955,6 +957,8 @@ def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
     answers = json.loads(ans_f.read_text(encoding="utf-8")) if ans_f.exists() else {}
     answers[qid] = parsed["value"]
     memory.withdraw(case)  # outside every _lock block: memory.LOCK may be held while on_approved takes _lock
+    from . import reply, warm
+    warm.warm([reply.MT_FALLBACK, reply.GUARD], "supplier answered")
     r = redecide(case, answers)  # in the worker thread, so the new message is ready before we ask or notify
     with _lock:  # the answered question is closed; ask_supplier below opens the next one if there is one
         st = _state(case)

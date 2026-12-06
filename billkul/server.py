@@ -16,7 +16,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import memory, numbers, whatsapp
+from . import memory, numbers, warm, whatsapp
 from .pipeline import redecide, write_json
 from .tally import debit_note_xml, post_debit_note
 
@@ -328,6 +328,7 @@ def decide_bill(case: Path, body: dict) -> tuple[int, dict]:
 def _setup() -> None:
     """The approval server is the only place memory runs live: approved bills feed the next bill's history."""
     memory.use_live(ROOT / "runs")
+    warm.enable()
 
 
 def main(port: int = 8765) -> None:

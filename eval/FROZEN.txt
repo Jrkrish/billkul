@@ -318,3 +318,12 @@ a99bcb759de747aaf28fe6e0ea4a41948fd9e94d6d97af3da743d131d80b0be7 *web/index.html
 e733d6b3e153095bbec8d8e8e8611f597cc914b3f0eb59726c6927048ac5fcf4 *tests/test_window_send.py
 d4b0b64b30a5249bccf63a5fb460f1d598c6b01580a9f8ad7e3f72e37b022715 *tests/test_window_queue.py
 48c3210ed204822b09473cfce9fb8b6428169c416b13619a80737f4087bcd712 *tests/test_window_owner.py
+# 6 Dec 2026: pre-warm and SIE Relay switch, on branch prewarm (from approved-memory b3a5dfd; main unchanged). Live bills on 4 Dec took 233-393 s, almost all of it LightOnOCR-3-4B (120-252 s) and Hy-MT2-1.8B (96-175 s) waking on SIE Serverless; a full bill with warm models took 30.0 s (case02, cache off, all 17 calls fresh, 6 Dec 23:12). billkul/warm.py wakes one model at a time in the background (at most one extra SIE call), throttled to once per 120 s per model, switched on only by the approval server: paper models + back-translation when a paper arrives, the reply models when checking starts, back-translation + guard when the supplier answers. SIE_REMOTE=forbid keeps every call on Superlinked's own capacity; all 8 models answered with it (6 Dec 23:12). 128 offline tests OK, wa_e2e Meta and Twilio PASS, no live SIE call in tests. Not yet timed live on WhatsApp.
+1a67f26559f859661702056f9ac2eaf162251805e0ddb45bf2cd9e4d9ef10234 *billkul/warm.py
+7b81dacae7069c13e88fd0c3d9cc72e5f449248fb65c456c5871f2c031fdf9ed *billkul/pipeline.py
+20bdf150480aae8201964e7bec55c3d9fcab05a5022881fbbd9f84a1507d92d6 *billkul/server.py
+5e63f9ebf00ffbb8feed6480637a77aa957d14e68e344c6284d53ba5b76651a3 *billkul/sie.py
+b7ebeeb069210668aeb66e1d4989870f7dd366a02fa269fb74d53f99f2922c71 *billkul/whatsapp.py
+a7134f8988989e36c1113d53923d094c42e2b77ad92dfd568b3b019e8487e4b5 *scripts/warmup.py
+b6240fee9c29717e3145b81618c1053ac326db6ad13d1d0c45d34e25cdc3f8c7 *tests/test_warm.py
+504e43b093c5010d549d049d5997f364c09deba7083b4f77d5567bfde082525b *tests/test_sie_client.py

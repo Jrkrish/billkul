@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-from . import sie
+from . import sie, warm
 from .decide import decide
 from .extract import extract_agreement, extract_challan, extract_invoice
 from .readers import read_any
@@ -72,6 +72,7 @@ def run(case: Path) -> dict:
         missing = [k for k, p in paths.items() if p is None]
         if missing:
             raise FileNotFoundError(f"{case.name}: missing {missing}")
+        warm.warm(warm.REPLY_MODELS, "bill check started")  # the reply models wake while the reads run
         with ThreadPoolExecutor(max_workers=3) as pool:  # the three reads are independent
             futs = {k: _submit(pool, f"read {k}", read_any, p) for k, p in paths.items()}
             reads = {k: f.result() for k, f in futs.items()}
