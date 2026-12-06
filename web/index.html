@@ -516,7 +516,12 @@ function approvalHtml(r){
   const d = r.decision, ap = r.approval, pv = d.payment_voucher;
   if(ap){
     const files = (ap.files||[]).map(f=>`<a href="/download/${r.case}/${f}" download>${esc(f)}</a>`).join(", ");
-    const wa = ap.whatsapp ? (ap.whatsapp.status==="sent" ? ` The Hindi message was sent to ${esc(d.supplier.name)} on WhatsApp.` : ` WhatsApp message not sent: ${esc(ap.whatsapp.note || ap.whatsapp.error || ap.whatsapp.status)}.`) : "";
+    const fo = r.final_outcome;
+    const wa = !fo ? "" : fo.status==="sent" ? ` The Hindi message was sent to ${esc(d.supplier.name)} on WhatsApp.`
+      : fo.status==="template_sent" ? " The supplier's 24-hour WhatsApp window had closed: a short approved template was sent, and the full message goes out when they reply."
+      : fo.status==="window_closed_no_template" ? (fo.template_missing ? " The supplier's 24-hour WhatsApp window has closed and no template is set up, so nothing was sent. The message goes out when they write again."
+        : " The full message waits until the supplier writes again.")
+      : ` WhatsApp message not sent: ${esc(fo.note || fo.status)}.`;
     const t = ap.tally;
     const tally = !t ? "" : (t.ok ? ` The debit note was posted to Tally: voucher ${esc(t.voucher_no)} created, 0 errors.`
       : ` Not posted to Tally: ${esc(t.error || (t.voucher && (t.voucher.LINEERROR||[]).join('; ')) || 'Tally reported an error')}.`);

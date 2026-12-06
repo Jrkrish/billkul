@@ -66,6 +66,39 @@ def _duplicates(case: Path, d: dict) -> list[dict]:
     return found
 
 
+def _final_outcome(r: dict) -> dict | None:
+    """What happened to the final message to the supplier, for the screen. Read from the live message log of the case
+    (r["whatsapp"]), because a refusal can arrive after the approval record was written with status 'sent'. In this order:
+    a final sent or sent from the queue = 'sent'; else a final_template sent = 'template_sent' (the full message
+    waits); else a window_closed_no_template = nothing was sent ('template_missing' tells whether it is because no
+    template is set up, or because the texts were only queued). With no log, or none of these in it, the approval
+    record's own status is used. None when the bill was not approved or no WhatsApp message was involved."""
+    ap = r.get("approval")
+    if not ap or ap.get("action") != "approve":
+        return None
+    wa = ap.get("whatsapp") or {}
+    log = r.get("whatsapp")
+    if isinstance(log, dict):
+        msgs = [m for m in log.get("messages") or [] if isinstance(m, dict) and m.get("dir") == "out"]
+        queue = [e for e in log.get("queue") or [] if isinstance(e, dict)]
+        if (any(m.get("kind") == "final" and m.get("status") in ("sent", "sent_from_queue") for m in msgs)
+                or any(e.get("kind") == "final" and e.get("status") == "sent_from_queue" for e in queue)):
+            return {"status": "sent", "template_missing": False, "note": None}
+        if any(m.get("kind") == "final_template" and m.get("status") == "sent" for m in msgs):
+            return {"status": "template_sent", "template_missing": False, "note": None}
+        no_tpl = [m for m in msgs if m.get("kind") == "final_template" and m.get("status") == "window_closed_no_template"]
+        waiting = any(e.get("kind") == "final" and e.get("status") == "waiting" for e in queue)
+        if no_tpl or waiting or wa.get("status") == "window_closed_no_template":
+            note = (no_tpl[-1] if no_tpl else wa).get("note")
+            return {"status": "window_closed_no_template", "template_missing": bool(no_tpl) or "no template is set up" in (note or ""),
+                    "note": note}
+    if not wa:
+        return None
+    status = "sent" if wa.get("status") in ("sent", "already_sent") else wa.get("status")
+    return {"status": status, "template_missing": "no template is set up" in (wa.get("note") or ""),
+            "note": wa.get("note") or wa.get("error")}
+
+
 def _load_view(case: Path) -> dict:
     """One bill for the screen: _load() plus the carried open claims, the possible duplicates and the undo notice.
     Read with no lock and never fed back into the decision. The bill list does not call this (it reloads every 4 s)."""
@@ -82,6 +115,7 @@ def _load_view(case: Path) -> dict:
         except (OSError, ValueError):
             notice = None
     r["undo_notice"] = notice
+    r["final_outcome"] = _final_outcome(r)
     return r
 
 

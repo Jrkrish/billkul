@@ -106,8 +106,68 @@ def _suppliers() -> dict[str, dict]:
         return {r["supplier_id"]: r for r in csv.DictReader(fh)}
 
 
+_clock = lambda: dt.datetime.now()  # noqa: E731  tests replace this to simulate silence
+
+
 def _now() -> str:
-    return dt.datetime.now().isoformat(timespec="seconds")
+    return _clock().isoformat(timespec="seconds")
+
+
+# WhatsApp allows free text only within 24 hours of the person's last message. The hint uses 23 h 50 min, a
+# 10-minute margin for clock skew and slow delivery.
+WINDOW_HINT = dt.timedelta(hours=23, minutes=50)
+LATE_KINDS = ("final", "final_en", "notify")  # message kinds that can arrive after the window has closed
+META_LATE_CODE = 131047
+TWILIO_LATE_CODE = 63016
+
+
+def _at(value) -> dt.datetime | None:
+    try:
+        return dt.datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _last_inbound(role: str, supplier_id: str | None = None) -> dt.datetime | None:
+    """Time of the newest incoming message from this role, found in Billkul's own logs. A supplier is looked up
+    across every case of that supplier; the owner across every case and the unmatched log. None when none is found."""
+    msgs: list[dict] = []
+    for case in wa_cases():
+        try:
+            st = _state(case)
+        except (OSError, ValueError):
+            continue
+        if role == "supplier" and st.get("supplier_id") != supplier_id:
+            continue
+        msgs.extend(m for m in st.get("messages", []) if isinstance(m, dict))
+    if role == "owner":
+        log = RUNS / "wa_unmatched.jsonl"
+        if log.exists():
+            for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict):
+                    msgs.append(rec)
+    times = [t for m in msgs if m.get("dir") == "in" and m.get("from") == role and (t := _at(m.get("at")))]
+    return max(times) if times else None
+
+
+def _window_closed_hint(role: str, supplier_id: str | None = None) -> bool:
+    """True only when the contact's last incoming message is older than 23 h 50 min. No message found: False,
+    so the hint never blocks a send on its own."""
+    last = _last_inbound(role, supplier_id)
+    return last is not None and _clock() - last > WINDOW_HINT
+
+
+def _is_late_refusal(errors) -> bool:
+    """Meta sends a list of {code, ...}; Twilio sends the ErrorCode as a string."""
+    if provider() == "twilio":
+        return str(errors).strip() == str(TWILIO_LATE_CODE)
+    if isinstance(errors, list):
+        return any(isinstance(e, dict) and str(e.get("code")) == str(META_LATE_CODE) for e in errors)
+    return False
 
 
 # ---------------------------------------------------------------- Graph API
@@ -177,11 +237,249 @@ def send_text(to: str, text: str, case: Path | None, kind: str, guard_context: s
             resp = json.loads(_graph("POST", f"{c['WA_PHONE_NUMBER_ID']}/messages", body)[0])
             rec.update(status="sent", id=(resp.get("messages") or [{}])[0].get("id"))
     except urllib.error.HTTPError as e:
+        raw = e.read()
+        late = _late_in_body(raw)
+        rec.update(status="window_closed" if late else "send_failed",
+                   error=f"HTTP {e.code}: {raw[:300].decode('utf-8', 'replace')}")
+    except Exception as e:  # noqa: BLE001
+        rec.update(status="send_failed", error=f"{type(e).__name__}: {str(e)[:200]}")
+    _log(case, rec)
+    return rec
+
+
+def _late_in_body(raw: bytes) -> bool:
+    """True when an error body is Meta 131047 ({"error": {"code": ...}}) or Twilio 63016 ({"code": ...})."""
+    try:
+        body = json.loads(raw)
+    except ValueError:
+        return False
+    if not isinstance(body, dict):
+        return False
+    if provider() == "twilio":
+        return str(body.get("code")) == str(TWILIO_LATE_CODE)
+    err = body.get("error")
+    return isinstance(err, dict) and str(err.get("code")) == str(META_LATE_CODE)
+
+
+# ---------------------------------------------------------------- templates (for a message sent after the window closed)
+def _lang(code: str | None) -> str:
+    return code if code in ("hi", "ta", "en") else "hi"
+
+
+def _rs(value: float) -> str:
+    """'Rs 2,550' for a whole amount, 'Rs 2,550.40' otherwise. Formatted by code, never by a model."""
+    v = round(float(value or 0), 2)
+    return f"Rs {v:,.0f}" if v == int(v) else f"Rs {v:,.2f}"
+
+
+def _template_cfg(kind: str, lang: str) -> dict | None:
+    """The template to use, or None when none is set for this provider. kind is 'bill_update' (to the supplier,
+    in hi, ta or en) or 'owner_update' (to the owner, English)."""
+    c = cfg()
+    if kind == "owner_update":
+        lang = "en"
+    up = lang.upper()
+    if provider() == "twilio":
+        sid = (c.get(f"WA_TEMPLATE_BILL_UPDATE_SID_{up}") if kind == "bill_update" else c.get("WA_TEMPLATE_OWNER_UPDATE_SID"))
+        return {"name": sid.strip(), "sid": sid.strip(), "language": lang} if sid and sid.strip() else None
+    name = ((c.get(f"WA_TEMPLATE_BILL_UPDATE_{up}") or c.get("WA_TEMPLATE_BILL_UPDATE")) if kind == "bill_update"
+            else c.get("WA_TEMPLATE_OWNER_UPDATE"))
+    return {"name": name.strip(), "language": lang} if name and name.strip() else None
+
+
+def send_template(to: str, kind: str, lang: str, params: list[str], case: Path | None, rec_kind: str) -> dict:
+    """Send one approved template with three body parameters, logged as its own message (rec_kind 'final_template'
+    or 'notify_template'). With no template configured nothing is sent: status window_closed_no_template."""
+    rec = {"dir": "out", "at": _now(), "to": "owner" if to == owner_phone() else "supplier", "kind": rec_kind,
+           "params": params}
+    t = _template_cfg(kind, lang)
+    if not t:
+        rec.update(status="window_closed_no_template", note="the 24-hour window is closed and no template is set up; nothing was sent")
+        _log(case, rec)
+        return rec
+    rec.update(template=t["name"], language=t["language"])
+    try:
+        c = cfg()
+        if provider() == "twilio":
+            form = {"From": f"whatsapp:+{_digits(c['TWILIO_WHATSAPP_FROM'])}", "To": f"whatsapp:+{to}", "ContentSid": t["sid"],
+                    "ContentVariables": json.dumps({str(i + 1): p for i, p in enumerate(params)}, ensure_ascii=False),
+                    "StatusCallback": c["WA_PUBLIC_URL"].rstrip("/") + "/webhook"}
+            url = f"{c['TWILIO_API_BASE'].rstrip('/')}/2010-04-01/Accounts/{c['TWILIO_ACCOUNT_SID']}/Messages.json"
+            resp = json.loads(_twilio("POST", url, form)[0])
+            rec.update(status="sent", id=resp.get("sid"))
+        else:
+            body = {"messaging_product": "whatsapp", "to": to, "type": "template",
+                    "template": {"name": t["name"], "language": {"code": t["language"]},
+                                 "components": [{"type": "body", "parameters": [{"type": "text", "text": p} for p in params]}]}}
+            resp = json.loads(_graph("POST", f"{c['WA_PHONE_NUMBER_ID']}/messages", body)[0])
+            rec.update(status="sent", id=(resp.get("messages") or [{}])[0].get("id"))
+    except urllib.error.HTTPError as e:
         rec.update(status="send_failed", error=f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}")
     except Exception as e:  # noqa: BLE001
         rec.update(status="send_failed", error=f"{type(e).__name__}: {str(e)[:200]}")
     _log(case, rec)
     return rec
+
+
+def _status_words(d: dict) -> str:
+    """The short status for the owner template: 'hold Rs X', 'pay Rs X' or 'question open'."""
+    pv = d["payment_voucher"]
+    if d["status"] == "pay":
+        return f"pay {_rs(pv['amount'])}"
+    if d["status"] == "hold_and_claim":
+        return f"hold {_rs(pv['withheld'])}"
+    return "question open"
+
+
+def _bill_params(d: dict) -> list[str]:
+    """Bill-update template parameters: bill number, amount to pay, amount held."""
+    pv = d["payment_voucher"]
+    return [_bill_no(d), _rs(pv["amount"]), _rs(pv.get("withheld") or 0)]
+
+
+def _bill_no(d: dict) -> str:
+    """The bill number, or '-' when the bill has none (never the word None)."""
+    no = (d.get("invoice") or {}).get("no")
+    return str(no).strip() if no not in (None, "") and str(no).strip() else "-"
+
+
+def _case_decision(case: Path) -> dict | None:
+    try:
+        return json.loads((case / "out" / "result.json").read_text(encoding="utf-8"))["decision"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def _queue_add(case: Path, phone: str, role: str, texts: list[tuple[str, str]]) -> None:
+    """Keep the full texts in the case's queue until the contact writes again. A text already waiting is not
+    added twice. A Hindi or Tamil text goes in front of a waiting English copy."""
+    with _lock:
+        st = _state(case)
+        q = st.setdefault("queue", [])
+        for text, kind in texts:
+            if any(e["kind"] == kind and e["text"] == text and e["status"] == "waiting" for e in q):
+                continue
+            entry = {"to": phone, "role": role, "kind": kind, "text": text, "at": _now(), "status": "waiting"}
+            at = next((i for i, e in enumerate(q) if kind == "final" and e["kind"] == "final_en" and e["status"] == "waiting"), len(q))
+            q.insert(at, entry)
+        _save(case, st)
+
+
+def _late_path(phone: str, role: str, case: Path, texts: list[tuple[str, str]],
+               template: tuple[str, str, list[str]] | None) -> dict:
+    """Queue the full texts and send the template that says a message is waiting. With template None (the case has
+    no decision to fill it from) the texts are only queued and no template is sent."""
+    _queue_add(case, phone, role, texts)
+    if template is None:
+        return {"status": "window_closed_no_template", "at": _now(), "queued": len(texts),
+                "note": "the 24-hour window is closed and there is nothing to fill a template with; the message waits"}
+    tkind, lang, params = template
+    rec = send_template(phone, tkind, lang, params, case, "notify_template" if texts[0][1] == "notify" else "final_template")
+    status = "template_sent" if rec["status"] == "sent" else rec["status"]
+    return {"status": status, "at": rec["at"], "id": rec.get("id"), "note": rec.get("note"), "error": rec.get("error"),
+            "queued": len(texts), "template": rec.get("template")}
+
+
+def send_or_queue(phone: str, role: str, supplier_id: str | None, texts: list[tuple[str, str]], case: Path,
+                  template: tuple[str, str, list[str]] | None, guard_context: str | None = None) -> dict:
+    """Send the texts as free text, or take the late path (queue + template) when the window is known or found to
+    be closed. texts: [(text, kind), ...], the English copy last; it goes out only after the first text was sent.
+    Inside the window this sends exactly what it always did, and returns the first text's record. When guard_context is
+    given, the first text is guarded before it is sent or queued, so a queued text has passed the guard too."""
+    closed = _window_closed_hint(role, supplier_id)
+    if closed and guard_context is not None:
+        from .reply import guard
+        g = guard(texts[0][0], guard_context)
+        if not g["ok"]:
+            rec = {"dir": "out", "at": _now(), "to": role, "kind": texts[0][1], "text": texts[0][0], "guard": g["verdict"],
+                   "status": "blocked_by_guard"}
+            _log(case, rec)
+            return rec
+    if not closed:
+        first = send_text(phone, texts[0][0], case, texts[0][1], guard_context)
+        if first["status"] != "window_closed":
+            if first["status"] == "sent":
+                for text, kind in texts[1:]:
+                    send_text(phone, text, case, kind)
+            return first
+    return _late_path(phone, role, case, texts, template)
+
+
+def _late_fallback(case: Path, m: dict) -> None:
+    """A message that a status webhook reported as refused (window closed): queue its text and send the template.
+    Called after the lock is released; each message is handled once (fallback_done is set by _status_update)."""
+    with _lock:
+        st = _state(case)
+        kind, text = m.get("kind"), m.get("text")
+        role = "owner" if m.get("to") == "owner" else "supplier"
+        phone = owner_phone() if role == "owner" else supplier_phone(st.get("supplier_id", ""))
+        if not phone or kind not in LATE_KINDS:
+            return
+        if text:
+            _queue_add(case, phone, role, [(text, kind)])
+        d = _case_decision(case)
+        if role == "owner":
+            send_template(phone, "owner_update", "en", _owner_params(case, d, _status_words(d) if d else "question open"),
+                          case, "notify_template")
+            return
+        # one bill-update template per approval: skip it when a final_template already follows the last final
+        msgs = st.get("messages", [])
+        last_final = max((i for i, x in enumerate(msgs) if x.get("kind") == "final"), default=-1)
+        if any(x.get("kind") == "final_template" for x in msgs[last_final + 1:]) or not d:
+            return
+        lang = _lang(_suppliers().get(st.get("supplier_id"), {}).get("language"))
+        send_template(phone, "bill_update", lang, _bill_params(d), case, "final_template")
+
+
+def _owner_params(case: Path, d: dict | None, words: str) -> list[str]:
+    """Owner-update template parameters: supplier name, bill number, short status."""
+    sup = _suppliers().get(_state(case).get("supplier_id"), {})
+    return [((d or {}).get("supplier") or {}).get("name") or sup.get("name", ""), _bill_no(d) if d else "-", words]
+
+
+def notify_owner(case: Path, text: str, status_words: str) -> dict | None:
+    """Tell the shop owner something about a bill. Inside the window it is the free text, as always; when the owner's
+    window is closed it is queued for the owner's next message and the owner-update template goes out instead
+    (supplier name, bill number, status_words: 'hold Rs X', 'pay Rs X' or 'question open'). None without an owner number."""
+    op = owner_phone()
+    if not op:
+        return None
+    template = ("owner_update", "en", _owner_params(case, _case_decision(case), status_words))
+    return send_or_queue(op, "owner", None, [(text, "notify")], case, template, "Message to the shop owner on WhatsApp.")
+
+
+def _flush_queue(phone: str) -> None:
+    """Send the texts waiting for this contact, oldest case first and in queue order (Hindi or Tamil, then English),
+    as free text. Each text goes out once: its entry changes from 'waiting' under the lock. A final text whose
+    approval was withdrawn is dropped. A refused or failed send keeps the text waiting and stops this contact's flush,
+    so the order is kept. Called from handle, which runs on the single worker thread."""
+    with _lock:
+        for case in wa_cases():
+            while True:
+                st = _state(case)
+                i = next((k for k, e in enumerate(st.get("queue", [])) if e.get("status") == "waiting"
+                          and _digits(e.get("to", "")) == phone), None)
+                if i is None:
+                    break
+                e = st["queue"][i]
+                if e["kind"] in ("final", "final_en") and not (case / "out" / "approval.json").exists():
+                    e.update(status="dropped", note="approval withdrawn", dropped_at=_now())
+                    _save(case, st)
+                    continue
+                rec = send_text(phone, e["text"], case, e["kind"])
+                st = _state(case)  # send_text logged the message; work on the fresh copy
+                e = st["queue"][i]
+                if rec["status"] == "sent":
+                    e.update(status="sent_from_queue", sent_at=rec["at"])
+                    for m in reversed(st["messages"]):
+                        if m.get("kind") == e["kind"] and m.get("id") == rec.get("id") and m.get("at") == rec["at"]:
+                            m["status"] = "sent_from_queue"
+                            break
+                    _save(case, st)
+                    continue
+                e.update(last_refusal=rec["at"], last_refusal_status=rec["status"])
+                _save(case, st)
+                return
 
 
 # ---------------------------------------------------------------- case state (cases/<id>/wa.json)
@@ -327,6 +625,7 @@ def handle(msg: dict) -> None:
     if not who:
         _log(None, {**entry, "note": "number not in WA_CONTACTS; ignored"})
         return
+    _flush_queue(sender)  # texts that waited for this contact go out first (24-hour window), then the message is handled
     if cfg().get("WA_CAPTURE_DIR") and msg.get("type") == "audio":
         return _capture(sender, msg, entry)
     if who == "owner" and msg.get("type") == "text":  # "ok", "thanks": never a new bill; keep it in the latest log
@@ -486,10 +785,9 @@ def _readback_answer(case: Path, msg: dict, entry: dict) -> None:
         send_text(sender, "धन्यवाद, सौदा नोट कर लिया।", case, "ack", "Reply to our supplier on WhatsApp.")
     elif res["status"] in ("disputed", "partly_confirmed"):
         send_text(sender, "धन्यवाद, आपका जवाब नोट कर लिया। दुकानदार इसे देखकर तय करेंगे।", case, "ack", "Reply to our supplier on WhatsApp.")
-        if (op := owner_phone()):
-            says = ", ".join(f"Rs {v:g}" for v in res["supplier_says"]) or "no"
-            send_text(op, f"Billkul: {_suppliers()[st['supplier_id']]['name']} replied to the read-back of the deal: {says}. "
-                          f"Not used on its own; you decide when the bill is checked.", case, "notify", "Message to the shop owner on WhatsApp.")
+        says = ", ".join(f"Rs {v:g}" for v in res["supplier_says"]) or "no"
+        notify_owner(case, f"Billkul: {_suppliers()[st['supplier_id']]['name']} replied to the read-back of the deal: {says}. "
+                           f"Not used on its own; you decide when the bill is checked.", "question open")
     elif tries < 2:
         send_text(sender, "माफ़ कीजिए, जवाब साफ़ नहीं हुआ। सही है तो 'हाँ' लिखें, नहीं तो सही संख्या लिखें।", case, "ack",
                   "Reply to our supplier on WhatsApp.")
@@ -534,9 +832,8 @@ def _run_case(case: Path) -> None:
         r = run(case)
     except Exception as e:  # noqa: BLE001
         _set(case, state="error", error=f"{type(e).__name__}: {str(e)[:300]}")
-        if (op := owner_phone()):
-            send_text(op, f"Billkul could not check the bill in {case.name}: {type(e).__name__}. Open the approval screen.",
-                      case, "notify", "Message to the shop owner on WhatsApp.")
+        notify_owner(case, f"Billkul could not check the bill in {case.name}: {type(e).__name__}. Open the approval screen.",
+                     "question open")
         traceback.print_exc()
         return
     r = _apply_readback(case, r)
@@ -546,9 +843,8 @@ def _run_case(case: Path) -> None:
     if _state(case).get("state") != "waiting_supplier":
         _set(case, state="ready")
     d = r["decision"]
-    if (op := owner_phone()):
-        send_text(op, f"Billkul: {d['supplier']['name']} bill {d['invoice']['no']} checked. {_status_line(d)} Open the approval screen to approve.",
-                  case, "notify", "Message to the shop owner on WhatsApp.")
+    notify_owner(case, f"Billkul: {d['supplier']['name']} bill {d['invoice']['no']} checked. {_status_line(d)} Open the approval screen to approve.",
+                 _status_words(d))
 
 
 def ask_supplier(case: Path, result: dict) -> None:
@@ -667,10 +963,9 @@ def _answer_from_supplier(case: Path, msg: dict, entry: dict) -> None:
     ask_supplier(case, r)
     if _state(case).get("state") != "waiting_supplier":
         _set(case, state="ready")
-    if (op := owner_phone()):
-        d = r["decision"]
-        send_text(op, f"Billkul: {d['supplier']['name']} answered: Rs {parsed['value']}. Bill {d['invoice']['no']} checked again. {_status_line(d)} Open the approval screen to approve.",
-                  case, "notify", "Message to the shop owner on WhatsApp.")
+    d = r["decision"]
+    notify_owner(case, f"Billkul: {d['supplier']['name']} answered: Rs {parsed['value']}. Bill {d['invoice']['no']} checked again. {_status_line(d)} Open the approval screen to approve.",
+                 _status_words(d))
 
 
 def on_approved(case: Path, result: dict) -> dict | None:
@@ -690,18 +985,26 @@ def on_approved(case: Path, result: dict) -> dict | None:
     # and the message went out twice. The check and the send now happen under one lock.
     with _lock:
         st = _state(case)
-        if any(m.get("kind") == "final" and m.get("status") == "sent" and m.get("text") == rep["text_hi"] for m in st.get("messages", [])):
+        done = ("sent", "sent_from_queue")
+        if (any(m.get("kind") == "final" and m.get("status") in done and m.get("text") == rep["text_hi"] for m in st.get("messages", []))
+                or any(e.get("kind") == "final" and e.get("text") == rep["text_hi"] and e.get("status") in ("waiting",) + done
+                       for e in st.get("queue", []))):  # sent, sent from the queue, or queued with its template
             return {"status": "already_sent", "note": "this exact message was already sent; not sent twice"}
-        rec = send_text(phone, rep["text_hi"], case, "final")
-        if rec["status"] == "sent":
-            if rep.get("text_en"):
-                send_text(phone, rep["text_en"], case, "final_en")  # the guarded English draft, as its own message
+        texts = [(rep["text_hi"], "final")] + ([(rep["text_en"], "final_en")] if rep.get("text_en") else [])
+        d = result.get("decision") or _case_decision(case)
+        lang = _lang(((d or {}).get("supplier") or {}).get("language") or _suppliers().get(st["supplier_id"], {}).get("language"))
+        template = ("bill_update", lang, _bill_params(d)) if d else None  # no decision: queue only, no empty template
+        rec = send_or_queue(phone, "supplier", st["supplier_id"], texts, case, template)
+        if rec["status"] in ("sent", "template_sent", "window_closed_no_template"):
             _set(case, state="done")
         return rec
 
 
-def _status_update(s: dict) -> None:
-    """Delivery receipts (sent / delivered / read / failed) for messages we sent."""
+def _status_update(s: dict) -> list[tuple[Path, dict]]:
+    """Delivery receipts (sent / delivered / read / failed) for messages we sent. A refusal because the 24-hour
+    window is closed sets the message to window_closed. It returns the (case, message) of a late message that
+    was not handled before, to act on after the lock is released."""
+    late: list[tuple[Path, dict]] = []
     with _lock:
         for case in wa_cases():
             st = _state(case)
@@ -710,8 +1013,15 @@ def _status_update(s: dict) -> None:
                     m["delivery"] = s.get("status")
                     if s.get("errors"):
                         m["delivery_error"] = str(s["errors"])[:300]
+                    refused = (s.get("status") == "failed" or provider() == "twilio") and _is_late_refusal(s.get("errors"))
+                    if refused and not m.get("fallback_done"):
+                        m["status"] = "window_closed"
+                        m["fallback_done"] = True
+                        if m.get("kind") in LATE_KINDS:
+                            late.append((case, dict(m)))
                     _save(case, st)
-                    return
+                    return late
+    return late
 
 
 def _worker() -> None:
@@ -721,7 +1031,8 @@ def _worker() -> None:
             if item["kind"] == "message":
                 handle(item["msg"])
             else:
-                _status_update(item["status"])
+                for case, m in _status_update(item["status"]):  # after _lock is released
+                    _late_fallback(case, m)
         except Exception:  # noqa: BLE001
             traceback.print_exc()
 

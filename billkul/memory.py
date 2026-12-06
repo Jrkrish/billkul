@@ -217,14 +217,30 @@ def record_approval(case_id: str, decision: dict, voucher_no: str | None, approv
 
 
 def undo_notice(removed: dict) -> dict | None:
-    """What an Undo could not take back: a WhatsApp message already sent, or a debit note already in Tally."""
-    sent = ((removed.get("whatsapp") or {}).get("status")) in ("sent", "already_sent")
+    """What an Undo could not take back: a WhatsApp message already sent, or a debit note already in Tally.
+    A template that told the supplier a message is waiting counts as sent. removed["message_reached"] is True when
+    the case's WhatsApp log shows a final message that reached the supplier (see _final_reached)."""
+    sent = (((removed.get("whatsapp") or {}).get("status")) in ("sent", "already_sent", "sent_from_queue", "template_sent")
+            or bool(removed.get("message_reached")))
     tally = bool((removed.get("tally") or {}).get("ok"))
     if not (sent or tally):
         return None
     return {"message_sent": sent, "tally_posted": tally,
             "tally_voucher": (removed.get("voucher_no") or None) if tally else None,
             "undone_at": dt.datetime.now().isoformat(timespec="seconds")}
+
+
+def _final_reached(case: Path) -> bool:
+    """True when the case's WhatsApp log (wa.json) shows the final message, or the template that announces it,
+    reached the supplier: a final or its English copy that was sent or sent from the queue, or a final_template sent."""
+    try:
+        wa = json.loads((Path(case) / "wa.json").read_text(encoding="utf-8"))
+        msgs = wa.get("messages") or []
+    except (OSError, ValueError, AttributeError):
+        return False
+    return any(isinstance(m, dict) and (
+        (m.get("kind") in ("final", "final_en") and m.get("status") in ("sent", "already_sent", "sent_from_queue"))
+        or (m.get("kind") == "final_template" and m.get("status") == "sent")) for m in msgs)
 
 
 def withdraw(case: Path) -> dict | None:
@@ -255,7 +271,7 @@ def withdraw(case: Path) -> dict | None:
                 voucher = json.loads((case / "out" / "debit_note.json").read_text(encoding="utf-8")).get("voucher_no")
             except (OSError, ValueError, AttributeError):
                 pass
-        notice = undo_notice({**removed, "voucher_no": voucher})
+        notice = undo_notice({**removed, "voucher_no": voucher, "message_reached": _final_reached(case)})
         if notice:
             _write_atomic(case / "out" / "undo_notice.json", json.dumps(notice, ensure_ascii=False, indent=2))
         return removed

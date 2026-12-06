@@ -185,7 +185,7 @@ Each stage scored on its own, item matching layer by layer, voice set D, the ear
 ## Live on WhatsApp
 The whole loop has run on real WhatsApp (Meta Cloud API test number, the developer's phone playing the supplier): a Hinglish voice note, a handwritten challan photo and the bill PDF in; Hindi receipts at once; the bill checked (**hold ₹100, pay ₹2,550**); a person approved; the Hindi credit-note request arrived on the phone. On 2 Dec it took three attempts: speech-to-text misheard the first two, a person caught both before approval, and both faults are now fixed and covered by tests. Reading the deal back to the supplier is built and tested, and off by default.
 
-What going live found, the tests, and the read-back: [docs/LIVE_RUNS.md](docs/LIVE_RUNS.md). Setup: [docs/WHATSAPP_SETUP.md](docs/WHATSAPP_SETUP.md).
+What going live found, the tests, and the read-back: [docs/LIVE_RUNS.md](docs/LIVE_RUNS.md). Setup: [docs/WHATSAPP_SETUP.md](docs/WHATSAPP_SETUP.md). Messages after WhatsApp's 24-hour window go out as an approved template, the full message on the next reply: [docs/TEMPLATES.md](docs/TEMPLATES.md).
 
 ## Run it
 Needs [uv](https://docs.astral.sh/uv/) and an SIE Serverless key ([console.superlinked.com](https://console.superlinked.com)).

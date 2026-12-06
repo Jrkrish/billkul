@@ -309,3 +309,12 @@ c8da6f5eed7ee4109cbd6c99aefce652be39ad59ef78f9beb7e03ff95735006d *tests/memory_k
 c1e6a0bddbe0142e02b296ae0d31186776fc19322630c9226e19a4cea292c9e2 *tests/test_memory.py
 799c2181fe7c65cde56cbbc958e796d95330837fccf29d1db9f199efe2aafc98 *tests/test_memory_props.py
 92a8fa85f6a95890cd162d545751c031ebfdd319dfae5ed275058a94d7f9bfca *tests/test_compare_decisions.py
+# 6 Dec 2026: WhatsApp 24-hour window fallback, on branch window-fallback (from approved-memory b3a5dfd; main unchanged). A late money message or owner notification (Meta 131047 / Twilio 63016, in the send response or a status webhook, or Billkul's own log showing 23 h 50 min of silence) goes out as one approved utility template; the full Hindi/Tamil and English texts wait in the case queue and are sent on that contact's next message (once, in order; dropped if the approval was withdrawn). No template set up: nothing sent, the screen says so. The approval screen reads the live message log. Inside the window the texts are unchanged. Gate: 0 differences across 810 decisions and 106 all_sets rows against the 5 Dec before-snapshot, 0 fresh model calls. 170 offline tests OK; wa_e2e Meta and Twilio PASS in 3 of 3 rounds after the unit suite. Not checked live: where 131047 arrives on this account, and template approval on the test number (docs/TEMPLATES.md).
+5a883071527117a361630cb70d939062eba60fcdb645e87ced91e33c5edcacbe *billkul/whatsapp.py
+5c42d8d53cd102e16040899726a4dd62dd16fe7ef9e074c241d6cee0dcee84c2 *billkul/memory.py
+2e41aa4463fd3607ce3f9f0c7bd8082015533831dc9e63b39b94e1e805dcb2b0 *billkul/server.py
+a99bcb759de747aaf28fe6e0ea4a41948fd9e94d6d97af3da743d131d80b0be7 *web/index.html
+9246b243fe35eb0e9bb608e7333fb37e4341333efcbe44095bf63816b536575a *tests/test_window.py
+e733d6b3e153095bbec8d8e8e8611f597cc914b3f0eb59726c6927048ac5fcf4 *tests/test_window_send.py
+d4b0b64b30a5249bccf63a5fb460f1d598c6b01580a9f8ad7e3f72e37b022715 *tests/test_window_queue.py
+48c3210ed204822b09473cfce9fb8b6428169c416b13619a80737f4087bcd712 *tests/test_window_owner.py
