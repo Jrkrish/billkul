@@ -1,0 +1,21 @@
+{
+  "case": "case02",
+  "seconds": 30.0,
+  "status": "pay",
+  "reply": "waiting_for_approval",
+  "calls": 17,
+  "fresh": 17,
+  "seconds_by_step": {
+    "read agreement | openai/whisper-large-v3-turbo": 12.5,
+    "extract agreement | Qwen/Qwen3.8-27B-FP8": 5.4,
+    "reply | Qwen/Qwen3.8-27B-FP8": 3.4,
+    "catalogue index (one time) | BAAI/bge-m3": 3.2,
+    "read invoice | docling": 2.8,
+    "read challan | lightonai/LightOnOCR-3-4B": 2.7,
+    "extract challan | Qwen/Qwen3.8-27B-FP8": 2.7,
+    "reply | tencent/Hy-MT2-1.8B": 1.6,
+    "match + decide | Qwen/Qwen3-Reranker-4B": 1.3,
+    "match + decide | BAAI/bge-m3": 1.2,
+    "reply | Qwen/Qwen3Guard-Gen-4B": 1.0
+  }
+}

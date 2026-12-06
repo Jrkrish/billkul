@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Billkul: check the supplier's bill before you pay. A voice note, a handwritten challan and a bill PDF go in; pay, hold or ask comes out.">
+  <defs>
+    <pattern id="ruled" width="1280" height="34" patternUnits="userSpaceOnUse">
+      <rect width="1280" height="34" fill="#f7f2e4"/>
+      <rect y="33" width="1280" height="1" fill="#c9d3e2" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="300" rx="18" fill="url(#ruled)"/>
+  <rect x="92" y="0" width="2" height="300" fill="#c8473b" opacity="0.8"/>
+  <text x="130" y="118" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" fill="#1d2433" letter-spacing="-2">Billkul</text>
+  <rect x="134" y="138" width="300" height="5" fill="#9e2a1d"/>
+  <text x="130" y="190" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#4a5060">Check the supplier's bill before you pay.</text>
+  <g font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">
+    <rect x="130" y="222" width="150" height="44" rx="10" fill="#ffffff" stroke="#9fb0c9"/>
+    <text x="205" y="251" text-anchor="middle" fill="#1d2433">Voice note</text>
+    <rect x="292" y="222" width="236" height="44" rx="10" fill="#ffffff" stroke="#9fb0c9"/>
+    <text x="410" y="251" text-anchor="middle" fill="#1d2433">Handwritten challan</text>
+    <rect x="540" y="222" width="120" height="44" rx="10" fill="#ffffff" stroke="#9fb0c9"/>
+    <text x="600" y="251" text-anchor="middle" fill="#1d2433">Bill PDF</text>
+    <text x="690" y="252" text-anchor="middle" fill="#4a5060" font-size="28">→</text>
+    <rect x="722" y="222" width="230" height="44" rx="10" fill="#1d2433"/>
+    <text x="837" y="251" text-anchor="middle" fill="#ffffff">Pay · Hold · Ask</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" fill="#1d2433">
+    <rect x="1000" y="56" width="236" height="176" rx="14" fill="#ffffff" stroke="#d8cfb6"/>
+    <text x="1024" y="98" font-weight="800" fill="#1f4e8c">8 SIE models</text>
+    <text x="1024" y="124" fill="#4a5060">do the reading</text>
+    <text x="1024" y="162" font-weight="800" fill="#2f6b3a">Python decides</text>
+    <text x="1024" y="188" fill="#4a5060">every rupee</text>
+    <text x="1024" y="222" font-weight="800" fill="#9e2a1d">A person approves</text>
+  </g>
+</svg>

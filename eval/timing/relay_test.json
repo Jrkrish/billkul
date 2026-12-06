@@ -1,0 +1,42 @@
+[
+  {
+    "model": "whisper (voice notes)",
+    "ok": true,
+    "seconds": 1.6
+  },
+  {
+    "model": "LightOnOCR (challan photos)",
+    "ok": true,
+    "seconds": 0.6
+  },
+  {
+    "model": "docling (bill PDFs)",
+    "ok": true,
+    "seconds": 1.7
+  },
+  {
+    "model": "bge-m3 (matching)",
+    "ok": true,
+    "seconds": 0.4
+  },
+  {
+    "model": "Qwen3-Reranker-4B (matching)",
+    "ok": true,
+    "seconds": 0.4
+  },
+  {
+    "model": "Qwen3.8-27B-FP8 (terms, Hindi)",
+    "ok": true,
+    "seconds": 0.5
+  },
+  {
+    "model": "Hy-MT2-1.8B (check-back translation)",
+    "ok": true,
+    "seconds": 0.5
+  },
+  {
+    "model": "Qwen3Guard (every outgoing message)",
+    "ok": true,
+    "seconds": 0.5
+  }
+]
