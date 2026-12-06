@@ -178,12 +178,12 @@ Following Superlinked's own advice: plain code does the lookups and sums, small 
 ```mermaid
 stateDiagram-v2
     [*] --> collecting: first paper arrives
-    collecting --> checking: deal, challan and bill are all in
-    checking --> waiting_supplier: a question only the supplier can answer
-    checking --> ready: decided; waits for the owner
-    waiting_supplier --> checking: the supplier answers
-    ready --> done: owner approves; message sent, debit note posted to Tally
-    checking --> error: a step failed; the owner is told
+    collecting --> checking: deal and challan and bill are all in
+    checking --> waiting_supplier: question for the supplier
+    checking --> ready: decided and waiting for the owner
+    waiting_supplier --> checking: supplier answers
+    ready --> done: owner approves then the message goes out and the debit note posts to Tally
+    checking --> error: a step failed and the owner is told
 ```
 
 **Models on Superlinked SIE** (every call goes through `billkul/sie.py`; each bill's "How Billkul checked this" panel lists every call with its time and credits):
@@ -340,13 +340,13 @@ billkul/
 
 - [x] Full loop live on real WhatsApp (Meta Cloud API; Twilio tested against a fake)
 - [x] Approved debit note posted into TallyPrime
-- [x] Replies to Tamil suppliers
+- [x] Multilingual replies to suppliers (Hindi, Tamil, then an English copy)
 - [x] Approved bills feed the next bill's purchase history; a repeated bill number is flagged
 - [x] After the 24-hour window: template, then the queued message (templates still to be created in WhatsApp Manager)
 - [x] Background warming of the slow models
 - [ ] Time background warming on a live bill
 - [ ] A fluent Hindi speaker reviews the supplier messages
-- [ ] Tamil voice and chat input
+- [ ] Multilingual voice and chat input beyond Hindi and Hinglish
 - [ ] A read-only Tally reader for purchase history
 - [ ] A red-team table for the guard model
 - [ ] A pilot with 3 to 5 distributors through a CA (planned for January)
