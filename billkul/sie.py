@@ -2,6 +2,7 @@
 
 The key is read from BILLKUL_ENV, ./.env, or ../toolkit/.env. It is never printed or logged.
 Errors are never cached.
+SIE_REMOTE=forbid keeps every model call on Superlinked's own capacity (no relay partner); cold starts then wait instead.
 """
 from __future__ import annotations
 
@@ -40,7 +41,11 @@ def client() -> SIEClient:
         base = os.environ.get("SIE_BASE_URL", "").strip() or None
         if not key and not base:
             raise RuntimeError("SIE_API_KEY missing")
-        _local.c = SIEClient(api_key=key, base_url=base, timeout_s=180)
+        remote = os.environ.get("SIE_REMOTE", "").strip()
+        if remote:
+            _local.c = SIEClient(api_key=key, base_url=base, timeout_s=180, remote=remote)
+        else:
+            _local.c = SIEClient(api_key=key, base_url=base, timeout_s=180)
     return _local.c
 
 
