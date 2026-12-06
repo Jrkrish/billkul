@@ -1,0 +1,26 @@
+[
+  {
+    "step": "rerank",
+    "model": "tencent/R3-rerank-0.6b",
+    "seconds": 1.1,
+    "when": "2026-12-06T22:33:45"
+  },
+  {
+    "step": "rerank",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "seconds": 1.2,
+    "when": "2026-12-06T22:33:45"
+  },
+  {
+    "step": "extract",
+    "model": "Qwen/Qwen3.5-4B",
+    "seconds": 1.7,
+    "when": "2026-12-06T22:33:46"
+  },
+  {
+    "step": "ocr",
+    "model": "lightonai/LightOnOCR-2-1B",
+    "seconds": 163.3,
+    "when": "2026-12-06T22:36:27"
+  }
+]

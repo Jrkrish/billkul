@@ -1,0 +1,1659 @@
+{
+  "set": "C",
+  "step": "none",
+  "model": "none",
+  "fresh": false,
+  "started": "2026-12-06T22:33:18",
+  "seconds": 3.7,
+  "rows": [
+    {
+      "id": "c01",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 84.0,
+        "why": "Maggi settled at 415 after 425/410/418 but billed at 418; claim 25 x 3 + 12% GST = 84.00."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 84.0,
+        "questions": [
+          {
+            "id": "match:billed:MAGGI MSL NDL 12*70G",
+            "text": "Is 'MAGGI MSL NDL 12*70G' (billed) the same as Maggi 2-Minute Masala Noodles 70g (pack of 12)? (confidence 0.512)"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": true,
+      "first_break": "decision rule",
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-MAG-12",
+          "want": [
+            25,
+            415
+          ],
+          "got": [
+            25.0,
+            415
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-TSL-1K",
+          "want": [
+            10,
+            262
+          ],
+          "got": [
+            10,
+            262
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-MAG-12",
+          "want": 25,
+          "got": 25,
+          "ok": true
+        },
+        {
+          "sku": "SKU-TSL-1K",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "MAGGI MSL NDL 12*70G",
+          "want": "SKU-MAG-12",
+          "got": "SKU-MAG-12",
+          "ok": true
+        },
+        {
+          "desc": "TATA SALT 1KG",
+          "want": "SKU-TSL-1K",
+          "got": "SKU-TSL-1K",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 1900.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 236.0,
+        "BAAI/bge-m3": 1560.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c02",
+      "kind": "text",
+      "expected": {
+        "status": "needs_answer",
+        "withheld": null,
+        "why": "Patanjali Dant Kanti (2 x 1150) is not in the catalogue, so a person must confirm it before paying the 33984.00 bill."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "match:agreed:patanjali dant kanti",
+            "text": "Is 'patanjali dant kanti' (agreed) the same as Pepsodent Germicheck 150g? (confidence 0.538)"
+          },
+          {
+            "id": "new_item:PTJL DANT KANTI 200G",
+            "text": "'PTJL DANT KANTI 200G' on the bill (2 x Rs 1150) is not in our catalogue (no match). Accept this line or reject it?"
+          }
+        ]
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "first_break": "deal reading",
+      "broke": [
+        "deal: None want [2, 1150] got None"
+      ],
+      "deal": [
+        {
+          "sku": "SKU-CLG-200",
+          "want": [
+            5,
+            2340
+          ],
+          "got": [
+            5,
+            2340
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-LUX-150",
+          "want": [
+            10,
+            1480
+          ],
+          "got": [
+            10,
+            1480
+          ],
+          "ok": true
+        },
+        {
+          "sku": null,
+          "want": [
+            2,
+            1150
+          ],
+          "got": null,
+          "ok": false
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-CLG-200",
+          "want": 5,
+          "got": 5,
+          "ok": true
+        },
+        {
+          "sku": "SKU-LUX-150",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "COLGATE ST 200G",
+          "want": "SKU-CLG-200",
+          "got": "SKU-CLG-200",
+          "ok": true
+        },
+        {
+          "desc": "LUX SOAP 150G",
+          "want": "SKU-LUX-150",
+          "got": "SKU-LUX-150",
+          "ok": true
+        },
+        {
+          "desc": "PTJL DANT KANTI 200G",
+          "want": "no match",
+          "got": "no match",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 401.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 18.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 266.0,
+        "BAAI/bge-m3": 9.0,
+        "Qwen/Qwen3-Reranker-4B": 68.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c03",
+      "kind": "text",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "why": "Last-time Fortune tin rate in the 30 days before 08-12 is only 2190 (18-11), which matches the bill; 8 x 2190 + 5 x 1720 + 5% GST = 27426.00, nothing to claim."
+      },
+      "real": {
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-FOR-15L",
+          "want": [
+            8,
+            "same_as_last_time"
+          ],
+          "got": [
+            8,
+            "same_as_last_time"
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-DHR-1L",
+          "want": [
+            5,
+            1720
+          ],
+          "got": [
+            5,
+            1720
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 21,
+          "got": 21,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-FOR-15L",
+          "want": 8,
+          "got": 8,
+          "ok": true
+        },
+        {
+          "sku": "SKU-DHR-1L",
+          "want": 5,
+          "got": 5,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "FORTUNE SOYA 15L TIN (SOY)",
+          "want": "SKU-FOR-15L",
+          "got": "SKU-FOR-15L",
+          "ok": true
+        },
+        {
+          "desc": "DHARA KG MUSTARD 1LTR",
+          "want": "SKU-DHR-1L",
+          "got": "SKU-DHR-1L",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 2102.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 438.0,
+        "BAAI/bge-m3": 1560.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c04",
+      "kind": "text",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "why": "Qty and rates match chat and challan: 20 x 480 + 25 x 455 + 12% GST = 23492.00, pay in full."
+      },
+      "real": {
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-KUR-90",
+          "want": [
+            20,
+            480
+          ],
+          "got": [
+            20,
+            480
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-LAY-50",
+          "want": [
+            25,
+            455
+          ],
+          "got": [
+            25.0,
+            455
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 15,
+          "got": 15,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-KUR-90",
+          "want": 20,
+          "got": 20,
+          "ok": true
+        },
+        {
+          "sku": "SKU-LAY-50",
+          "want": 25,
+          "got": 25,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "KURKURE MM 90G",
+          "want": "SKU-KUR-90",
+          "got": "SKU-KUR-90",
+          "ok": true
+        },
+        {
+          "desc": "LAYS CLSC SLTD 50G",
+          "want": "SKU-LAY-50",
+          "got": "SKU-LAY-50",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 2043.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 15.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 386.0,
+        "BAAI/bge-m3": 1560.0,
+        "Qwen/Qwen3-Reranker-4B": 42.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c05",
+      "kind": "text",
+      "expected": {
+        "status": "needs_answer",
+        "withheld": null,
+        "why": "Sugar rate was left to be told later, so the billed 2080 per bori must be confirmed by a person before paying the 16386.00 bill."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 400.0,
+        "questions": [
+          {
+            "id": "rate_later:SKU-SGR-50K",
+            "text": "Rate for Sugar (M-30) 50kg bag was 'to be told later'. Bill says Rs 2080. Accept this rate?"
+          }
+        ]
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "first_break": "deal reading",
+      "broke": [
+        "deal terms: freight_by want buyer got supplier"
+      ],
+      "deal": [
+        {
+          "sku": "SKU-SGR-50K",
+          "want": [
+            4,
+            "to_be_told_later"
+          ],
+          "got": [
+            4,
+            "to_be_told_later"
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-TDL-1K",
+          "want": [
+            5,
+            1450
+          ],
+          "got": [
+            5,
+            1450
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "buyer",
+          "got": "supplier",
+          "ok": false
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-SGR-50K",
+          "want": 4,
+          "got": 4,
+          "ok": true
+        },
+        {
+          "sku": "SKU-TDL-1K",
+          "want": 5,
+          "got": 5,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "SUGAR M30 50KG",
+          "want": "SKU-SGR-50K",
+          "got": "SKU-SGR-50K",
+          "ok": true
+        },
+        {
+          "desc": "TATA SMPN TOOR 1KG",
+          "want": "SKU-TDL-1K",
+          "got": "SKU-TDL-1K",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 478.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 368.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c06",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 4851.0,
+        "why": "Red Label billed 6 peti but challan shows 5 received; claim 1 x 4620 + 5% GST = 4851.00."
+      },
+      "real": {
+        "status": "hold_and_claim",
+        "withheld": 4851.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-RLB-1K",
+          "want": [
+            6,
+            4620
+          ],
+          "got": [
+            6.0,
+            4620
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-TTG-1K",
+          "want": [
+            4,
+            5180
+          ],
+          "got": [
+            4,
+            5180
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 21,
+          "got": 21,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-RLB-1K",
+          "want": 5,
+          "got": 5,
+          "ok": true
+        },
+        {
+          "sku": "SKU-TTG-1K",
+          "want": 4,
+          "got": 4,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "RED LBL TEA 1KG",
+          "want": "SKU-RLB-1K",
+          "got": "SKU-RLB-1K",
+          "ok": true
+        },
+        {
+          "desc": "TATA TEA GOLD 1KG",
+          "want": "SKU-TTG-1K",
+          "got": "SKU-TTG-1K",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 338.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 18.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 230.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 44.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c07",
+      "kind": "text",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "why": "Clinic Plus billed 31.40 vs agreed 31, only 0.40 over (within 0.50 tolerance); 100 x 31.40 + 15 x 1240 + 18% GST = 25653.20, pay in full."
+      },
+      "real": {
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-CLN-RD",
+          "want": [
+            100,
+            31
+          ],
+          "got": [
+            100,
+            31
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-LFB-125",
+          "want": [
+            15,
+            1240
+          ],
+          "got": [
+            15,
+            1240
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 10,
+          "got": 10,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-CLN-RD",
+          "want": 100,
+          "got": 100,
+          "ok": true
+        },
+        {
+          "sku": "SKU-LFB-125",
+          "want": 15,
+          "got": 15,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "CLINIC PLUS SCH 16S",
+          "want": "SKU-CLN-RD",
+          "got": "SKU-CLN-RD",
+          "ok": true
+        },
+        {
+          "desc": "LIFEBUOY TOTAL 125G",
+          "want": "SKU-LFB-125",
+          "got": "SKU-LFB-125",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 476.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 370.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 44.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c08",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 2423.4,
+        "why": "Fortune billed 10 tin but 9 received: 1 x 2180 + 5% = 2289.00; Amul ghee billed 6520 vs agreed 6480: 3 x 40 + 12% = 134.40; total claim 2423.40."
+      },
+      "real": {
+        "status": "hold_and_claim",
+        "withheld": 2423.4,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-FOR-15L",
+          "want": [
+            10,
+            2180
+          ],
+          "got": [
+            10,
+            2180
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-AML-1L",
+          "want": [
+            3,
+            6480
+          ],
+          "got": [
+            3,
+            6480
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 21,
+          "got": 21,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-FOR-15L",
+          "want": 9,
+          "got": 9,
+          "ok": true
+        },
+        {
+          "sku": "SKU-AML-1L",
+          "want": 3,
+          "got": 3,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "FORTUNE SOYA REF 15LTR TIN",
+          "want": "SKU-FOR-15L",
+          "got": "SKU-FOR-15L",
+          "ok": true
+        },
+        {
+          "desc": "AMUL GHEE 1L",
+          "want": "SKU-AML-1L",
+          "got": "SKU-AML-1L",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 486.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 18.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 376.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 46.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c09",
+      "kind": "text",
+      "expected": {
+        "status": "needs_answer",
+        "withheld": null,
+        "why": "Parle-G 100g (10 x 420) was delivered and billed but never ordered in the chat, so a person must decide before paying the 11902.50 bill."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "ordered:SKU-PGS-100",
+            "text": "Parle-G Biscuits 100g is on the bill but not in the agreement. Was it ordered?"
+          },
+          {
+            "id": "freight",
+            "text": "Rs 250 freight is on the bill; the deal didn't say who pays transport. Accept it?"
+          }
+        ]
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "first_break": "deal reading",
+      "broke": [
+        "deal terms: freight_by want buyer got not_mentioned"
+      ],
+      "deal": [
+        {
+          "sku": "SKU-BRT-GD",
+          "want": [
+            15,
+            205
+          ],
+          "got": [
+            15,
+            205
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-BRT-MRI",
+          "want": [
+            10,
+            260
+          ],
+          "got": [
+            10,
+            260
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "buyer",
+          "got": "not_mentioned",
+          "ok": false
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-BRT-GD",
+          "want": 15,
+          "got": 15,
+          "ok": true
+        },
+        {
+          "sku": "SKU-BRT-MRI",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        },
+        {
+          "sku": "SKU-PGS-100",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "BRIT GOODDAY CSHW 200G",
+          "want": "SKU-BRT-GD",
+          "got": "SKU-BRT-GD",
+          "ok": true
+        },
+        {
+          "desc": "BRIT MARIE GOLD 250G",
+          "want": "SKU-BRT-MRI",
+          "got": "SKU-BRT-MRI",
+          "ok": true
+        },
+        {
+          "desc": "PARLE G 100G",
+          "want": "SKU-PGS-100",
+          "got": "SKU-PGS-100",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 343.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 19.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 214.0,
+        "BAAI/bge-m3": 8.0,
+        "Qwen/Qwen3-Reranker-4B": 62.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c10",
+      "kind": "text",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "why": "30 x 245 + 10 x 485 at 0% GST = 12200.00 matches the deal; bill gives 21 days credit vs Khan's default 30 (chat silent), so flag shorter credit but pay."
+      },
+      "real": {
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": false,
+      "first_break": "deal reading",
+      "broke": [
+        "deal: SKU-AAS-5K want [30, 245] got [None, 245]",
+        "deal: SKU-AAS-10K want [10, 485] got [None, 485]"
+      ],
+      "deal": [
+        {
+          "sku": "SKU-AAS-5K",
+          "want": [
+            30,
+            245
+          ],
+          "got": [
+            null,
+            245
+          ],
+          "ok": false
+        },
+        {
+          "sku": "SKU-AAS-10K",
+          "want": [
+            10,
+            485
+          ],
+          "got": [
+            null,
+            485
+          ],
+          "ok": false
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-AAS-5K",
+          "want": 30,
+          "got": 30,
+          "ok": true
+        },
+        {
+          "sku": "SKU-AAS-10K",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "ASHIRVAD ATTA SC 5KG",
+          "want": "SKU-AAS-5K",
+          "got": "SKU-AAS-5K",
+          "ok": true
+        },
+        {
+          "desc": "AASHIRVAAD ATTA 10KG",
+          "want": "SKU-AAS-10K",
+          "got": "SKU-AAS-10K",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 341.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 17.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 230.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c11",
+      "kind": "text",
+      "expected": {
+        "status": "needs_answer",
+        "withheld": null,
+        "why": "'Pichli baar wala' Tata salt rate has two different rates in the 30 days before 03-12 (265 on 10-11, 255 scheme on 12-11), so a person must confirm the billed 265 before paying the 5632.60 bill."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "rate:SKU-TSL-1K",
+            "text": "'Rate same as last time' for Tata Salt Iodised 1kg: there were 2 different recent rates: ₹255 on 2026-11-12 (GT/2026/0995, scheme rate for 2 days only); ₹265 on 2026-11-10 (GT/2026/0988). Which one was meant?"
+          }
+        ]
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-TSL-1K",
+          "want": [
+            15,
+            "same_as_last_time"
+          ],
+          "got": [
+            15,
+            "same_as_last_time"
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-MAG-04",
+          "want": [
+            10,
+            148
+          ],
+          "got": [
+            10,
+            148
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 30,
+          "got": 30,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-TSL-1K",
+          "want": 15,
+          "got": 15,
+          "ok": true
+        },
+        {
+          "sku": "SKU-MAG-04",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "TATA SALT 1KG",
+          "want": "SKU-TSL-1K",
+          "got": "SKU-TSL-1K",
+          "ok": true
+        },
+        {
+          "desc": "MAGGI NDL 4X70G",
+          "want": "SKU-MAG-04",
+          "got": "SKU-MAG-04",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 470.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 360.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c12",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 3162.4,
+        "why": "Vim bar billed 10 peti but challan shows 8 received; claim 2 x 1340 + 18% GST = 3162.40."
+      },
+      "real": {
+        "status": "hold_and_claim",
+        "withheld": 3162.4,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-SRF-1K",
+          "want": [
+            12,
+            1180
+          ],
+          "got": [
+            12,
+            1180
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-VIM-BAR",
+          "want": [
+            10,
+            1340
+          ],
+          "got": [
+            10,
+            1340
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-SRF-1K",
+          "want": 12,
+          "got": 12,
+          "ok": true
+        },
+        {
+          "sku": "SKU-VIM-BAR",
+          "want": 8,
+          "got": 8,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "SURF EXCEL EW 1KG",
+          "want": "SKU-SRF-1K",
+          "got": "SKU-SRF-1K",
+          "ok": true
+        },
+        {
+          "desc": "VIM BAR 155G",
+          "want": "SKU-VIM-BAR",
+          "got": "SKU-VIM-BAR",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 331.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 19.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 224.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 42.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c13",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 450.0,
+        "why": "Mehta said bhada hamara (supplier pays transport) but billed freight 450; claim the full 450.00."
+      },
+      "real": {
+        "status": "hold_and_claim",
+        "withheld": 450.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-SAF-1L",
+          "want": [
+            4,
+            2350
+          ],
+          "got": [
+            4,
+            2350
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-FOR-1L",
+          "want": [
+            10,
+            1570
+          ],
+          "got": [
+            10,
+            1570
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "supplier",
+          "got": "supplier",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-SAF-1L",
+          "want": 4,
+          "got": 4,
+          "ok": true
+        },
+        {
+          "sku": "SKU-FOR-1L",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "SAFFOLA GLD 1L PCH",
+          "want": "SKU-SAF-1L",
+          "got": "SKU-SAF-1L",
+          "ok": true
+        },
+        {
+          "desc": "FORTUNE SOYA REF 1LTR PCH",
+          "want": "SKU-FOR-1L",
+          "got": "SKU-FOR-1L",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 346.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 236.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c14",
+      "kind": "text",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 141.6,
+        "why": "Parle-G 800g agreed at 436 but billed at 440; claim 30 x 4 + 18% GST = 141.60."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 141.6,
+        "questions": [
+          {
+            "id": "match:received:Parle G bda",
+            "text": "Is 'Parle G bda' (received) the same as Parle-G Biscuits 800g? (confidence 0.5)"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "first_break": "deal reading",
+      "broke": [
+        "deal: SKU-PGB-800 want [30, 436] got [None, 436]"
+      ],
+      "deal": [
+        {
+          "sku": "SKU-PGB-800",
+          "want": [
+            30,
+            436
+          ],
+          "got": [
+            null,
+            436
+          ],
+          "ok": false
+        },
+        {
+          "sku": "SKU-MON-75",
+          "want": [
+            10,
+            380
+          ],
+          "got": [
+            10,
+            380
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 15,
+          "got": 15,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-PGB-800",
+          "want": 30,
+          "got": 30,
+          "ok": true
+        },
+        {
+          "sku": "SKU-MON-75",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "PARLE-G 800GM",
+          "want": "SKU-PGB-800",
+          "got": "SKU-PGB-800",
+          "ok": true
+        },
+        {
+          "desc": "PARLE MONACO 75G",
+          "want": "SKU-MON-75",
+          "got": "SKU-MON-75",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 316.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 210.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 44.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c15",
+      "kind": "text",
+      "expected": {
+        "status": "needs_answer",
+        "withheld": null,
+        "why": "Bill adds freight 350 though the chat never said who pays transport, and a hammali charge of 120 that was never agreed; a person must confirm both before paying the 13863.00 bill."
+      },
+      "real": {
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "charge:HAMMALI CHGS",
+            "text": "The bill adds 'HAMMALI CHGS' Rs 120, which the deal never mentioned. Accept it?"
+          },
+          {
+            "id": "freight",
+            "text": "Rs 350 freight is on the bill; the deal didn't say who pays transport. Accept it?"
+          }
+        ]
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-BRV-500",
+          "want": [
+            2,
+            2280
+          ],
+          "got": [
+            2,
+            2280
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-HOR-500",
+          "want": [
+            2,
+            2450
+          ],
+          "got": [
+            2,
+            2450
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-NES-50",
+          "want": [
+            1,
+            1890
+          ],
+          "got": [
+            1,
+            1890
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": 30,
+          "got": 30,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "not_mentioned",
+          "got": "not_mentioned",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-BRV-500",
+          "want": 2,
+          "got": 2,
+          "ok": true
+        },
+        {
+          "sku": "SKU-HOR-500",
+          "want": 2,
+          "got": 2,
+          "ok": true
+        },
+        {
+          "sku": "SKU-NES-50",
+          "want": 1,
+          "got": 1,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "BVITA 500G JAR",
+          "want": "SKU-BRV-500",
+          "got": "SKU-BRV-500",
+          "ok": true
+        },
+        {
+          "desc": "HORLICKS CLSC 500G",
+          "want": "SKU-HOR-500",
+          "got": "SKU-HOR-500",
+          "ok": true
+        },
+        {
+          "desc": "NESCAFE CLSC 50G",
+          "want": "SKU-NES-50",
+          "got": "SKU-NES-50",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "credits": 406.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 17.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 270.0,
+        "BAAI/bge-m3": 9.0,
+        "Qwen/Qwen3-Reranker-4B": 70.0
+      },
+      "fresh_ms_by_model": {}
+    },
+    {
+      "id": "c16",
+      "kind": "text",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "why": "Rates and qty match; buyer agreed bhada 300 and loading 100: 20 x 436 + 10 x 205 + 18% GST + 300 + 100 = 13108.60, pay in full."
+      },
+      "real": {
+        "status": "pay",
+        "withheld": 0.0,
+        "questions": []
+      },
+      "outcome": "right",
+      "reading_ok": true,
+      "first_break": null,
+      "broke": [],
+      "deal": [
+        {
+          "sku": "SKU-PGB-800",
+          "want": [
+            20,
+            436
+          ],
+          "got": [
+            20.0,
+            436
+          ],
+          "ok": true
+        },
+        {
+          "sku": "SKU-BRT-GD",
+          "want": [
+            10,
+            205
+          ],
+          "got": [
+            10.0,
+            205
+          ],
+          "ok": true
+        }
+      ],
+      "terms": {
+        "credit_days": {
+          "want": null,
+          "got": null,
+          "ok": true
+        },
+        "freight_by": {
+          "want": "buyer",
+          "got": "buyer",
+          "ok": true
+        }
+      },
+      "challan": [
+        {
+          "sku": "SKU-PGB-800",
+          "want": 20,
+          "got": 20,
+          "ok": true
+        },
+        {
+          "sku": "SKU-BRT-GD",
+          "want": 10,
+          "got": 10,
+          "ok": true
+        }
+      ],
+      "bill": [
+        {
+          "desc": "PARLE G 800G",
+          "want": "SKU-PGB-800",
+          "got": "SKU-PGB-800",
+          "ok": true
+        },
+        {
+          "desc": "BRIT GOODDAY CSHW 200G",
+          "want": "SKU-BRT-GD",
+          "got": "SKU-BRT-GD",
+          "ok": true
+        }
+      ],
+      "fresh_calls": 0,
+      "overpaid": 0.0,
+      "overheld": 0.0,
+      "credits": 492.0,
+      "credits_by_model": {
+        "lightonai/LightOnOCR-3-4B": 16.0,
+        "docling": 40.0,
+        "Qwen/Qwen3.8-27B-FP8": 382.0,
+        "BAAI/bge-m3": 6.0,
+        "Qwen/Qwen3-Reranker-4B": 48.0
+      },
+      "fresh_ms_by_model": {}
+    }
+  ],
+  "summary": {
+    "n": 16,
+    "right": 14,
+    "asked": 2,
+    "wrong": 0,
+    "error": 0,
+    "overpaid": 0.0,
+    "overheld": 0.0,
+    "paid_should_ask": 0,
+    "bill_lines_ok": 35,
+    "bill_lines_n": 35,
+    "deal_fields_ok": 30,
+    "deal_fields_n": 34,
+    "challan_ok": 34,
+    "challan_n": 34,
+    "credits_per_deal": 704.31,
+    "fresh_calls": 0
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "set": "F",
+  "step": "extract",
+  "model": "Qwen/Qwen3.5-4B",
+  "fresh": false,
+  "started": "2026-12-06T23:02:51",
+  "seconds": 95.1,
+  "rows": [
+    {
+      "id": "F01",
+      "kind": "voice",
+      "recording": "01.ogg",
+      "said": "Gupta ji, Wagh Bakri chai paanch peti bhejo, rate teis sau chaalis.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-WAG-1K",
+        "qty": 5,
+        "rate": 2340,
+        "bill_rate": 2340
+      },
+      "heard": "गुपता जी वाक बक्री चाई पांच पेती बेजो एट तीस सा चालीश",
+      "heard_roman": "Gupta Ji, Waag Bakri, Chai, 5, Peti Bejo, 8, 30, 140",
+      "real": {
+        "item_text": "Waag Bakri, Chai",
+        "sku": [
+          "SKU-WAG-1K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 5,
+        "rate": 140,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 11550.0,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-WAG-1K",
+            "text": "The voice note sounds like Rs 140 for Wagh Bakri Tea 1kg (heard: \"तीस सा चालीश\"), the bill says Rs 2340, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 194.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 96.0,
+        "Qwen/Qwen3.5-4B": 98.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 7497
+      }
+    },
+    {
+      "id": "F02",
+      "kind": "voice",
+      "recording": "02.ogg",
+      "said": "Agrawal ji, rate chaudah sau assi, Pepsodent barah peti.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 566.4,
+        "sku": "SKU-PSD-150",
+        "qty": 12,
+        "rate": 1480,
+        "bill_rate": 1520
+      },
+      "heard": "आगर्वाल जी रेट चौदा साहसी एपसेडन्ट बारा पेटी",
+      "heard_roman": "आगर्वाल जी, रेट, चौदा, सा, हसी, एपसोडन्ट, बारा, पेटी",
+      "real": {
+        "item_text": "साहसी एपसेडन्ट",
+        "sku": [
+          "SKU-PSD-150"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": 12.0,
+        "rate": 14,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 21324.96,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-PSD-150",
+            "text": "The voice note sounds like Rs 14 for Pepsodent Germicheck 150g (heard: \"आगर्वाल जी रेट चौदा साहसी एपसेडन्ट बारा पेटी\"), the bill says Rs 1520, and there is no recent bill from Agrawal Distributors to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 166.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 76.0,
+        "Qwen/Qwen3.5-4B": 90.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 5561
+      }
+    },
+    {
+      "id": "F03",
+      "kind": "voice",
+      "recording": "03.ogg",
+      "said": "Gupta ji, Parachute nariyal tel athaarah peti, rate barah sau saath.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-PAR-200",
+        "qty": 18,
+        "rate": 1260,
+        "bill_rate": 1260
+      },
+      "heard": "गुप्ताजी पाराचूट नारियल तेल अतारा बेटी रेट बरा साथ",
+      "heard_roman": "गुपताजी पाराचूट नारियल तेल अतारा बेटी रेट बरासा आथ",
+      "real": {
+        "item_text": "पाराचूट नारियल तेल अतारा बेटी",
+        "sku": [
+          "SKU-PAR-200"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 18.0,
+        "rate": 12.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 23587.2,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-PAR-200",
+            "text": "The voice note sounds like Rs 12 for Parachute Coconut Oil 200ml (heard: \"गुप्ताजी पाराचूट नारियल तेल अतारा बेटी रेट बरा साथ\"), the bill says Rs 1260, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 198.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 96.0,
+        "Qwen/Qwen3.5-4B": 102.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 8313
+      }
+    },
+    {
+      "id": "F04",
+      "kind": "voice",
+      "recording": "04.ogg",
+      "said": "Gupta ji, Clinic Plus chaalis ladi, chhiyanve wala rate.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 141.6,
+        "sku": "SKU-CLN-RD",
+        "qty": 40,
+        "rate": 96,
+        "bill_rate": 99
+      },
+      "heard": "गुपता जी क्लिनेक वेस्फ 40 लडी चीया ये अलारेट",
+      "heard_roman": "Gupta Ji, Clinique West, 40 lady, she is a tolerate",
+      "real": {
+        "item_text": "गुपता जी क्लिनेक वेस्फ 40 लडी चीया ये अलारेट",
+        "sku": [
+          "SKU-CLN-RD"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": 40,
+        "rate": null,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "deal_rate:SKU-CLN-RD",
+            "text": "The voice note for Clinic Plus Shampoo Sachet (strip of 16) names no rate that could be read (heard: \"गुपता जी क्लिनेक वेस्फ 40 लडी चीया ये अलारेट\"). The bill says Rs 99. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 170.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 72.0,
+        "Qwen/Qwen3.5-4B": 98.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 8665
+      }
+    },
+    {
+      "id": "F05",
+      "kind": "voice",
+      "recording": "05.ogg",
+      "said": "Agrawal ji, Horlicks saat peti, rate atthais sau sattar.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-HOR-500",
+        "qty": 7,
+        "rate": 2870,
+        "bill_rate": 2870
+      },
+      "heard": "अगर्वाल जी हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार",
+      "heard_roman": "Agarwal Ji Horlicks 740, rate 2760",
+      "real": {
+        "item_text": "Harlicks",
+        "sku": [
+          "SKU-HOR-500"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 740,
+        "rate": 28.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 23474.92,
+        "questions": [
+          {
+            "id": "deal_qty:SKU-HOR-500",
+            "text": "The deal for Horlicks Classic 500g: Billkul read qty 740, but that number is not in the words of the deal (\"हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार\"). What qty was agreed?"
+          },
+          {
+            "id": "voice_rate:SKU-HOR-500",
+            "text": "The voice note sounds like Rs 28 for Horlicks Classic 500g (heard: \"हार्लिक्स साथ पेट्टी रेट अताइस साथ सटार\"), the bill says Rs 2870, and there is no recent bill from Agrawal Distributors to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty",
+        "rate"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "deal_qty:SKU-HOR-500"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 1,
+      "credits": 178.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 90.0,
+        "Qwen/Qwen3.5-4B": 88.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 5755
+      }
+    },
+    {
+      "id": "F06",
+      "kind": "voice",
+      "recording": "06.ogg",
+      "said": "Gupta ji, Yippee noodles barah wala pachees peti, rate teen sau painsath.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 196.0,
+        "sku": "SKU-YIP-12",
+        "qty": 25,
+        "rate": 365,
+        "bill_rate": 372
+      },
+      "heard": "लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव पैन साथ",
+      "heard_roman": "Loopta Ji Ipi Noodle 12 25 Spetti Rate 300.75",
+      "real": {
+        "item_text": "लूपता जी इपी नूडल्स",
+        "sku": [
+          "SKU-YIP-12"
+        ],
+        "match": [
+          "ask"
+        ],
+        "qty": 12,
+        "rate": 300.75,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 1995.0,
+        "questions": [
+          {
+            "id": "match:agreed:लूपता जी इपी नूडल्स",
+            "text": "Is 'लूपता जी इपी नूडल्स' (agreed) the same as Sunfeast YiPPee Noodles 60g (pack of 12)? (confidence 0.785)"
+          },
+          {
+            "id": "deal_qty:SKU-YIP-12",
+            "text": "The deal for Sunfeast YiPPee Noodles 60g (pack of 12): Billkul read qty 12, but that number is not in the words of the deal (\"लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव\"). What qty was agreed?"
+          },
+          {
+            "id": "voice_rate:SKU-YIP-12",
+            "text": "The voice note sounds like Rs 300.75 for Sunfeast YiPPee Noodles 60g (pack of 12) (heard: \"लूपता जी इपी नूडल्स बारा वाला पच्ची स्पेटी रेट तीन साव\"), the bill says Rs 372, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty",
+        "rate"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "match:agreed:लूपता जी इपी नूडल्स",
+        "deal_qty:SKU-YIP-12"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 1,
+      "credits": 184.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 88.0,
+        "Qwen/Qwen3.5-4B": 96.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 7516
+      }
+    },
+    {
+      "id": "F07",
+      "kind": "voice",
+      "recording": "07.ogg",
+      "said": "Jain ji, Monaco biscuit tees carton, chaar sau paintaalis rate.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-MON-75",
+        "qty": 30,
+        "rate": 445,
+        "bill_rate": 445
+      },
+      "heard": "जेन जी मोनाको बिस्केट थीज कार्टान चार सा पैंतली सेट",
+      "heard_roman": "Jain Ji Monaco Biscuit Tease Carton 400 Pintali Set",
+      "real": {
+        "item_text": "जेन जी मोनाको बिस्केट थीज कार्टान चार सा पैंतली सेट",
+        "sku": [
+          "SKU-MON-75"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 4,
+        "rate": null,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "deal_qty:SKU-MON-75",
+            "text": "The deal for Parle Monaco Biscuits 75g: Billkul read qty 4, but that number is not in the words of the deal (\"कार्टान चार\"). What qty was agreed?"
+          },
+          {
+            "id": "deal_rate:SKU-MON-75",
+            "text": "The voice note for Parle Monaco Biscuits 75g names no rate that could be read (heard: \"कार्टान चार\"). The bill says Rs 445. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty",
+        "rate"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "deal_qty:SKU-MON-75"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 1,
+      "credits": 160.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 68.0,
+        "Qwen/Qwen3.5-4B": 92.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 6398
+      }
+    },
+    {
+      "id": "F08",
+      "kind": "voice",
+      "recording": "08.ogg",
+      "said": "Gupta ji, toor dal solah peti, rate satrah sau bees.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 640.0,
+        "sku": "SKU-TDL-1K",
+        "qty": 16,
+        "rate": 1720,
+        "bill_rate": 1760
+      },
+      "heard": "गुपनर जी तूर डाल 16 पिटी रेट 17 साथ बी",
+      "heard_roman": "Guvnarjee, Turdal, 16.30, rate 17.7.20",
+      "real": {
+        "item_text": "तूर डाल",
+        "sku": [
+          "SKU-TDL-1K"
+        ],
+        "match": [
+          "matched"
+        ],
+        "qty": 16,
+        "rate": 17.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 27888.0,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-TDL-1K",
+            "text": "The voice note sounds like Rs 17 for Toor Dal 1kg (Tata Sampann) (heard: \"16 पिटी रेट 17\"), the bill says Rs 1760, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 146.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 58.0,
+        "Qwen/Qwen3.5-4B": 88.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 4772
+      }
+    },
+    {
+      "id": "F09",
+      "kind": "voice",
+      "recording": "09.ogg",
+      "said": "Mehta ji, Safola Gold gyarah peti, rate bees sau saath.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-SAF-1L",
+        "qty": 11,
+        "rate": 2060,
+        "bill_rate": 2060
+      },
+      "heard": "मेता जी सफ़ोलो गोल गयरा पेटी रेट बीच साव सौट",
+      "heard_roman": "Mehta Ji, Sopholo, Goal, Gaera, Peti, Rate, B.S.O.S.",
+      "real": {
+        "item_text": "Sopholo, Goal, Gaera",
+        "sku": [
+          "SKU-SAF-1L"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": 11.0,
+        "rate": 2016.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 508.2,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-SAF-1L",
+            "text": "The voice note sounds like Rs 2016 for Saffola Gold Oil 1L pouch (heard: \"Sopholo, Goal, Gaera\"), the bill says Rs 2060, and there is no recent bill from Mehta Oil Depot to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "rate"
+      ],
+      "first_break": "rate (speech-to-text / number reading)",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "right",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 158.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 70.0,
+        "Qwen/Qwen3.5-4B": 88.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 6315
+      }
+    },
+    {
+      "id": "F10",
+      "kind": "voice",
+      "recording": "10.ogg",
+      "said": "Agrawal ji, Lifebuoy sabun chaudah peti, chhah sau chaalis rate.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 247.8,
+        "sku": "SKU-LFB-125",
+        "qty": 14,
+        "rate": 640,
+        "bill_rate": 655
+      },
+      "heard": "अगर्वाल जी, लाइफ बाई, सबून, चौदा, पेटी, चा, सा, चालीस रेट",
+      "heard_roman": "Agarwal Ji Life by Saboon 14 Pety 4-7-4-8",
+      "real": {
+        "item_text": "लाइफ बाई, सबून, चौदा, पेटी",
+        "sku": [
+          "SKU-LFB-125"
+        ],
+        "match": [
+          "paired_by_sound"
+        ],
+        "qty": 14.0,
+        "rate": 640.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 247.8,
+        "questions": [
+          {
+            "id": "voice_rate:SKU-LFB-125",
+            "text": "The voice note sounds like Rs 640 for Lifebuoy Soap 125g (heard: \"चा, सा, चालीस रेट\"), the bill says Rs 655, and there is no recent bill from Agrawal Distributors to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": true,
+      "broke": [],
+      "first_break": "decision rule",
+      "sim_owner_types_rate": "right",
+      "sim_owner_questions_left": [],
+      "sim_one_earlier_bill": "right",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "right",
+      "fresh_calls": 1,
+      "credits": 162.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 68.0,
+        "Qwen/Qwen3.5-4B": 94.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 6593
+      }
+    },
+    {
+      "id": "F11",
+      "kind": "voice",
+      "recording": "11.ogg",
+      "said": "Mehta ji, rate tirsath sau pachaas, Amul ghee teen peti.",
+      "expected": {
+        "status": "pay",
+        "withheld": 0.0,
+        "sku": "SKU-AML-1L",
+        "qty": 3,
+        "rate": 6350,
+        "bill_rate": 6350
+      },
+      "heard": "मैता जी रेट तुरुष्षात सा पच्चास हमुलगी तीन पेट",
+      "heard_roman": "Meta G. Red, 3750, Amul G. 3 P.",
+      "real": {
+        "item_text": "Meta G. Red",
+        "sku": [],
+        "match": [],
+        "qty": 3,
+        "rate": 50,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 0.0,
+        "questions": [
+          {
+            "id": "pair:Meta G. Red",
+            "text": "The deal mentions 'Meta G. Red' at 3 peti, Rs 50, which matched no catalogue item. Is it the Amul Pure Ghee 1L on the bill?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "item",
+        "rate"
+      ],
+      "first_break": "item (product name heard)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "pair:Meta G. Red"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 1,
+      "credits": 160.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 74.0,
+        "Qwen/Qwen3.5-4B": 86.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 4826
+      }
+    },
+    {
+      "id": "F12",
+      "kind": "voice",
+      "recording": "12.ogg",
+      "said": "Gupta ji, Colgate nau peti, rate gyarah sau pachaas.",
+      "expected": {
+        "status": "hold_and_claim",
+        "withheld": 424.8,
+        "sku": "SKU-CLG-200",
+        "qty": 9,
+        "rate": 1150,
+        "bill_rate": 1190
+      },
+      "heard": "गुक्ता जी कोल्गेट ना प्रेटी रेट गयरा सा बच्छा",
+      "heard_roman": "Gukta Ji, Colgate, Nau, Peti, Red, Guayra, Sa, Pachar.",
+      "real": {
+        "item_text": "Colgate, Nau, Peti, Red, Guayra, Sa, Pachar",
+        "sku": [
+          "SKU-CLG-200"
+        ],
+        "match": [
+          "ask"
+        ],
+        "qty": null,
+        "rate": 1100.0,
+        "lines": 1,
+        "status": "needs_answer",
+        "withheld": 955.8,
+        "questions": [
+          {
+            "id": "match:agreed:Colgate, Nau, Peti, Red, Guayra, Sa, Pachar",
+            "text": "Is 'Colgate, Nau, Peti, Red, Guayra, Sa, Pachar' (agreed) the same as Colgate Strong Teeth 200g? (confidence 0.735)"
+          },
+          {
+            "id": "voice_rate:SKU-CLG-200",
+            "text": "The voice note sounds like Rs 1100 for Colgate Strong Teeth 200g (heard: \"गुक्ता जी कोल्गेट ना प्रेटी रेट गयरा सा बच्छा\"), the bill says Rs 1190, and there is no recent bill from Gupta Traders to compare. Play the voice note: what rate was agreed?"
+          }
+        ]
+      },
+      "outcome": "asked",
+      "reading_ok": false,
+      "broke": [
+        "qty",
+        "rate"
+      ],
+      "first_break": "qty (speech-to-text / number reading)",
+      "sim_owner_types_rate": "asked",
+      "sim_owner_questions_left": [
+        "match:agreed:Colgate, Nau, Peti, Red, Guayra, Sa, Pachar"
+      ],
+      "sim_one_earlier_bill": "asked",
+      "sim_rate_read_right": "asked",
+      "sim_rate_right_and_bill": "asked",
+      "fresh_calls": 1,
+      "credits": 156.0,
+      "credits_by_model": {
+        "openai/whisper-large-v3-turbo": 54.0,
+        "Qwen/Qwen3.5-4B": 102.0
+      },
+      "fresh_ms_by_model": {
+        "Qwen/Qwen3.5-4B": 8670
+      }
+    }
+  ],
+  "summary": {
+    "n": 12,
+    "right": 0,
+    "asked": 12,
+    "wrong": 0,
+    "error": 0,
+    "overpaid": 0,
+    "overheld": 0,
+    "paid_should_ask": 0,
+    "credits_per_deal": 169.33,
+    "fresh_calls": 12
+  },
+  "adapter": "schema type arrays rewritten as anyOf (same meaning)"
+}
