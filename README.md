@@ -146,6 +146,7 @@ Following Superlinked's own advice: plain code does the lookups and sums, small 
 - **Every message to the supplier is checked:** a guard model on the draft and the translation, every number kept, only the right script, and a back-translation by a second model in which every amount keeps its role.
 - **Money waits for a person.** A message about money goes out only after approval, and only once.
 - **Every model call is on the screen** ("How Billkul checked this"): step, model, time and credits, with each catalogue candidate's score.
+- **Each model was tested against a smaller one on SIE** using Billkul's own sets, with the rule written before any run: none matched it yet (the 4B extractor decided 46 of 90 deals against 55 for the 27B; every swap overpaid Rs 0). [eval/BAKEOFF.md](eval/BAKEOFF.md)
 
 ![How Billkul checked this: every SIE call for one bill, with its step, model, time and credits](docs/img/trace.png)
 
@@ -197,7 +198,7 @@ uv run python -m billkul.pipeline cases/case01   # one deal end to end -> cases/
 uv run python -m billkul.server                  # approval screen at http://127.0.0.1:8765
 uv run python eval/run_eval.py                   # the measured comparison (Results)
 ```
-The first call to a cold model can take a few minutes; `uv run python -m scripts.warmup` wakes every model first. Results are cached in `.cache/`; a fresh run can differ (on 3 Dec a re-run of case01 asked to confirm the item before holding).
+The first call to a cold model can take a few minutes; `uv run python -m scripts.warmup` wakes every model first. With warm models a full bill took 30 s (6 Dec, cache off); the approval server also wakes the slow models in the background as papers arrive (not yet timed live). `SIE_REMOTE=forbid` keeps every call on Superlinked's own capacity. Results are cached in `.cache/`; a fresh run can differ (on 3 Dec a re-run of case01 asked to confirm the item before holding).
 
 **WhatsApp:** fill `whatsapp.env` (see `whatsapp.env.example` and `docs/WHATSAPP_SETUP.md`), start the server (it also starts the webhook on 127.0.0.1:8766), expose only that port with a tunnel, then `uv run python -m scripts.meta_webhook` to point Meta at it.
 

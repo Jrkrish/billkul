@@ -135,7 +135,7 @@ class LiveFailures(unittest.TestCase):
             (case / "wa.json").write_text(json.dumps({"supplier_id": "SUP-GUPTA", "state": "ready", "messages": []}),
                                           encoding="utf-8")
             sent = []
-            orig_cfg, orig_send = whatsapp.cfg, whatsapp.send_text
+            orig_cfg, orig_send, orig_cases = whatsapp.cfg, whatsapp.send_text, whatsapp.CASES
 
             def slow_send(to, text, c, kind, guard_context=None):
                 time.sleep(0.3)  # a real send takes about a second; widen the window
@@ -146,6 +146,7 @@ class LiveFailures(unittest.TestCase):
 
             whatsapp.cfg = lambda: {**orig_cfg(), "WA_CONTACTS": "919999999999=SUP-GUPTA"}
             whatsapp.send_text = slow_send
+            whatsapp.CASES = Path(tmp)  # only this test's case: real cases/ must not decide the 24-hour window here
             try:
                 result = {"reply": {"status": "waiting_for_approval", "text_hi": "नमस्ते, Rs 100 का क्रेडिट नोट भेजें।"}}
                 outs: list = []
@@ -153,7 +154,7 @@ class LiveFailures(unittest.TestCase):
                 [t.start() for t in ts]
                 [t.join() for t in ts]
             finally:
-                whatsapp.cfg, whatsapp.send_text = orig_cfg, orig_send
+                whatsapp.cfg, whatsapp.send_text, whatsapp.CASES = orig_cfg, orig_send, orig_cases
             self.assertEqual(len(sent), 1)
             self.assertEqual(sorted(o["status"] for o in outs), ["already_sent", "sent"])
 
