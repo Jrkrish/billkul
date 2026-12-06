@@ -336,3 +336,5 @@ c829003cfc45de6f1702f4ded2fa4874a3f796a1aeddfe79a7f4b498f1c61ed7 *eval/BAKEOFF.m
 68f462149f867fe817c12df0193528be2c98b18687c3b08fe64e425f64c19408 *billkul/whatsapp.py
 fb9aab6f627dd134760ec29252fa51336e176b20caa13e746b8099aa6991821b *billkul/server.py
 5e5c9a46397bbefba41c894f86412f9b529b16f2d93855ff4856a4153f6239a4 *tests/test_offline.py
+# 6 Dec 2026 ~23:59: CI fix. GitHub Actions (no SIE key, no network, no cache) failed 2 tests in tests/test_window_owner.py (OwnerLate): an owner notification is guarded, and those tests reached the guard model; locally they passed only from the disk cache. The class now stubs the guard. Reproduced and verified in a fresh clone with no key, cache or env file nearby: 248 tests OK.
+9b54d83dbe4271a8e4443105b342ef6046c0c04e2d466fdee221abe245aebd49 *tests/test_window_owner.py

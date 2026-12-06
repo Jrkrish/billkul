@@ -14,6 +14,13 @@ from tests.test_window_send import SendBase
 
 
 class OwnerLate(SendBase):
+    def setUp(self):
+        super().setUp()
+        from billkul import reply
+        # offline: an owner notification is guarded, and the guard model must not be called here (CI has no key or cache)
+        self.addCleanup(setattr, reply, "guard", reply.guard)
+        reply.guard = lambda text, context="": {"ok": True, "verdict": "Safe"}
+
     def test_a_late_owner_notification_sends_the_owner_template(self):
         whatsapp._save(self.case, {"supplier_id": "SUP-GUPTA", "state": "ready", "messages": self.old + [
             {"dir": "in", "from": "owner", "at": self.ago(hours=30)}]})
