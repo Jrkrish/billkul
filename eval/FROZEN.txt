@@ -294,3 +294,8 @@ e2aabee9bcd02b6a9179482d5f04a293a962eb36ceb175cf0e7fd3a5d616f5e6 *billkul/whatsa
 dd8c624f9e6a1006854fb39bf8ba6ff58f88ffa4f3107d1ef3df5724883bd533 *tests/wa_e2e.py
 e2c6f3d91bbd20cfd2049e4446203ac3845731948744b48656e464edd7625e67 *tests/test_tamil.py
 912cff6a6d2dffbbbc48e3712ae00fb68590351f012796f9d88941d1fa8e67eb *eval/voice_tts.py
+# 6 Dec 2026: SIE model bake-off, on branch bakeoff (from bd69230; main unchanged; no production model changed). Rule written and fingerprinted at 22:25 before any run (eval/BAKEOFF_RULE.md, sha256 below); first run 22:33. One model swapped at a time; selection on sets A, B (+ D, E, F for extraction); set C only to confirm a candidate. Result: no swap passes. Qwen3.5-4B extraction 46/90 right vs 55/90 for Qwen3.8-27B (0 wrong, Rs 0 overpaid; needed a schema adapter, type arrays as anyOf, same meaning); Qwen3-Reranker-0.6B 41/42 vs 42/42; R3-rerank-0.6b 37/42; LightOnOCR-2-1B 41/42 fresh and 732 vs 505 credits per deal fresh. Credits compared fresh against fresh (today's models fresh: A 499, B 514 per deal; cached figures from older runs were not comparable). A first 'candidate' verdict for the OCR swap used cached figures and was wrong; eval/BAKEOFF.md says so. Speech not swapped: the account's other speech model (parakeet-tdt-0.6b-v3) covers 25 European languages, not Hindi. 95 offline tests OK.
+4aa572ac9b8f5a559bccc93a07d70487c692bc5cd5883eab689d97dabedbe3f7 *eval/BAKEOFF_RULE.md
+f4812076877ee2f28364126f72e97be0e77eed2f51e366ddd0ef182e87c6ed8c *eval/bakeoff.py
+e131bec7a4c2d0914fdec557510e5d8272d5472462a571bd5fa907017b652840 *tests/test_bakeoff.py
+c829003cfc45de6f1702f4ded2fa4874a3f796a1aeddfe79a7f4b498f1c61ed7 *eval/BAKEOFF.md
