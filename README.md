@@ -20,7 +20,14 @@ Superlinked has permission to republish this project as an example.
 
 <p align="center"><b>Infer-a-Thon 2026 · Track 1: Agentic Businesses in India</b></p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a> · <a href="#live-on-whatsapp">Live on WhatsApp</a> · <a href="#configuration">Configuration</a> · <a href="#documentation">Docs</a> · <a href="#honest-limits">Limits</a></p>
+<p align="center"><a href="https://youtu.be/2rp_FxOy6J0"><b>Demo video</b></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a> · <a href="#live-on-whatsapp">Live on WhatsApp</a> · <a href="#configuration">Configuration</a> · <a href="#documentation">Docs</a> · <a href="#honest-limits">Limits</a></p>
+
+<table>
+  <tr>
+    <td width="58%" align="center"><a href="https://youtu.be/2rp_FxOy6J0"><img src="docs/img/video_thumb.jpg" alt="Play the 3-minute Billkul demo on YouTube"></a><br><sub><b>Watch the 3-minute demo:</b> a live WhatsApp bill, the check, the approval, TallyPrime and the results.</sub></td>
+    <td width="42%" align="center"><a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked"><img src="docs/img/infer-a-thon-pass.jpg" alt="Infer-a-thon with Superlinked participant pass, pass holder Jayakrishnan B"></a><br><sub><b>Participant pass:</b> Infer-a-thon with Superlinked, run by Geek Room, December 2026. Opens the hackathon page.</sub></td>
+  </tr>
+</table>
 
 **Billkul theek? Check before you pay.** An agent for Indian small businesses that checks a supplier's bill against the deal agreed on a phone call or WhatsApp and against what actually arrived. It then prepares the payment, or holds part of it with a debit note and a polite message to the supplier in Hindi.
 
