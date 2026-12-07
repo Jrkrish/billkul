@@ -20,7 +20,7 @@ Superlinked has permission to republish this project as an example.
 
 <p align="center"><b>Infer-a-Thon 2026 · Track 1: Agentic Businesses in India</b></p>
 
-<p align="center"><a href="https://youtu.be/2rp_FxOy6J0"><b>Demo video</b></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a> · <a href="#live-on-whatsapp">Live on WhatsApp</a> · <a href="#configuration">Configuration</a> · <a href="#documentation">Docs</a> · <a href="#honest-limits">Limits</a></p>
+<p align="center"><a href="https://youtu.be/2rp_FxOy6J0"><b>Demo video</b></a> · <a href="https://medium.com/@jayakrishxn/the-purchase-order-is-a-voice-note-227e3ce4041b"><b>Write-up</b></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a> · <a href="#live-on-whatsapp">Live on WhatsApp</a> · <a href="#configuration">Configuration</a> · <a href="#documentation">Docs</a> · <a href="#honest-limits">Limits</a></p>
 
 <table>
   <tr>
@@ -333,6 +333,7 @@ billkul/
 
 | Document | What is in it |
 | --- | --- |
+| [The write-up on Medium](https://medium.com/@jayakrishxn/the-purchase-order-is-a-voice-note-227e3ce4041b) | The story behind Billkul: the problem, the design, the live runs and the results |
 | [docs/RESULTS.md](docs/RESULTS.md) | Every test set, each stage on its own, matching layer by layer, how to read the numbers |
 | [docs/LIVE_RUNS.md](docs/LIVE_RUNS.md) | What going live on WhatsApp found, attempt by attempt |
 | [docs/SAFETY.md](docs/SAFETY.md) | Every safety rail on money and messages |
