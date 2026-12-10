@@ -391,9 +391,10 @@ function questionsHtml(r){
     let who = q.audience==="supplier" ? `Ask ${esc(d.supplier.name)} (the message below asks them), then record the answer` : "Your decision";
     if(asked && asked.status==="sent") who = `Asked ${esc(d.supplier.name)} on WhatsApp, ${esc(when(asked.at))}. Waiting for their reply, or record the answer yourself.`
       + (last && last.value==null ? ` Their last reply was not clear (“${esc(last.text)}”), so Billkul asked again.` : "");
+    const typed = `<label class="hi" for="n${i}" style="font-family:var(--font)">${q.options.length ? "Another rate" : "Value"}</label><input id="n${i}" type="number" step="any" inputmode="decimal"><button type="button" class="btn" data-q="${esc(q.id)}" data-num="n${i}">Save</button>`;
     const opts = q.options.length
-      ? q.options.map(o=>`<button type="button" class="btn" data-q="${esc(q.id)}" data-v="${esc(o)}">${q.kind==="pick_rate" ? rs(o) : esc(o[0].toUpperCase()+o.slice(1))}</button>`).join("")
-      : `<label class="hi" for="n${i}" style="font-family:var(--font)">Value</label><input id="n${i}" type="number" step="any" inputmode="decimal"><button type="button" class="btn" data-q="${esc(q.id)}" data-num="n${i}">Save</button>`;
+      ? q.options.map(o=>`<button type="button" class="btn" data-q="${esc(q.id)}" data-v="${esc(o)}">${q.kind==="pick_rate" ? rs(o) : esc(o[0].toUpperCase()+o.slice(1))}</button>`).join("") + (q.type_it ? typed : "")
+      : typed;
     return `<div class="q"><p class="who">${who}</p><p>${esc(q.text)}</p><div class="opts">${opts}</div></div>`;
   }).join("") + `</section>`;
 }

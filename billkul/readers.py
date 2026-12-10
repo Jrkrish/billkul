@@ -111,15 +111,21 @@ def aac_to_m4a(data: bytes) -> bytes:
         return dst.read_bytes()
 
 
-def read_voice(path: Path, prompt: str | None = None) -> dict:
-    """Transcribe twice: Hindi hint (Devanagari, best for numbers/terms) and English hint (Roman Hinglish,
-    best for brand names). Measured 30 Nov: hint 'hi' WER 15.7% vs 21.5% without a hint (FLEURS, 20 clips)."""
+def voice_bytes(path: Path) -> tuple[bytes, str]:
+    """The note as SIE's Whisper accepts it, and its format."""
     data = path.read_bytes()
     fmt = sniff_audio(data) or AUDIO_FORMATS.get(path.suffix.lower(), "wav")  # the bytes win over the file name
     if fmt == "aac":
         data, fmt = aac_to_m4a(data), "m4a"
     if fmt == "ogg":
         data = ogg_mark_end(data)
+    return data, fmt
+
+
+def read_voice(path: Path, prompt: str | None = None) -> dict:
+    """Transcribe twice: Hindi hint (Devanagari, best for numbers/terms) and English hint (Roman Hinglish,
+    best for brand names). Measured 30 Nov: hint 'hi' WER 15.7% vs 21.5% without a hint (FLEURS, 20 clips)."""
+    data, fmt = voice_bytes(path)
     hi_text, hi_segs = _segments(_whisper(data, fmt, "hi", prompt))
     en_text, _ = _segments(_whisper(data, fmt, "en", prompt))
     return {"kind": "voice", "source": path.name, "text": hi_text, "text_roman": en_text, "segments": hi_segs}

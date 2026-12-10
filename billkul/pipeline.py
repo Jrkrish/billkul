@@ -22,6 +22,7 @@ from .decide import decide
 from .extract import extract_agreement, extract_challan, extract_invoice
 from .readers import read_any
 from .reply import build_reply
+from .spoken_price import hear_price
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = {"agreement": ("agreement.wav", "agreement.ogg", "agreement.opus", "agreement.mp3", "agreement.m4a", "agreement.txt"),
@@ -60,6 +61,22 @@ def _submit(pool: ThreadPoolExecutor, name: str, fn, *args):
     return pool.submit(contextvars.copy_context().run, _step, name, fn, *args)
 
 
+def listen_again(note: Path, extracted: dict, decision: dict, again) -> tuple[dict, dict | None]:
+    """When the price in a one-item voice deal is in doubt, hear the note again and offer the owner what it sounds like.
+    The prices go on the question and nowhere else; the bill is not shown to the listener. A failure changes nothing."""
+    lines = extracted["agreement"].get("lines") or []
+    if len(lines) != 1 or not any(q["id"].startswith(("voice_rate:", "deal_rate:")) for q in decision["questions"]):
+        return decision, None
+    try:
+        heard = hear_price(note)
+    except Exception as e:  # noqa: BLE001 - the question is already there; this only makes it easier
+        return decision, {"prices": [], "error": type(e).__name__}
+    if not heard["prices"]:
+        return decision, heard
+    lines[0]["heard_prices"] = heard["prices"]
+    return again(extracted), heard
+
+
 def run(case: Path) -> dict:
     t0 = time.time()
     trace = sie.new_trace()
@@ -84,12 +101,15 @@ def run(case: Path) -> dict:
         t_dec = time.perf_counter()
         decision = _step("match + decide", partial(decide, case_id=case.name), extracted, meta["supplier_id"])
         decide_ms = round((time.perf_counter() - t_dec) * 1000)
+        decision, again = _step("listen again", listen_again, paths["agreement"], extracted, decision,
+                                lambda ex: decide(ex, meta["supplier_id"], case_id=case.name))
         reply = _step("reply", build_reply, decision)
     finally:
         sie.current_trace.reset(tok)
     result = {"case": case.name, "inputs": {k: p.name for k, p in paths.items()},
               "formats": sorted({r["kind"] for r in reads.values()}), "reads": reads, "extracted": extracted,
               "decision": decision, "reply": reply, "seconds": round(time.time() - t0, 1),
+              **({"listened_again": again} if again else {}),
               "trace": {"calls": sie.trace_out(trace), "decide_ms": decide_ms,
                         "run_ms": round((time.time() - t0) * 1000)}}
     out = case / "out"

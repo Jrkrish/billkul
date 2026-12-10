@@ -338,3 +338,51 @@ fb9aab6f627dd134760ec29252fa51336e176b20caa13e746b8099aa6991821b *billkul/server
 5e5c9a46397bbefba41c894f86412f9b529b16f2d93855ff4856a4153f6239a4 *tests/test_offline.py
 # 6 Dec 2026 ~23:59: CI fix. GitHub Actions (no SIE key, no network, no cache) failed 2 tests in tests/test_window_owner.py (OwnerLate): an owner notification is guarded, and those tests reached the guard model; locally they passed only from the disk cache. The class now stubs the guard. Reproduced and verified in a fresh clone with no key, cache or env file nearby: 248 tests OK.
 9b54d83dbe4271a8e4443105b342ef6046c0c04e2d466fdee221abe245aebd49 *tests/test_window_owner.py
+
+# 10 Dec 2026 14:51 IST: SPOKEN PRICE READER FROZEN for voice set G. eval/SPOKEN_PRICE_RULE.md was written and hashed (553a37f9...) before any line of billkul/spoken_price.py. Built on sets D, E, F (all seen): first price right 25 -> 43 of 48, one tap 28 -> 46. Pass criterion 3 (decided wrong without asking) is the WRONG column of eval/spoken_price_eval.py; half of set G's bills overcharge so it can fail. Set G is drawn AFTER this entry, with the hash of spoken_price.py as seed. 265 offline tests; 0 decision changes on sets A-F.
+553a37f9517a8d4b97ff82bccd2353d0b41efd789ade397a6d36db158e1103fc *eval/SPOKEN_PRICE_RULE.md
+05d17809aec018fb9830f8565b139390722a3e5efcfd36a85852737c0ba4c5d9 *billkul/spoken_price.py
+ce20e7a2868f27ad381798c35e958942708ebcd7fe1376575c6fba2bb1e65ac1 *billkul/decide.py
+10eb2b90f05e63bcbc651704dfa0977f1133744a48992e3be680aa834538185c *billkul/pipeline.py
+5eadfbc121e3d02679cee85091d45700cde832a5413ebcf37c8ac8b34d28fd46 *billkul/readers.py
+6257b445ce9b92b1962657d122f2bbdf3c4d85f50fb3e8b79134102cfde1a65f *billkul/numbers.py
+32d689d5456002831886792540d3a4267c0ed4b198b614d83e2d43675e3c8c68 *billkul/extract.py
+d5b39cc9f93e1adecf420e0c717a64c1877b27b01c936e2e937537c557006f2a *eval/spoken_price_eval.py
+ae5f47c2342f468d7387b0b3c906810ac5fd05f0442959109d8d01bf255b7355 *eval/voice_eval.py
+1d4874c0b0aedf1d920ee9b4ab0161346a93140af5663d2f43386c0df1f0d5d7 *eval/make_voiceG.py
+0a33cfaba96e3cf603f73a803cc0acc6e55ccdead98bd825d6c0e07ac44e5855 *tests/test_spoken_price.py
+
+# 10 Dec 2026 14:51 IST: voice set G drawn (12 lines), before any recording. Recording n is line n.
+da37b881c88c676dad2537827b98709ac7dfb435670de33b4f3c516e120b4d3c *eval/voiceG/lines.json
+
+# 10 Dec 2026 15:18 IST: voice set G recordings (12 WhatsApp voice notes, mic button, sent 15:12 to 15:16, numbered by send time), hashed BEFORE scoring. Code hashes as in the spoken price freeze entry above, checked unchanged.
+04b45469638274c279a28fafee6862b45d6abbe3b6f930c4ff9c3df343518e4f *eval/voiceG/audio/01.ogg
+dfde70070f7bb1e55790afce220b49d137f03666c1ad73c420425a727dce1535 *eval/voiceG/audio/02.ogg
+3779195aaa9c0cfbd994d34e6ed19812753ca098b9544ffbde8cc4c00df960f2 *eval/voiceG/audio/03.ogg
+a8c118450bde25fb5eadfaaca224d249529bf321aa88e25c2744585daef35f86 *eval/voiceG/audio/04.ogg
+8f4e5d2894381d2207483eb76dcb547ccd7d6cfdcb394e39339387696cc3abe0 *eval/voiceG/audio/05.ogg
+214da5954d460bc5ddfe4c9bfd63ec5ec076feee6e8e3f615ac751fe9ed730a4 *eval/voiceG/audio/06.ogg
+96f133e8b3cd07af19975f2aacf8c38d6071f8ddd658f037eccb17bda45178b6 *eval/voiceG/audio/07.ogg
+fce3f3da5df0112c3a1eaea4571ac2ef59800d4c05cf47e146d4eecce4daa921 *eval/voiceG/audio/08.ogg
+1ed2afbdaeb8f91dfe54d2fad86ebb810e83fed0bf0f6932d81d86d69ac5d15c *eval/voiceG/audio/09.ogg
+e741d26d932fce4041940f36ce78077843a748f5e4929e0b3712ed8539d9695f *eval/voiceG/audio/10.ogg
+63519c1962c0598d1fde4ea6c47956fa39abf0d969024c23e6ae4d1fb5fdc55a *eval/voiceG/audio/11.ogg
+9fe7067b749476c5d9a67c0914010daca3d30a5c31d961e7c671a40817f4fd15 *eval/voiceG/audio/12.ogg
+
+# 10 Dec 2026 15:23 IST: voice set G scored ONCE with the frozen code (eval/spoken_price_G.json). Submitted version -> now, of 12: one tap 6 -> 10, first right 5 -> 9, decided wrong without asking 0 -> 0: all three rules pass. Not better: first price wrong and tapped blind 3 -> 3. No code change after scoring; set G is now seen.
+c01c001dcfd26cbe687017645d0b25cc01e8e07043c8c389186618ae4e8eee0a *eval/spoken_price_G.json
+
+# 10 Dec 2026 16:12 IST: the same files as git stores them (LF line endings), so a clone can check them. Content is identical to the entries above; only line endings differ.
+553a37f9517a8d4b97ff82bccd2353d0b41efd789ade397a6d36db158e1103fc *eval/SPOKEN_PRICE_RULE.md
+9fc2d08ecce2f6e7dc495c18b478bbfbc65092f4b85d2488ed19a842213b9934 *billkul/spoken_price.py
+6055302e66f714a6298f0bf622f1409c271ba39602ffbc55066794b06b7e4269 *billkul/decide.py
+bf2e972fa8708c27b5c17934427df18cddf474cb743f3178517c83cea8054bb2 *billkul/pipeline.py
+8139c8320b8642d24cc591aba2e4205fecef13770c7657f08124d4187de0c305 *billkul/readers.py
+f75c22d5b8e446c2634124b390fef054fbe6bd633bbe429eaee61acc031a8413 *billkul/numbers.py
+84fb39c698db97e7e6bc9ca0742c9445f371bfcbaae47290e41c651baa1ac222 *billkul/extract.py
+d5b39cc9f93e1adecf420e0c717a64c1877b27b01c936e2e937537c557006f2a *eval/spoken_price_eval.py
+dea01c1410861960d143288287f8804ad1fe689d37194317ad8ce4c06f21498a *eval/voice_eval.py
+424d6879ab2fa79930e7c6ddd2732862126ea8d555b764aca604870f6bd4302c *eval/make_voiceG.py
+116370bada24e9d8cf8a36e60710594ddb3fa1ff4fca7f30ef3baccf08857a4a *tests/test_spoken_price.py
+94f42ba40cb0b1e85512e9a57e9abfaefbdcac320010d21b1455d8fe8dcee728 *eval/voiceG/lines.json
+7a4b0a989dd2f05dbd432bb6a0fa20dbce0d99f4c41b58e518928b89dd577562 *eval/spoken_price_G.json

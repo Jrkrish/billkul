@@ -1,0 +1,416 @@
+{
+ "totals": {
+  "G today": {
+   "n": 12,
+   "one_tap": 6,
+   "wrong_first": 6,
+   "wrong_if_tapped_blind": 3,
+   "first": 5,
+   "none": 1,
+   "bill_asked": 9,
+   "bill_right": 3
+  },
+  "G new": {
+   "n": 12,
+   "first": 9,
+   "one_tap": 10,
+   "wrong_first": 3,
+   "wrong_if_tapped_blind": 3,
+   "bill_asked": 9,
+   "bill_right": 3
+  },
+  "all today": {
+   "n": 12,
+   "one_tap": 6,
+   "wrong_first": 6,
+   "wrong_if_tapped_blind": 3,
+   "first": 5,
+   "none": 1,
+   "bill_asked": 9,
+   "bill_right": 3
+  },
+  "all new": {
+   "n": 12,
+   "first": 9,
+   "one_tap": 10,
+   "wrong_first": 3,
+   "wrong_if_tapped_blind": 3,
+   "bill_asked": 9,
+   "bill_right": 3
+  }
+ },
+ "rows": [
+  {
+   "set": "G",
+   "id": "G01",
+   "true": 2960,
+   "billed": 3140,
+   "today": {
+    "offered": [
+     27.0,
+     2907.0,
+     2960.0
+    ],
+    "first": false,
+    "one_tap": true,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     2960.0,
+     2957.0,
+     2992.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G02",
+   "true": 4490,
+   "billed": 4490,
+   "today": {
+    "offered": [
+     90.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     4490.0,
+     4090.0,
+     4492.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G03",
+   "true": 3100,
+   "billed": 3100,
+   "today": {
+    "offered": [
+     21.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     2100.0,
+     2105.0,
+     2120.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   }
+  },
+  {
+   "set": "G",
+   "id": "G04",
+   "true": 2100,
+   "billed": 2100,
+   "today": {
+    "offered": [
+     2100.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     2100.0,
+     3100.0,
+     8100.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G05",
+   "true": 1090,
+   "billed": 1149,
+   "today": {
+    "offered": [
+     1090.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     1090.0,
+     1092.0,
+     1990.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G06",
+   "true": 4840,
+   "billed": 4959,
+   "today": {
+    "offered": [
+     18.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     4840.0,
+     4140.0,
+     3940.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G07",
+   "true": 107,
+   "billed": 110,
+   "today": {
+    "offered": [
+     107.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     160.0,
+     107.0,
+     170.0
+    ],
+    "first": false,
+    "one_tap": true,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   }
+  },
+  {
+   "set": "G",
+   "id": "G08",
+   "true": 1010,
+   "billed": 1010,
+   "today": {
+    "offered": [
+     1010.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     1010.0,
+     1030.0,
+     1200.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G09",
+   "true": 616,
+   "billed": 616,
+   "today": {
+    "offered": [
+     616.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     616.0,
+     416.0,
+     6016.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "right",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G10",
+   "true": 199,
+   "billed": 212,
+   "today": {
+    "offered": [
+     103.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     199.0,
+     1099.0,
+     2199.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  },
+  {
+   "set": "G",
+   "id": "G11",
+   "true": 909,
+   "billed": 942,
+   "today": {
+    "offered": [
+     100.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     9090.0,
+     8990.0,
+     9290.0
+    ],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": true,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": true
+   }
+  },
+  {
+   "set": "G",
+   "id": "G12",
+   "true": 4970,
+   "billed": 4970,
+   "today": {
+    "offered": [],
+    "first": false,
+    "one_tap": false,
+    "wrong_first": false,
+    "none": true,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   },
+   "listening_changed_the_decision": false,
+   "new": {
+    "offered": [
+     4970.0,
+     4977.0,
+     4917.0
+    ],
+    "first": true,
+    "one_tap": true,
+    "wrong_first": false,
+    "none": false,
+    "bill": "asked",
+    "wrong_if_tapped_blind": false
+   }
+  }
+ ]
+}

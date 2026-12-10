@@ -1,0 +1,114 @@
+{
+ "about": "Voice set G: the fair test of eval/SPOKEN_PRICE_RULE.md. Drawn by eval/make_voiceG.py with the frozen reader's hash as seed, hashed in eval/FROZEN.txt before recording. Recording n is line n.",
+ "seed": "9fc2d08ecce2f6e7dc495c18b478bbfbc65092f4b85d2488ed19a842213b9934",
+ "lines": [
+  {
+   "id": "G01",
+   "say": "Gupta ji, rate untees sau saath, Bournvita paintees peti.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-BRV-500",
+   "qty": 35,
+   "rate": 2960,
+   "bill_rate": 3140
+  },
+  {
+   "id": "G02",
+   "say": "Gupta ji, Aashirvaad aata paanch kilo wala nau katta, chavaalis sau nabbe rate.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-AAS-5K",
+   "qty": 9,
+   "rate": 4490,
+   "bill_rate": 4490
+  },
+  {
+   "id": "G03",
+   "say": "Gupta ji, rate iktees sau, Wagh Bakri chai tees peti.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-WAG-1K",
+   "qty": 30,
+   "rate": 3100,
+   "bill_rate": 3100
+  },
+  {
+   "id": "G04",
+   "say": "Agrawal ji, Horlicks barah peti, ikkees sau rate.",
+   "supplier": "SUP-AGRAWAL",
+   "sku": "SKU-HOR-500",
+   "qty": 12,
+   "rate": 2100,
+   "bill_rate": 2100
+  },
+  {
+   "id": "G05",
+   "say": "Jain ji, rate ek hazaar nabbe, Marie Gold biscuit teen carton.",
+   "supplier": "SUP-JAIN",
+   "sku": "SKU-BRT-MRI",
+   "qty": 3,
+   "rate": 1090,
+   "bill_rate": 1149
+  },
+  {
+   "id": "G06",
+   "say": "Jain ji, rate adtaalis sau chaalis, Parle-G chhota das carton.",
+   "supplier": "SUP-JAIN",
+   "sku": "SKU-PGS-100",
+   "qty": 10,
+   "rate": 4840,
+   "bill_rate": 4959
+  },
+  {
+   "id": "G07",
+   "say": "Gupta ji, Vim bar saat peti, ek sau saat rate.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-VIM-BAR",
+   "qty": 7,
+   "rate": 107,
+   "bill_rate": 110
+  },
+  {
+   "id": "G08",
+   "say": "Agrawal ji, Colgate tees peti, rate ek hazaar das.",
+   "supplier": "SUP-AGRAWAL",
+   "sku": "SKU-CLG-200",
+   "qty": 30,
+   "rate": 1010,
+   "bill_rate": 1010
+  },
+  {
+   "id": "G09",
+   "say": "Gupta ji, Maggi chaar wala unnees peti, chhah sau solah wala rate.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-MAG-04",
+   "qty": 19,
+   "rate": 616,
+   "bill_rate": 616
+  },
+  {
+   "id": "G10",
+   "say": "Gupta ji, rate ek sau ninyaanave, Wheel powder nau peti.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-WHL-1K",
+   "qty": 9,
+   "rate": 199,
+   "bill_rate": 212
+  },
+  {
+   "id": "G11",
+   "say": "Mehta ji, Fortune tel ek litre wala sattais peti, rate nau sau nau.",
+   "supplier": "SUP-MEHTA",
+   "sku": "SKU-FOR-1L",
+   "qty": 27,
+   "rate": 909,
+   "bill_rate": 942
+  },
+  {
+   "id": "G12",
+   "say": "Gupta ji, Haldiram bhujia chaudah carton, unchaas sau sattar wala rate.",
+   "supplier": "SUP-GUPTA",
+   "sku": "SKU-HLD-500",
+   "qty": 14,
+   "rate": 4970,
+   "bill_rate": 4970
+  }
+ ]
+}

@@ -51,6 +51,16 @@ def _is_voice(agr: dict) -> bool:
     return str(agr.get("source") or "").lower().endswith((".ogg", ".opus", ".wav", ".mp3", ".m4a"))
 
 
+def _heard_options(line: dict, past: list[float] = ()) -> list[str]:
+    """Prices heard on listening again (spoken_price.py), best first, then recent rates. They are only offered to the owner."""
+    return [f"{r:g}" for r in dict.fromkeys([*line["heard_prices"], *past])] if line.get("heard_prices") else []
+
+
+def _again(line: dict) -> str:
+    hp = line.get("heard_prices")
+    return f"On listening again it sounds most like Rs {hp[0]:g}. " if hp else ""
+
+
 def _sku_name(sku: str) -> str:
     return next(r["name"] for r in catalog() if r["sku"] == sku)
 
@@ -68,12 +78,13 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
     used: dict = {}
     extra_claims: list[dict] = []
 
-    def ask(qid: str, text: str, kind: str, options: list | None = None, audience: str = "owner"):
+    def ask(qid: str, text: str, kind: str, options: list | None = None, audience: str = "owner", type_it: bool = False):
         """Return the answer if given; otherwise record an open question and return None."""
         if qid in answers and answers[qid] not in (None, ""):
             used[qid] = answers[qid]
             return answers[qid]
-        questions.append({"id": qid, "text": text, "kind": kind, "options": options or [], "audience": audience})
+        questions.append({"id": qid, "text": text, "kind": kind, "options": options or [], "audience": audience,
+                          **({"type_it": True} if type_it else {})})   # type_it: the options are guesses, another number is fine
         return None
 
     def _drop_own(rows: list[dict]) -> list[dict]:
@@ -266,8 +277,8 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 opts = "; ".join(f"Rs {float(p['rate']):g} on {p['date']} ({p['invoice_no']})" for p in past)
                 ans = ask(f"voice_rate:{sku}",
                           f"The voice note sounds like Rs {heard:g} for {L['name']} (heard: \"{a.get('evidence', '')}\"), but "
-                          f"{sup['name']}'s recent bills for it were {opts}. Play the voice note: which rate was agreed?",
-                          "pick_rate", [f"{r:g}" for r in sorted({heard, *distinct})])
+                          f"{sup['name']}'s recent bills for it were {opts}. {_again(a)}Play the voice note: which rate was agreed?",
+                          "pick_rate", _heard_options(a, distinct) or [f"{r:g}" for r in sorted({heard, *distinct})], type_it=bool(a.get("heard_prices")))
                 if ans is not None:
                     agreed_rate = float(ans)
                     src = {"kind": "answer", "question": f"voice_rate:{sku}", "asked": "owner"}
@@ -282,8 +293,9 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 heard = float(agreed_rate)
                 ans = ask(f"voice_rate:{sku}",
                           f"The voice note sounds like Rs {heard:g} for {L['name']} (heard: \"{a.get('evidence', '')}\"), the bill "
-                          f"says Rs {float(b['rate']):g}, and there is no recent bill from {sup['name']} to compare. Play the voice "
-                          f"note: what rate was agreed?", "number", [])
+                          f"says Rs {float(b['rate']):g}, and there is no recent bill from {sup['name']} to compare. {_again(a)}Play the voice "
+                          f"note: what rate was agreed?", "pick_rate" if a.get("heard_prices") else "number", _heard_options(a),
+                          type_it=bool(a.get("heard_prices")))
                 if ans is not None:
                     agreed_rate = float(ans)
                     src = {"kind": "answer", "question": f"voice_rate:{sku}", "asked": "owner"}
@@ -302,8 +314,8 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
         if a and agreed_rate is None and basis in ("stated", "not_mentioned") and _is_voice(agr) and \
                 not any(q["id"] == f"deal_rate:{sku}" for q in questions):
             ans = ask(f"deal_rate:{sku}", f"The voice note for {L['name']} names no rate that could be read (heard: "
-                      f"\"{a.get('evidence', '')}\"). The bill says Rs {float(b['rate']):g}. Play the voice note: what rate was agreed?",
-                      "number", [])
+                      f"\"{a.get('evidence', '')}\"). The bill says Rs {float(b['rate']):g}. {_again(a)}Play the voice note: what rate was agreed?",
+                      "pick_rate" if a.get("heard_prices") else "number", _heard_options(a), type_it=bool(a.get("heard_prices")))
             if ans is not None:
                 agreed_rate = float(ans)
                 src = {"kind": "answer", "question": f"deal_rate:{sku}", "asked": "owner"}
