@@ -20,7 +20,7 @@ import yaml
 from . import sie, warm
 from .decide import decide
 from .extract import extract_agreement, extract_challan, extract_invoice
-from .readers import read_any
+from .readers import AUDIO_FORMATS, read_any
 from .reply import build_reply
 from .spoken_price import hear_price
 
@@ -64,8 +64,13 @@ def _submit(pool: ThreadPoolExecutor, name: str, fn, *args):
 def listen_again(note: Path, extracted: dict, decision: dict, again) -> tuple[dict, dict | None]:
     """When the price in a one-item voice deal is in doubt, hear the note again and offer the owner what it sounds like.
     The prices go on the question and nowhere else; the bill is not shown to the listener. A failure changes nothing."""
+    if note.suffix.lower() not in AUDIO_FORMATS:  # a typed chat: nothing to hear
+        return decision, None
     lines = extracted["agreement"].get("lines") or []
-    if len(lines) != 1 or not any(q["id"].startswith(("voice_rate:", "deal_rate:")) for q in decision["questions"]):
+    # pair / match: which item it is comes first, and its answer can open the price question. That answer is applied at
+    # once, with no model call, so the note is heard now (fix, 10 Dec 2026: those questions came up with no prices).
+    doubt = ("voice_rate:", "deal_rate:", "pair:", "match:agreed:")
+    if len(lines) != 1 or not any(q["id"].startswith(doubt) for q in decision["questions"]):
         return decision, None
     try:
         heard = hear_price(note)

@@ -105,6 +105,13 @@ class Asking(unittest.TestCase):
             d = decide(heard(12.0, [838.0, 830.0]), "SUP-GUPTA", {VR: ans}, matcher=matcher)
             self.assertAlmostEqual(d["payment_voucher"]["withheld"], 6 * (850 - int(ans)) * 1.18, places=2)
 
+    def test_misheard_offers_are_not_called_final_after_an_answer(self):
+        ex = papers(18.0)
+        ex["agreement"]["lines"][0]["offers"] = [47.0, 44.0]
+        said = lambda a: " ".join(c["detail"] for c in decide(ex, "SUP-GUPTA", a, matcher=matcher)["checks"]) +             " ".join(map(str, decide(ex, "SUP-GUPTA", a, matcher=matcher)["notes"]))  # noqa: E731
+        self.assertIn("rates discussed", said({}))
+        self.assertNotIn("rates discussed", said({VR: "830"}))
+
     def test_no_rate_read_at_all(self):
         q = self.q(decide(heard(None, [830.0]), "SUP-GUPTA", {}, matcher=matcher), DR)
         self.assertEqual((q["kind"], q["options"]), ("pick_rate", ["830"]))
@@ -140,6 +147,49 @@ class ListeningAgain(unittest.TestCase):
         self.assertTrue(h.called)
         self.assertEqual(d["questions"][0]["options"], ["830"])
         self.assertEqual(ex["agreement"]["lines"][0]["heard_prices"], [830.0])   # kept, so a later re-decide shows them too
+
+    def test_also_when_the_item_must_be_settled_first(self):
+        """Found 10 Dec building a demo from set G note 06 (4,840): the item question came first, and the price question
+        that opened after its answer had no prices to tap, because the note was never heard again."""
+        for verdict, qid in (("no_match", "pair:wo purana maal"), ("ask", "match:agreed:wo purana maal")):
+            def m(text, alt=None, verdict=verdict):
+                return {**matcher(text, alt), "verdict": verdict if text == "wo purana maal" else "matched"}
+            ex = papers(850.0)                                           # heard as billed: only the item question opens
+            ex["agreement"]["lines"][0].update(item_text="wo purana maal", item_text_roman="wo purana maal", rate=18.0 if verdict == "no_match" else 850.0)
+            dec = lambda e, a=None: decide(e, "SUP-GUPTA", a, matcher=m)  # noqa: E731
+            with self.subTest(qid), mock.patch.object(pipeline, "hear_price", return_value={"prices": [830.0]}) as h:
+                first, _ = pipeline.listen_again(Path("deal.ogg"), ex, dec(ex), dec)
+                self.assertEqual([q["id"] for q in first["questions"]], [qid])
+                self.assertTrue(h.called)
+                if verdict == "no_match":
+                    after = dec(ex, {qid: "yes"})["questions"]
+                    self.assertEqual([(q["id"], q["options"]) for q in after], [(VR, ["830"])])
+
+    def test_a_typed_chat_is_never_listened_to(self):
+        for issues in ([], ["rate"]):
+            ex = papers(18.0, source="agreement.txt")
+            ex["agreement"]["lines"][0].update(item_text="wo purana maal", item_text_roman=None, number_issues=issues)
+            none = lambda t, alt=None: {**matcher(t, alt), "verdict": "no_match" if t == "wo purana maal" else "matched"}  # noqa: E731
+            dec = lambda e: decide(e, "SUP-GUPTA", matcher=none)  # noqa: E731
+            with self.subTest(issues), mock.patch.object(pipeline, "hear_price", return_value={"prices": [830.0]}) as h:
+                d, n = pipeline.listen_again(Path("agreement.txt"), ex, dec(ex), dec)
+                self.assertTrue(d["questions"])
+                self.assertFalse(h.called)
+                self.assertIsNone(n)
+
+    def test_also_on_the_question_about_a_number_not_in_the_words(self):
+        ex = papers(27.0)
+        ex["agreement"]["lines"][0]["number_issues"] = ["rate"]
+        (d, _), h = self.again(ex)
+        self.assertTrue(h.called)
+        q = next(x for x in d["questions"] if x["id"] == DR)
+        self.assertEqual((q["kind"], q["options"], q.get("type_it")), ("pick_rate", ["830"], True))
+
+    def test_a_doubtful_quantity_gets_no_price_buttons(self):
+        ex = papers(850.0)
+        ex["agreement"]["lines"][0].update(number_issues=["qty"], heard_prices=[830.0])
+        q = next(x for x in decide(ex, "SUP-GUPTA", {}, matcher=matcher)["questions"] if x["id"].startswith("deal_qty:"))
+        self.assertEqual((q["kind"], q["options"]), ("number", []))
 
     def test_failure_leaves_the_question_as_it_was(self):
         (d, n), _ = self.again(papers(12.0), err=RuntimeError("SIE is down"))

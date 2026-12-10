@@ -386,3 +386,17 @@ dea01c1410861960d143288287f8804ad1fe689d37194317ad8ce4c06f21498a *eval/voice_eva
 116370bada24e9d8cf8a36e60710594ddb3fa1ff4fca7f30ef3baccf08857a4a *tests/test_spoken_price.py
 94f42ba40cb0b1e85512e9a57e9abfaefbdcac320010d21b1455d8fe8dcee728 *eval/voiceG/lines.json
 7a4b0a989dd2f05dbd432bb6a0fa20dbce0d99f4c41b58e518928b89dd577562 *eval/spoken_price_G.json
+
+# 10 Dec 2026 16:40 IST: AFTER set G was scored: wiring fix, reader unchanged. Building a demo case from G06 showed that on 3 of the 8 price questions of set G no prices were offered on the screen: listen_again did not run when an item question (pair / match) came first, and the question about a number not in the deal's words had no buttons. Fixed in pipeline.py and decide.py, tests first (269 offline tests, 0 decision changes on sets A-F). On the screen for set G: right price among the buttons 4 of 8 before the fix, 6 of 8 after. What the reader hears (10 of 12, 9 first) is the same file and the same score. Screen: an answered price replaces the misheard one in the Agreed column.
+05d17809aec018fb9830f8565b139390722a3e5efcfd36a85852737c0ba4c5d9 *billkul/spoken_price.py
+88bbcde358f26033e0e403d90fa1bc4398e1d235fd968b4bb83ffeae9751a436 *billkul/pipeline.py
+700497c185955b5e293b587b5728953411e2a7a515fac77520b98d92c530a6dd *billkul/decide.py
+6d0119fd34b41bc39ae202f40589b63113861327b8ff9b0c5a1609ebb66cbc65 *web/index.html
+e2e6fc65e63591eef0a46b00c959299827946d8049c7d3a6b3fb7ef2f464919a *tests/test_spoken_price.py
+
+# 10 Dec 2026 18:03 IST: replaces the hashes of the 16:40 entry. Two corrections to the same wiring change, found in review: a typed chat is never sent to the listener, and an answered 'same rate as last time' keeps those words on the screen. 270 offline tests, 0 decision changes on sets A-F, set G scores identical, reader unchanged. Hashes are of the files as git stores them (LF line endings).
+9fc2d08ecce2f6e7dc495c18b478bbfbc65092f4b85d2488ed19a842213b9934 *billkul/spoken_price.py
+56805d95af5574670d45617dd75317d8ee48d14d1fa5edcc4cd4a6ae4c26916e *billkul/pipeline.py
+a025157b87762d14d758b9840ea863df21362d30411dcbc1b41a4f5494a97a5b *billkul/decide.py
+71e49baabf4805e252de1091ef6a2d1658a02b38e73aa463bba890c039a28b93 *web/index.html
+7c5f652e94cbf732105f8f15fe416021f627e0ff0ada2a9bfa84702122f67186 *tests/test_spoken_price.py

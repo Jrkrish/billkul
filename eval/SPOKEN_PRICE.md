@@ -23,6 +23,10 @@
 
 The third rule is a safety check, not a gain: heard prices only go onto the owner's question, so the new reader can't decide anything by design.
 
+**On the screen it is fewer than 10.** The table scores what the reader heard. Billkul asked about the price on only 8 of the 12 bills (the other 4 were settled without a price question). On those 8, the right price was a button on **6**, and the first button on 5.
+
+With the code as it was when set G was scored it would have been 4 of 8, not 6: building a demo case from note G06 the same day showed that 3 price questions came up with no buttons. The note was not heard again when the question "which item is this?" came first, and one older price question had never been given the buttons. Fixed in `pipeline.py` and `decide.py` with tests; the reader (`spoken_price.py`) was not touched, so the scores above stand.
+
 **What did not improve.** The first price is still wrong on 3 of 12, and on those 3 an owner who taps it without playing the note gets a wrong payment or a wrong hold. The submitted version would also have 3 (if the owner accepted the price it says it heard). So the question still asks the owner to play the note.
 
 **The misses:**
@@ -47,8 +51,8 @@ Every note: [spoken_price_G.json](spoken_price_G.json), [spoken_price_DEF.json](
 
 **It decides nothing by itself.** On the 60 bills behind all these notes, listening again changed 0 decisions.
 
-**Nothing else moved.** 0 decision changes on 106 earlier deals (sets A to F, which don't use the new path), the nine demo cases end the same, 265 offline tests pass.
+**Nothing else moved.** 0 decision changes on 106 earlier deals (sets A to F, which don't use the new path), the nine demo cases end the same, 270 offline tests pass.
 
-**Cost.** Only when a price is in doubt: four more Whisper calls, about 160 credits ($0.0016). All five readings without a cache took 7 to 9 seconds on three notes.
+**Cost.** Voice notes only, when the price or the item is in doubt: four more Whisper calls, about 160 credits ($0.0016). Without a cache it took 7 to 9 seconds on three notes and 22 seconds on a later run. A whole live bill took 61 seconds with the models awake.
 
 **Known limits.** One item per note. "barah sau, pachaas peti" (1,200, 50 boxes) sounds the same as "barah sau pachaas" (1,250). "teis" (23) and "tees" (30) are often written alike. The treated copies need ffmpeg; without it two readings are used. These questions are answered on Billkul's screen, not over WhatsApp.

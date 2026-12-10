@@ -402,7 +402,7 @@ function questionsHtml(r){
 function said(L){
   const bits = [];
   for(const k of ["agreed","received","billed"]){ const m = L[k]; if(!m) continue; const t = m.item_text || m.desc; if(t) bits.push(`<span class="${hasHi(t)?"hi":""}">${esc(t)}</span>`); }
-  const conf = Math.min(...["agreed","received","billed"].filter(k=>L[k]&&L[k].match).map(k=>L[k].match.confidence));
+  const conf = Math.min(...["agreed","received","billed"].filter(k=>L[k]&&L[k].match&&L[k].match.verdict!=="paired_by_owner").map(k=>L[k].match.confidence));
   const sure = isFinite(conf) && conf < 0.9 ? ` <span class="unsure">(matched, ${Math.round(conf*100)}% sure: please glance)</span>` : "";
   return `<div class="said">as written: ${bits.join(" · ")}${sure}</div>`;
 }
@@ -458,7 +458,10 @@ function recHtml(r){
   const d = r.decision; const dn = d.debit_note;
   const rows = d.lines.map(L=>{
     const a = L.agreed, rc = L.received, b = L.billed, res = L.result;
-    const agreed = !a ? `<span class="red">not in the deal</span>` : (a.rate!=null ? `${a.qty??"?"} ${esc(a.unit||"")} @ ${rs(a.rate)}${(a.offers||[]).length>1?`<div class="said">talked ${a.offers.map(rs).join(", then ")}</div>`:""}` : `${a.qty??"?"} ${esc(a.unit||"")}, rate ${esc(String(a.rate_basis).replaceAll("_"," "))}`);
+    // a price the owner or supplier answered replaces the one heard: show what was agreed, and what was heard under it
+    const fixed = a && res && res.agreed_rate!=null && (res.rate_source||{}).kind==="answer" && Number(a.rate)!==Number(res.agreed_rate);
+    const agreed = !a ? `<span class="red">not in the deal</span>` : fixed ?
+      `${a.qty??"?"} ${esc(a.unit||"")} @ ${rs(res.agreed_rate)}${a.rate!=null ? `<div class="said">first heard as ${rs(a.rate)}</div>` : ["stated","not_mentioned",undefined,null].includes(a.rate_basis) ? "" : `<div class="said">said: rate ${esc(String(a.rate_basis).replaceAll("_"," "))}</div>`}` : (a.rate!=null ? `${a.qty??"?"} ${esc(a.unit||"")} @ ${rs(a.rate)}${(a.offers||[]).length>1?`<div class="said">talked ${a.offers.map(rs).join(", then ")}</div>`:""}` : `${a.qty??"?"} ${esc(a.unit||"")}, rate ${esc(String(a.rate_basis).replaceAll("_"," "))}`);
     const recv = rc ? `${rc.qty}` : `<span class="red">not on the slip</span>`;
     const billed = b ? `${b.qty} @ ${rs(b.rate)}` : `not on this bill`;
     const allowed = res ? rs(res.allowed) : "";

@@ -216,9 +216,11 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
             a = dict(a)
             for field in a["number_issues"]:
                 said = a.get("evidence") or a.get("item_text")
+                hp = bool(field == "rate" and a.get("heard_prices"))
                 ans = ask(f"deal_{field}:{sku}",
                           f"The deal for {L['name']}: Billkul read {field} {a.get(field):g}, but that number is not in the words "
-                          f"of the deal (\"{said}\"). What {field} was agreed?", "number", [])
+                          f"of the deal (\"{said}\"). {_again(a) if hp else ''}What {field} was agreed?",
+                          "pick_rate" if hp else "number", _heard_options(a) if hp else [], type_it=hp)
                 check(f"deal_{field}_read", ans is not None,
                       f"{L['name']}: {field} {a.get(field):g} not found in the deal's words" + (f" -> owner: {ans}" if ans is not None else ""), ev)
                 a[field] = float(ans) if ans is not None else a.get(field)
@@ -321,7 +323,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
                 src = {"kind": "answer", "question": f"deal_rate:{sku}", "asked": "owner"}
             check("deal_rate_heard", ans is not None, f"{L['name']}: no rate heard in the voice note" +
                   (f" -> owner: Rs {float(ans):g}" if ans is not None else ""), ev)
-        if a and len(a.get("offers") or []) > 1:
+        if a and len(a.get("offers") or []) > 1 and (src or {}).get("kind") != "answer":  # an answer replaces what was heard
             notes.append(f"{L['name']}: rates discussed {a['offers']} -> final ₹{a['rate']:g}")
         billed_qty, billed_rate = float(b["qty"]), float(b["rate"])
         recv_qty = float(r_["qty"]) if r_ and r_.get("qty") is not None else None
