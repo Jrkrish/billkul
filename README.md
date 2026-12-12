@@ -258,6 +258,25 @@ The smaller models were as safe but asked the owner more often, so no model chan
 
 **Speed:** with warm models a full bill, Hindi reply included, took **30 s** (6 Dec, sample bill, 17 SIE calls, cache off: [eval/timing/warm_bill.json](eval/timing/warm_bill.json)). The live runs on 4 Dec took 233 to 393 s from cold, almost all of it two models waking up; the approval server now wakes them in the background as papers arrive (not yet timed live).
 
+### Two fixes on 12 Dec 2026: before and after
+
+Both faults were found by tests of the product version (`product` branch, still on the developer's laptop) on 11 Dec, and the same fixes were made here. Each has a test that failed first: `tests/test_slip_count.py` and `tests/test_half_gst.py`.
+
+**1. A size in an item's name was read as the count.** When a printed delivery slip is photographed, the photo reader gives the table one cell per line, so an item's line holds only its name. A check meant to correct the model then took the size in the name for the count. Three demo bills, each with a new photographed printed slip (made on the computer), same models:
+
+| Slip says | Count read before | Count read after |
+| --- | --- | --- |
+| TATA SALT IODISED 1KG: 10 bags | 1 | **10** |
+| FORTUNE SOYABEAN OIL 15 LTR TIN: 10 tins | 15 | **10** |
+| SURF EXCEL EASY WASH 1KG: 12 cartons | 1 | **12** |
+| BESAN 500G: 20 packets | 500 | **20** |
+
+Before, Billkul worked out ₹2,385 to hold on the salt bill and ₹15,316.40 on the Surf bill for goods that had all arrived; after, ₹0 on both (each still asks its usual question). The oil bill held ₹500 for freight both times: 15 is more than the 10 billed, so the wrong count did no harm there. Handwritten slips are written one line per item and were already read right.
+
+**2. Half the GST rate.** A till receipt prints "CGST 9%" and "SGST 9%", and the model gave 9 as the GST rate of each line, so a claim got half its GST. 2.5%, 9% and 14% are never a whole GST rate on goods, only one half of 5%, 18% and 28%, so such a rate is now made whole. On a made-up till receipt with four lines at 18%: read as 9% before, **18%** after.
+
+**What did not change:** the decision on every deal of sets A to F (106 deals; the results above are as they were), the 9 demo bills and the spoken-price bill. Offline tests: 270 before, 281 after.
+
 Each stage scored on its own, item matching layer by layer, voice set D, the earlier sets A and B and how to read all of it: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Live on WhatsApp
@@ -298,7 +317,7 @@ uv run python -m tests.wa_e2e                                # WhatsApp loop aga
 PROVIDER=twilio uv run python -m tests.wa_e2e                # the same loop as Twilio
 ```
 
-248 offline tests; [GitHub Actions](https://github.com/Jrkrish/billkul/actions/workflows/tests.yml) runs them on every push. Many pin a failure first found in an eval set or on live WhatsApp.
+281 offline tests; [GitHub Actions](https://github.com/Jrkrish/billkul/actions/workflows/tests.yml) runs them on every push. Many pin a failure first found in an eval set or on live WhatsApp.
 
 ## Repository layout
 

@@ -216,22 +216,89 @@ def _hindi_number_present(v: float, source: str) -> bool:
     return any(w in s for w in HINDI_NUM.get(int(v), []))
 
 
+_SIZED = re.compile(r"\d+(?:[./x*]\d+)*\s*-?\s*(?:kgs?|kilo|g|gms?|grams?|mg|l|ltrs?|litres?|liters?|ml|mm|cm|m|mtrs?|meters?|metres?|inch(?:es)?|in|ft|feet|sqmm|w|watts?|a|amp|v|hp|\"|''|wala|वाला|किलो|ग्राम|लीटर|इंच)(?![a-z])|\d+\s*[/x*]\s*\d+", re.I)
+
+
+def slip_count(line: str) -> float | None:
+    """How many, on one line of a delivery slip, when the line makes it plain: the number after a dash, colon or equals
+    sign at its end, or the only number left once pack sizes (1 kg, 5m, 1/2, 20W) are taken away. None when it is not plain."""
+    s = re.sub(r"\([^)]*\)", " ", line or "").translate(str.maketrans("०१२३४५६७८९", "0123456789")).strip()
+    m = re.search(r"(?:\s[-–—]|[:=])\s*(\d+(?:\.\d+)?)\s*[^\W\d_]*\.?\s*$", s)
+    if m:
+        return float(m.group(1))
+    left = re.findall(r"(?<![\w./])\d+(?:\.\d+)?(?![\w./])", _SIZED.sub(" ", s))
+    return float(left[0]) if len(left) == 1 and _SIZED.search(s) else None
+
+
+_COUNTED = re.compile(r"(?<![\w./\-])(\d+(?:\.\d+)?)\s*(?:pcs?|nos?|pieces?|sets?|pairs?|bags?|box(?:es)?|pkts?|packets?|tins?|peti|petti|cartons?|ctns?|bkts?|buckets?|rolls?|bundles?|bndls?|dozens?|doz|kgs?|ltrs?|mtrs?|meters?|metres?|feet|ft|bori|katta|cans?|jars?|bottles?|units?)\b", re.I)
+
+
+def _cells(lines: list[str], at: int, starts: list[int], before: bool, row: int) -> str:
+    """The slip's text between this item's line and the next item's (or, when counts stand before the names, the one before it), without
+    the number of the row. Only lines that can be a cell count: a number with or without a unit, or a unit alone; not "dt 11/12"."""
+    here = lines[max([i for i in starts if i < at], default=-1) + 1:at] if before else lines[at + 1:min([i for i in starts if i > at], default=len(lines))]
+    s = " ".join(x.strip(" |\t") for x in here if re.fullmatch(r"[\s|]*(?:\d+(?:\.\d+)?[.)]?\s*(?:[^\W\d_]{1,10}\.?)?|[^\W\d_]{1,10}\.?)[\s|]*", x))
+    number = rf"^\s*{row}[.)]?(?=\s)" if before else rf"(?<=\s){row + 1}[.)]?\s*$"
+    rest = re.sub(number, " ", s)
+    return rest if re.search(r"\d", rest) else s
+
+
+def _count_from_cells(ln: dict, name_line: str, cells: str) -> None:
+    """The photo reader gives a printed table one cell per line, so an item's own line holds only its name, and a number on it is a size or the
+    row's number, never the count (live run, 11 Dec 2026: 75 fans of 48 inch were read as 48). The count is in the cells next to it: the
+    model's number stays when it is written there; else the one number with a unit is taken; else a person is asked."""
+    counted = [float(n) for n in _COUNTED.findall(cells)]
+    numbers_ = [float(n) for n in re.findall(r"(?<![\w./\-])\d+(?:\.\d+)?(?![\w./\-])", cells)] + counted
+    q = ln.get("qty")
+    if q is None or float(q) in numbers_:
+        if q is not None and float(q) in counted:
+            ln["count_plain"] = True
+        return
+    ln["qty_model"] = q
+    if len(set(counted)) == 1:
+        ln["qty"], ln["qty_fixed_by_code"], ln["count_plain"] = counted[0], True, True
+    else:
+        ln["qty"], ln["qty_unsure"] = None, name_line.strip()
+
+
 def extract_challan(read: dict) -> dict:
     rec = _llm_json("Extract what was DELIVERED according to this delivery slip / challan.", read["text"], CHALLAN_SCHEMA, 600)
     if rec is None:  # unreadable model answer: nothing counts as received, so nothing is paid without a person
-        rec = {"supplier_mention": None, "date": None, "notes": "the slip could not be read: the model's answer was cut off", "lines": []}
-    for ln in rec["lines"]:
+        rec = {"supplier_mention": None, "date": None, "notes": "the slip could not be read: the model's answer was cut off", "lines": [], "unread": True}
+    taken: dict[str, int] = {}
+    slip = read["text"].splitlines()
+    starts = [i for i, s in enumerate(slip) if any((n := _squash(x.get("item_text") or "")) and n in _squash(s) for x in rec["lines"])]
+    counts_first = bool(starts) and bool(_COUNTED.search(" ".join(slip[:starts[0]]))) and not _COUNTED.search(" ".join(slip[starts[-1] + 1:]))
+    for row, ln in enumerate(rec["lines"], 1):
         ln["evidence_found"] = evidence_ok(ln.get("evidence", ""), read["text"])
         # fix (after eval set A, e25): the quantity must be a number written on that line. The model once
         # subtracted a "2 carton kam" note from "18 carton" and returned 16. Code restores the written number.
         # Find the slip line that names this item (spacing/case ignored) and take the number written on it.
         item = _squash(ln.get("item_text") or "")
-        src_lines = [s for s in read["text"].splitlines() if item and item in _squash(s)]
+        src_at = [i for i, s in enumerate(slip) if item and item in _squash(s)]
+        nth = taken[item] = taken.get(item, -1) + 1
+        if len(src_at) > 1 and nth < len(src_at):   # one name on two lines of the slip: each keeps its own (audit, 11 Dec 2026)
+            src_at = src_at[nth:]
+        src_lines = [slip[i] for i in src_at]
+        if src_lines and re.search(r"\d", src_lines[0]) and slip_count(src_lines[0]) is None and re.sub(r"\D", "", _squash(src_lines[0]).replace(item, "", 1)) in ("", str(row)):
+            cells = _cells(slip, src_at[0], starts, counts_first, row)
+            if re.search(r"\d", cells):
+                _count_from_cells(ln, src_lines[0], cells)
+                continue
         line_nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\(.*?\)", "", src_lines[0]))] if src_lines else []
         if ln.get("qty") is not None and line_nums and float(ln["qty"]) not in line_nums:
             ln["qty_model"] = ln["qty"]
+            if slip_count(src_lines[0]) is None and any(abs(a - b) == float(ln["qty"]) for a in line_nums for b in line_nums if a != b):
+                ln["qty"], ln["qty_unsure"] = None, src_lines[0].strip()   # "18 carton 2 kam": 18, or 16? a person says
+                continue
             ln["qty"] = line_nums[-1]
             ln["qty_fixed_by_code"] = True
+        count = slip_count(src_lines[0]) if src_lines else None
+        if count is not None:
+            ln["count_plain"] = True   # the slip itself says how many, so the number is not a size
+        if count is not None and ln.get("qty") is not None and float(ln["qty"]) != count:
+            ln.setdefault("qty_model", ln["qty"])
+            ln["qty"], ln["qty_fixed_by_code"] = count, True
     rec["source"] = read["source"]
     return rec
 
@@ -306,11 +373,23 @@ def extract_invoice(read: dict) -> dict:
         llm = _llm_json("Extract this supplier tax invoice. Copy numbers exactly as printed.", md or text, INVOICE_SCHEMA, 1200)
         if llm is None:  # unreadable fallback: keep the table parse, marked as not adding up, so a person checks it
             rec.update({"method": "table_parse_unchecked", "arithmetic_ok": False})
-            return rec
+            return _whole_gst(rec)
         llm.update({"source": read["source"], "method": "llm_fallback"})
         llm["freight"] = llm.get("freight") or 0.0
         llm["arithmetic_ok"] = _sums_ok(llm)
-        return llm
+        return _whole_gst(llm)
+    return _whole_gst(rec)
+
+
+HALF_GST = (2.5, 9, 14)   # CGST or SGST alone: never the whole GST rate on goods
+
+
+def _whole_gst(rec: dict) -> dict:
+    """A till receipt prints "CGST 9%" and "SGST 9%", and 9 was taken as the rate of each line, so a claim got half its GST
+    (found with the product version on 11 Dec 2026). A half rate is made whole."""
+    for ln in rec.get("lines") or []:
+        if ln.get("gst_rate") in HALF_GST:
+            ln["gst_rate"] = 2 * ln["gst_rate"]
     return rec
 
 

@@ -332,7 +332,7 @@ def decide(extracted: dict, supplier_id: str, answers: dict | None = None, match
         units = {k: unit_norm(v.get("unit")) for k, v in (("agreed", a), ("received", r_), ("billed", b)) if v}
         # quantity: bill vs what arrived
         if recv_qty is None:
-            ans = ask(f"received:{sku}", f"No delivery slip line for {L['name']}. How many arrived?", "number")
+            ans = ask(f"received:{sku}", f"The delivery slip says \"{r_['qty_unsure']}\" for {L['name']}. How many arrived?" if r_ and r_.get("qty_unsure") else f"No delivery slip line for {L['name']}. How many arrived?", "number")
             recv_qty = float(ans) if ans is not None else None
         if recv_qty is None:
             qty_ok_for_pay = billed_qty
